@@ -2,7 +2,7 @@
 title: "Recent Advances in Understanding Resistance Exercise Training-Induced Skeletal Muscle Hypertrophy in Humans"
 date: "2026-11-29"
 summary: "Selected core sections from Joanisse et al. (F1000Research, 2020, PMC7043134) on human skeletal muscle hypertrophy, with full bilingual Chinese translation, schematic SVG diagrams, comparison tables, and a detailed biology & academic English glossary."
-lang: "en"
+lang: "zh"
 tags:
   - "Biology"
   - "English Reading"
