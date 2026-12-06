@@ -1,0 +1,262 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" role="img" aria-labelledby="title desc">
+  <title id="title">Clayden-Style Mechanism: Creatine Intramolecular Cyclization &amp; pH Stability</title>
+  <desc id="desc">Animated Clayden-style organic chemistry mechanism showing 5-exo-trig intramolecular cyclization of creatine to creatinine via a tetrahedral intermediate, plus how crystal packing, pH below 2.5, pH 3 to 7, and pH above 12.1 control nucleophile and electrophile availability.</desc>
+  <style>
+    .bg { fill: #ffffff; stroke: #cbd5e1; }
+    .panel { fill: #fffdf8; stroke: #e2e8f0; }
+    .card-ok { fill: #f0fdf4; stroke: #86efac; }
+    .card-bad { fill: #fef2f2; stroke: #fca5a5; }
+    .title { fill: #0f172a; font-family: "Helvetica Neue", "Noto Sans SC", Arial, sans-serif; font-size: 19px; font-weight: 700; }
+    .subtitle { fill: #475569; font-family: "Helvetica Neue", "Noto Sans SC", Arial, sans-serif; font-size: 12.5px; }
+    .sec-title { fill: #1e293b; font-family: "Helvetica Neue", "Noto Sans SC", Arial, sans-serif; font-size: 13.5px; font-weight: 700; }
+    .atom { fill: #0f172a; font-family: "Helvetica Neue", Arial, sans-serif; font-size: 15px; font-weight: 700; }
+    .atom-blue { fill: #1d4ed8; font-family: "Helvetica Neue", Arial, sans-serif; font-size: 15px; font-weight: 700; }
+    .atom-red { fill: #b91c1c; font-family: "Helvetica Neue", Arial, sans-serif; font-size: 15px; font-weight: 700; }
+    .bond { stroke: #1e293b; fill: none; stroke-linecap: round; }
+    .bond-new { stroke: #059669; fill: none; stroke-linecap: round; }
+    .rxn-arrow { stroke: #334155; fill: none; }
+    .curly { stroke: #dc2626; fill: none; stroke-linecap: round; }
+    .lp { fill: #dc2626; }
+    .small { fill: #475569; font-family: "Helvetica Neue", "Noto Sans SC", Arial, sans-serif; font-size: 11.5px; }
+    .ok-txt { fill: #047857; font-family: "Helvetica Neue", "Noto Sans SC", Arial, sans-serif; font-size: 12px; font-weight: 700; }
+    .bad-txt { fill: #b91c1c; font-family: "Helvetica Neue", "Noto Sans SC", Arial, sans-serif; font-size: 12px; font-weight: 700; }
+    .pill-nu { fill: #dbeafe; stroke: #60a5fa; }
+    .pill-el { fill: #fef3c7; stroke: #f59e0b; }
+
+    /* Clayden-style animated curly arrows and step highlights (6s loop) */
+    .step1-arrow {
+      stroke-dasharray: 90;
+      stroke-dashoffset: 90;
+      animation: draw1 6s ease-in-out infinite;
+    }
+    .step2-arrow {
+      stroke-dasharray: 80;
+      stroke-dashoffset: 80;
+      animation: draw2 6s ease-in-out infinite;
+    }
+    .step1-pulse { animation: pulse1 6s ease-in-out infinite; }
+    .step2-pulse { animation: pulse2 6s ease-in-out infinite; }
+    .step3-pulse { animation: pulse3 6s ease-in-out infinite; }
+
+    @keyframes draw1 {
+      0%, 8%   { stroke-dashoffset: 90; opacity: 0.25; }
+      25%, 48% { stroke-dashoffset: 0;  opacity: 1; }
+      58%, 100%{ stroke-dashoffset: 0;  opacity: 0.25; }
+    }
+    @keyframes draw2 {
+      0%, 38%  { stroke-dashoffset: 80; opacity: 0.2; }
+      55%, 78% { stroke-dashoffset: 0;  opacity: 1; }
+      88%, 100%{ stroke-dashoffset: 0;  opacity: 0.2; }
+    }
+    @keyframes pulse1 {
+      0%, 10%  { stroke-width: 1.2; }
+      25%, 45% { stroke-width: 2.4; stroke: #dc2626; }
+      55%, 100%{ stroke-width: 1.2; }
+    }
+    @keyframes pulse2 {
+      0%, 38%  { stroke-width: 1.2; }
+      55%, 75% { stroke-width: 2.4; stroke: #dc2626; }
+      85%, 100%{ stroke-width: 1.2; }
+    }
+    @keyframes pulse3 {
+      0%, 68%  { stroke-width: 1.2; }
+      80%, 95% { stroke-width: 2.4; stroke: #059669; }
+      100%     { stroke-width: 1.2; }
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #0f172a; stroke: #334155; }
+      .panel { fill: #1e293b; stroke: #334155; }
+      .card-ok { fill: #052e16; stroke: #22c55e; }
+      .card-bad { fill: #450a0a; stroke: #f87171; }
+      .title { fill: #f1f5f9; }
+      .subtitle { fill: #94a3b8; }
+      .sec-title { fill: #f8fafc; }
+      .atom { fill: #f8fafc; }
+      .atom-blue { fill: #93c5fd; }
+      .atom-red { fill: #fca5a5; }
+      .bond { stroke: #e2e8f0; }
+      .bond-new { stroke: #34d399; }
+      .rxn-arrow { stroke: #cbd5e1; }
+      .curly { stroke: #f87171; }
+      .lp { fill: #f87171; }
+      .small { fill: #cbd5e1; }
+      .ok-txt { fill: #6ee7b7; }
+      .bad-txt { fill: #fca5a5; }
+      .pill-nu { fill: #172554; stroke: #3b82f6; }
+      .pill-el { fill: #451a03; stroke: #f59e0b; }
+    }
+  </style>
+  <defs>
+    <marker id="curly-arr" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1.2 L8.5 5 L0 8.8 L2 5 Z" fill="#dc2626"/>
+    </marker>
+    <marker id="rxn-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0 1 L9 5 L0 9 Z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <!-- Outer Card -->
+  <rect class="bg" x="12" y="12" width="936" height="536" rx="16" stroke-width="1.5"/>
+  <text class="title" x="34" y="45">肌酸分子内环化降解机理与 pH 稳定性（Clayden 弯箭头风格）</text>
+  <text class="subtitle" x="34" y="68">成环前提：亲核试剂（胍基氮孤对电子 Nu:）与亲电试剂（未解离羧基 –COOH, E⁺）必须同时存在且分子可自由旋转</text>
+
+  <!-- ==================== PANEL 1: CREATINE ==================== -->
+  <rect class="panel step1-pulse" x="34" y="88" width="276" height="254" rx="12" stroke-width="1.2"/>
+  <text class="sec-title" x="172" y="114" text-anchor="middle">Step 1: 5-exo-trig 亲核进攻</text>
+
+  <!-- Creatine folded conformation -->
+  <!-- C2=(NH) at (104,224), N1(HN) at (144,174), N3(N-Me) at (128,274), C4(CH2) at (196,274), C5 at (216,214) -->
+  <!-- Exocyclic =NH on C2 -->
+  <line class="bond" x1="99" y1="219" x2="74" y2="196" stroke-width="2.2"/>
+  <line class="bond" x1="104" y1="214" x2="79" y2="191" stroke-width="2.2"/>
+  <text class="atom" x="58" y="191" text-anchor="middle">HN</text>
+  <!-- C2 - N1 -->
+  <line class="bond" x1="108" y1="217" x2="136" y2="182" stroke-width="2.2"/>
+  <!-- C2 - N3 -->
+  <line class="bond" x1="108" y1="230" x2="124" y2="262" stroke-width="2.2"/>
+  <!-- N3 - Me -->
+  <line class="bond" x1="118" y1="281" x2="94" y2="296" stroke-width="2.2"/>
+  <text class="atom" x="78" y="305" text-anchor="middle">Me</text>
+  <!-- N3 - C4 -->
+  <line class="bond" x1="142" y1="274" x2="188" y2="274" stroke-width="2.2"/>
+  <!-- C4 - C5 -->
+  <line class="bond" x1="196" y1="268" x2="213" y2="222" stroke-width="2.2"/>
+  <!-- C5 = O -->
+  <line class="bond" x1="221" y1="208" x2="246" y2="185" stroke-width="2.2"/>
+  <line class="bond" x1="226" y1="213" x2="251" y2="190" stroke-width="2.2"/>
+  <text class="atom-red" x="260" y="184">O</text>
+  <!-- C5 - OH -->
+  <line class="bond" x1="224" y1="219" x2="252" y2="231" stroke-width="2.2"/>
+  <text class="atom" x="256" y="240">OH</text>
+
+  <!-- Atom labels -->
+  <text class="atom-blue" x="148" y="177" text-anchor="middle">H₂N</text>
+  <text class="atom" x="129" y="280" text-anchor="middle">N</text>
+  <text class="small" x="212" y="207" text-anchor="end">δ⁺</text>
+
+  <!-- Lone pair on N1 -->
+  <circle class="lp" cx="164" cy="166" r="2.2"/>
+  <circle class="lp" cx="169" cy="171" r="2.2"/>
+
+  <!-- Clayden Curly Arrow 1: N lone pair -> C5 -->
+  <path class="curly step1-arrow" d="M172 168 C196 164, 212 180, 214 202" stroke-width="2.3" marker-end="url(#curly-arr)"/>
+  <!-- Clayden Curly Arrow 2: C=O pi bond -> O -->
+  <path class="curly step1-arrow" d="M236 196 C238 180, 246 173, 255 174" stroke-width="2.1" marker-end="url(#curly-arr)"/>
+
+  <!-- Tags -->
+  <rect class="pill-nu" x="48" y="128" width="84" height="22" rx="6" stroke-width="1"/>
+  <text class="small" x="90" y="143" text-anchor="middle">Nu: 胍基 N</text>
+  <rect class="pill-el" x="206" y="128" width="90" height="22" rx="6" stroke-width="1"/>
+  <text class="small" x="251" y="143" text-anchor="middle">E⁺ 羰基碳</text>
+
+  <text class="small" x="172" y="328" text-anchor="middle">水溶液自由旋转成折叠构象</text>
+
+  <!-- Reaction arrow 1 -> 2 -->
+  <line class="rxn-arrow" x1="316" y1="216" x2="342" y2="216" stroke-width="2.2" marker-end="url(#rxn-arr)"/>
+  <text class="small" x="329" y="205" text-anchor="middle">H⁺</text>
+  <text class="small" x="329" y="234" text-anchor="middle">转移</text>
+
+  <!-- ==================== PANEL 2: TETRAHEDRAL INTERMEDIATE ==================== -->
+  <rect class="panel step2-pulse" x="348" y="88" width="268" height="254" rx="12" stroke-width="1.2"/>
+  <text class="sec-title" x="482" y="114" text-anchor="middle">Step 2: 四面体中间体坍塌脱水</text>
+
+  <!-- Closed 5-membered ring: C2(414,224), N1(456,178), N3(436,274), C4(504,274), C5(522,218) -->
+  <line class="bond" x1="409" y1="219" x2="386" y2="196" stroke-width="2.2"/>
+  <line class="bond" x1="414" y1="214" x2="391" y2="191" stroke-width="2.2"/>
+  <text class="atom" x="372" y="191" text-anchor="middle">HN</text>
+  <line class="bond" x1="418" y1="217" x2="446" y2="186" stroke-width="2.2"/>
+  <!-- Newly formed N1-C5 bond in green -->
+  <line class="bond-new" x1="470" y1="184" x2="516" y2="212" stroke-width="2.6"/>
+  <line class="bond" x1="418" y1="230" x2="432" y2="262" stroke-width="2.2"/>
+  <line class="bond" x1="426" y1="281" x2="404" y2="296" stroke-width="2.2"/>
+  <text class="atom" x="388" y="305" text-anchor="middle">Me</text>
+  <line class="bond" x1="450" y1="274" x2="498" y2="274" stroke-width="2.2"/>
+  <line class="bond" x1="504" y1="268" x2="520" y2="224" stroke-width="2.2"/>
+
+  <!-- C5 substituents: -O- (up-right) and -OH2+ (down-right) -->
+  <line class="bond" x1="526" y1="212" x2="552" y2="188" stroke-width="2.2"/>
+  <text class="atom-red" x="558" y="184">O⁻</text>
+  <circle class="lp" cx="552" cy="168" r="2.1"/>
+  <circle class="lp" cx="558" cy="166" r="2.1"/>
+
+  <line class="bond" x1="528" y1="221" x2="556" y2="236" stroke-width="2.2"/>
+  <text class="atom-blue" x="558" y="248">OH₂⁺</text>
+
+  <text class="atom-blue" x="456" y="179" text-anchor="middle">HN</text>
+  <text class="atom" x="437" y="280" text-anchor="middle">N</text>
+
+  <!-- Clayden Curly Arrow 3: O- lone pair -> reform C=O -->
+  <path class="curly step2-arrow" d="M550 173 C534 172, 530 184, 536 196" stroke-width="2.2" marker-end="url(#curly-arr)"/>
+  <!-- Clayden Curly Arrow 4: C5-OH2+ bond -> kick out H2O -->
+  <path class="curly step2-arrow" d="M542 228 C544 242, 552 246, 558 242" stroke-width="2.1" marker-end="url(#curly-arr)"/>
+
+  <text class="small" x="482" y="328" text-anchor="middle">质子化形成良离去基团 –OH₂⁺ 后消除 H₂O</text>
+
+  <!-- Reaction arrow 2 -> 3 -->
+  <line class="rxn-arrow" x1="622" y1="216" x2="648" y2="216" stroke-width="2.2" marker-end="url(#rxn-arr)"/>
+  <text class="small" x="635" y="205" text-anchor="middle">−H₂O</text>
+
+  <!-- ==================== PANEL 3: CREATININE ==================== -->
+  <rect class="panel step3-pulse" x="654" y="88" width="272" height="254" rx="12" stroke-width="1.2"/>
+  <text class="sec-title" x="790" y="114" text-anchor="middle">产物：肌酐（Creatinine）</text>
+
+  <!-- Creatinine 5-membered ring -->
+  <line class="bond" x1="718" y1="219" x2="694" y2="196" stroke-width="2.2"/>
+  <line class="bond" x1="723" y1="214" x2="699" y2="191" stroke-width="2.2"/>
+  <text class="atom" x="680" y="191" text-anchor="middle">HN</text>
+  <line class="bond" x1="727" y1="217" x2="755" y2="186" stroke-width="2.2"/>
+  <line class="bond-new" x1="779" y1="184" x2="825" y2="212" stroke-width="2.6"/>
+  <line class="bond" x1="727" y1="230" x2="741" y2="262" stroke-width="2.2"/>
+  <line class="bond" x1="735" y1="281" x2="713" y2="296" stroke-width="2.2"/>
+  <text class="atom" x="697" y="305" text-anchor="middle">Me</text>
+  <line class="bond" x1="759" y1="274" x2="807" y2="274" stroke-width="2.2"/>
+  <line class="bond" x1="813" y1="268" x2="829" y2="224" stroke-width="2.2"/>
+  <!-- C5=O -->
+  <line class="bond" x1="833" y1="211" x2="860" y2="192" stroke-width="2.2"/>
+  <line class="bond" x1="837" y1="217" x2="864" y2="198" stroke-width="2.2"/>
+  <text class="atom-red" x="870" y="194">O</text>
+
+  <text class="atom-blue" x="765" y="179" text-anchor="middle">HN</text>
+  <text class="atom" x="746" y="280" text-anchor="middle">N</text>
+
+  <text class="atom-blue" x="886" y="256" text-anchor="middle">+ H₂O</text>
+  <text class="small" x="790" y="328" text-anchor="middle">稳定五元内酰胺环（升温显著加速）</text>
+
+  <!-- ==================== BOTTOM ROW: 4 STABILITY CONDITIONS ==================== -->
+  <!-- Card 1: Solid Powder -->
+  <rect class="card-ok" x="34" y="362" width="212" height="166" rx="12" stroke-width="1.4"/>
+  <text class="sec-title" x="50" y="388">一水肌酸固体粉末</text>
+  <text class="ok-txt" x="50" y="408">✓ 极稳定（数年不降解）</text>
+  <text class="small" x="50" y="434">• 晶格与结晶水氢键锁死构象</text>
+  <text class="small" x="50" y="454">• 分子无法自由折叠成五元环</text>
+  <text class="small" x="50" y="474">• 缺乏液相质子穿梭介质</text>
+  <text class="small" x="50" y="502">→ 干燥保存即便升温亦难环化</text>
+
+  <!-- Card 2: pH < 2.5 -->
+  <rect class="card-ok" x="260" y="362" width="212" height="166" rx="12" stroke-width="1.4"/>
+  <text class="sec-title" x="276" y="388">强酸 pH &lt; 2.5（胃酸）</text>
+  <text class="ok-txt" x="276" y="408">✓ 降解中止（&lt;1% 损失）</text>
+  <text class="small" x="276" y="434">• 羧基为 –COOH（亲电 ✓）</text>
+  <text class="small" x="276" y="454">• 胍基完全质子化为正离子</text>
+  <text class="small" x="276" y="474">  –C(=NH₂⁺)NH₂（无孤对电子）</text>
+  <text class="small" x="276" y="502">→ 亲核试剂被“锁死”，无法进攻</text>
+
+  <!-- Card 3: pH 3-7 -->
+  <rect class="card-bad" x="486" y="362" width="212" height="166" rx="12" stroke-width="1.4"/>
+  <text class="sec-title" x="502" y="388">微酸–中性 pH 3–7（溶液）</text>
+  <text class="bad-txt" x="502" y="408">✕ 持续降解为肌酐</text>
+  <text class="small" x="502" y="434">• 液相中构象可自由折叠</text>
+  <text class="small" x="502" y="454">• 动态平衡同时提供 –COOH</text>
+  <text class="small" x="502" y="474">  与未质子化的亲核氮孤对电子</text>
+  <text class="small" x="502" y="502">→ 5-exo-trig 环化持续发生</text>
+
+  <!-- Card 4: pH > 12.1 -->
+  <rect class="card-ok" x="712" y="362" width="214" height="166" rx="12" stroke-width="1.4"/>
+  <text class="sec-title" x="728" y="388">强碱 pH &gt; 12.1</text>
+  <text class="ok-txt" x="728" y="408">✓ 降解中止</text>
+  <text class="small" x="728" y="434">• 胍基去质子化（亲核 ✓）</text>
+  <text class="small" x="728" y="454">• 羧基 100% 解离为 –COO⁻</text>
+  <text class="small" x="728" y="474">  共轭共振负电荷高度钝化羰基</text>
+  <text class="small" x="728" y="502">→ 亲电试剂被“锁死”，无法进攻</text>
+</svg>
