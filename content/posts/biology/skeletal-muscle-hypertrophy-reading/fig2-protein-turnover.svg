@@ -6,6 +6,7 @@
     .panel { fill: #f8fafc; stroke: #e2e8f0; }
     .summary-bg { fill: #f1f5f9; stroke: #cbd5e1; }
     .axis { stroke: #334155; fill: none; }
+    .axis-head { fill: #475569; }
     .grid { stroke: #cbd5e1; fill: none; }
     .title { fill: #0f172a; font-family: "Noto Sans SC", "Segoe UI", Arial, sans-serif; font-size: 19px; font-weight: 700; }
     .subtitle { fill: #475569; font-family: "Noto Sans SC", "Segoe UI", Arial, sans-serif; font-size: 13px; }
@@ -25,6 +26,7 @@
       .panel { fill: #1e293b; stroke: #334155; }
       .summary-bg { fill: #1e293b; stroke: #334155; }
       .axis { stroke: #cbd5e1; }
+      .axis-head { fill: #cbd5e1; }
       .grid { stroke: #475569; }
       .title { fill: #f1f5f9; }
       .subtitle { fill: #94a3b8; }
@@ -42,7 +44,7 @@
   </style>
   <defs>
     <marker id="ax" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-      <path d="M0 1 L9 5 L0 9 z" fill="#475569"/>
+      <path class="axis-head" d="M0 1 L9 5 L0 9 z"/>
     </marker>
   </defs>
 

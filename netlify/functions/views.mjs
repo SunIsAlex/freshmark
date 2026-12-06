@@ -1,9 +1,11 @@
 import { getStore } from "../lib/store.mjs";
+import { sameOrigin } from "../lib/comments.mjs";
 import { netlifyFunctionsEnabled } from "../../lib/site-config.mjs";
 
 const responseHeaders = {
   "cache-control": "no-store",
   "content-type": "application/json; charset=utf-8",
+  "x-content-type-options": "nosniff",
 };
 
 const json = (body, status = 200) => new Response(JSON.stringify(body), {
@@ -37,6 +39,7 @@ export async function incrementCounter(store, key, { retries = 16 } = {}) {
 export default async function handler(request) {
   if (!netlifyFunctionsEnabled()) return json({ error: "Not found" }, 404);
   if (request.method !== "POST") return json({ error: "Method not allowed" }, 405);
+  if (!sameOrigin(request)) return json({ error: "Forbidden" }, 403);
 
   let input;
   try {

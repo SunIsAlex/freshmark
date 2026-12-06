@@ -52,12 +52,16 @@ npm run build
 
 ## Atomic deployments
 
-`deploy.sh` fetches and fast-forwards the `vps` branch, exports that exact Git
-revision into a new release directory, installs dependencies, builds and
-validates the site, and removes build-only dependencies. Only after every step
-succeeds does it replace `/var/www/freshmark/current` with one atomic rename.
-Nginx therefore sees either the complete old release or the complete new
-release, never a partially rebuilt `public/` directory.
+Pushing to `vps` triggers `.github/workflows/deploy.yml`, which builds `public/`
+in GitHub Actions and publishes the result to `vps-release`. `deploy.sh` fetches
+`origin/vps-release` by default, exports that exact Git revision into a new
+release directory, installs production dependencies when prebuilt static output
+is already present (or runs a full local build when deploying from `vps`, when
+`--force` is passed, or when `FRESHMARK_FORCE_BUILD=true` is set), and validates
+the site. Only after every step succeeds does it replace
+`/var/www/freshmark/current` with one atomic rename. Nginx therefore sees either
+the complete old release or the complete new release, never a partially rebuilt
+`public/` directory.
 
 The release also contains the API source and production dependencies. After the
 link switch, the script restarts `freshmark-api.service` and checks
@@ -120,7 +124,7 @@ Normal deployments then require one command:
 
 ### Automatic deployments
 
-Install and enable the deployment timer to check `origin/vps` once per minute:
+Install and enable the deployment timer to check `origin/vps-release` once per minute:
 
 ```bash
 install -m 0644 /opt/freshmark/ops/freshmark-vps/freshmark-deploy.service \
@@ -132,25 +136,28 @@ systemctl enable --now freshmark-deploy.timer
 ```
 
 The timer reuses `deploy.sh`, so concurrent runs are locked and an already
-active revision exits without rebuilding. A pushed `vps` commit is normally
-deployed within about one minute. Inspect the schedule and recent logs with:
+active revision exits without rebuilding. Once GitHub Actions finishes updating
+`vps-release`, the new release is normally deployed within about one minute.
+Inspect the schedule and recent logs with:
 
 ```bash
 systemctl list-timers freshmark-deploy.timer
 journalctl -u freshmark-deploy.service -n 100 --no-pager
 ```
 
-Redeploy the same commit after changing `/etc/freshmark-build.env` with
-`--force`. Roll back to the most recent previous release, or to an explicit
-release directory name, with:
+Redeploy and rebuild the active commit locally after changing
+`/etc/freshmark-build.env` with `--force` (add `FRESHMARK_FORCE_BUILD=true` to
+`/etc/freshmark-build.env` if custom build flags should also override CI-prebuilt
+`public/` on future timer runs). Roll back to the most recent previous release,
+or to an explicit release directory name, with:
 
 ```bash
 /opt/freshmark/ops/freshmark-vps/deploy.sh --rollback
 /opt/freshmark/ops/freshmark-vps/deploy.sh --rollback 20260729T120000Z-0123456789ab
 ```
 
-The shared image and PDF caches are outside every release, so rollbacks do not
-discard expensive responsive-image or PDF rendering work. Persistent accounts,
+The shared image cache is outside every release, so rollbacks and local rebuilds
+do not discard expensive responsive-image rendering work. Persistent accounts,
 sessions, comments, and view counts remain under `/var/lib/freshmark-api` and are never copied or
 deleted by the deployment script.
 

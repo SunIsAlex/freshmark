@@ -30,7 +30,6 @@ import { searchableLatexText } from "../lib/search-text.mjs";
   let activePhotoSwipe;
   let photoSwipeModule;
   let galleryRequest = 0;
-  let katexRequest;
   let mathOverflowFrame;
   let inlineMathObserver;
   let readingStateFrame;
@@ -42,11 +41,15 @@ import { searchableLatexText } from "../lib/search-text.mjs";
   let hashScrollRequest = 0;
   let hashSyncHoldUntil = 0;
   let viewRequest = 0;
-  let commentAuthModule;
-  let commentSubmitModule;
-  let pollModule;
-  let shareModule;
+  let commentSubmitLoaded;
   let navigationController;
+  const retryableOnce = (load) => {
+    let pending;
+    return () => (pending ||= load().catch((error) => {
+      pending = undefined;
+      throw error;
+    }));
+  };
   const preparedGalleryImages = new WeakSet();
   const preparedPhotoSwipePreloads = new WeakSet();
   const preparedAnswerReveals = new WeakSet();
@@ -101,7 +104,10 @@ import { searchableLatexText } from "../lib/search-text.mjs";
       .catch(() => {});
   }
 
-  const getCommentsModule = () => (commentSubmitModule ||= import("./comment-submit.js"));
+  const getCommentsModule = retryableOnce(() => import("./comment-submit.js").then((module) => (commentSubmitLoaded = module)));
+  const getCommentAuthModule = retryableOnce(() => import("./comment-auth.js"));
+  const getPollModule = retryableOnce(() => import("./poll.js"));
+  const getShareModule = retryableOnce(() => import("./share.js"));
 
   function prepareComments() {
     const section = document.querySelector("[data-comments]");
@@ -112,10 +118,9 @@ import { searchableLatexText } from "../lib/search-text.mjs";
         if (name && !name.value) name.value = localStorage.getItem("freshmark-comment-name") || "";
       } catch {}
     } else {
-      commentAuthModule ||= import("./comment-auth.js");
-      commentAuthModule.then((module) => module.prepareCommentAuth({ section, comments, message }));
+      getCommentAuthModule().then((module) => module.prepareCommentAuth({ section, comments, message })).catch(() => {});
     }
-    getCommentsModule().then((module) => module.loadComments({ section, comments, message }));
+    getCommentsModule().then((module) => module.loadComments({ section, comments, message })).catch(() => {});
   }
 
   async function submitComment(form) {
@@ -131,18 +136,22 @@ import { searchableLatexText } from "../lib/search-text.mjs";
       stylesheet.dataset.katexStyles = "";
       stylesheet.href = `${basePath}/assets/katex.min${assetVersion ? `.${assetVersion}` : ""}.css`;
       stylesheet.addEventListener("load", resolve, { once: true });
-      stylesheet.addEventListener("error", reject, { once: true });
+      stylesheet.addEventListener("error", (error) => {
+        stylesheet.remove();
+        reject(error);
+      }, { once: true });
       if (!existing) document.head.append(stylesheet);
     });
   }
 
+  const loadKaTeX = retryableOnce(() => Promise.all([
+    import("./katex.js"),
+    loadKaTeXStyles(),
+  ]));
+
   async function renderSpaMath(scope) {
     if (!scope.querySelector("[data-math-source]")) return;
-    katexRequest ||= Promise.all([
-      import("./katex.js"),
-      loadKaTeXStyles(),
-    ]);
-    const [katex] = await katexRequest;
+    const [katex] = await loadKaTeX();
     katex.renderMath(scope);
   }
 
@@ -171,15 +180,13 @@ import { searchableLatexText } from "../lib/search-text.mjs";
       inFlight = true;
       const batch = queue.splice(0);
       try {
-        const [katex] = await (katexRequest ||= Promise.all([
-          import("./katex.js"),
-          loadKaTeXStyles(),
-        ]));
+        const [katex] = await loadKaTeX();
         katex.renderMathList(batch);
         batch.forEach((element) => pending.delete(element));
+        updateInlineMathOverflow();
         if (!pending.size) observer.disconnect();
       } catch {
-        batch.forEach((element) => pending.delete(element));
+        // Keep formulas in `pending` so re-intersection or reconnection can retry
       } finally {
         inFlight = false;
         drainMathQueue();
@@ -195,8 +202,7 @@ import { searchableLatexText } from "../lib/search-text.mjs";
   const toggleSkins = async (button) => (await import("./skins.js")).toggleSkinMenu(button, { messages, setTheme, skinStyles: window.FRESHMARK.skinStyles });
 
   async function shareArticle(button) {
-    shareModule ||= import("./share.js");
-    (await shareModule).shareArticle(button, { message });
+    (await getShareModule()).shareArticle(button, { message });
   }
 
   async function loadIndex() {
@@ -404,7 +410,7 @@ import { searchableLatexText } from "../lib/search-text.mjs";
     for (const child of prose.children) {
       if (["UL", "OL"].includes(child.tagName)) {
         units.push(...child.querySelectorAll(":scope > li"));
-      } else if (child.tagName === "TABLE") {
+      } else if (child.tagName === "TABLE" || child.classList.contains("table-wrap")) {
         const rows = child.querySelectorAll("tr");
         units.push(...(rows.length ? rows : [child]));
       } else {
@@ -544,8 +550,7 @@ import { searchableLatexText } from "../lib/search-text.mjs";
 
   function preparePolls(scope = document) {
     if (scope.querySelector(".freshmark-poll")) {
-      pollModule ||= import("./poll.js");
-      pollModule.then(({ initPolls }) => initPolls(scope));
+      getPollModule().then(({ initPolls }) => initPolls(scope)).catch(() => {});
     }
   }
 
@@ -568,7 +573,14 @@ import { searchableLatexText } from "../lib/search-text.mjs";
   }
 
   function loadPhotoSwipe() {
-    if (!photoSwipeModule) photoSwipeModule = import("photoswipe").then(({ default: PhotoSwipe }) => PhotoSwipe);
+    if (!photoSwipeModule) {
+      photoSwipeModule = import("photoswipe")
+        .then(({ default: PhotoSwipe }) => PhotoSwipe)
+        .catch((error) => {
+          photoSwipeModule = undefined;
+          throw error;
+        });
+    }
     return photoSwipeModule;
   }
 
@@ -972,7 +984,8 @@ import { searchableLatexText } from "../lib/search-text.mjs";
   }
 
   function scrollToHash(url, { push = true, behavior = null } = {}) {
-    const id = decodeURIComponent(url.hash.slice(1));
+    let id = url.hash.slice(1);
+    try { id = decodeURIComponent(id); } catch {}
     const target = id ? document.getElementById(id) : document.documentElement;
     if (!target) return false;
     const request = ++hashScrollRequest;
@@ -1023,7 +1036,7 @@ import { searchableLatexText } from "../lib/search-text.mjs";
     const previousScroll = scrollY;
     let committed = false;
     viewRequest += 1;
-    commentSubmitModule?.then((module) => module.abortComments());
+    commentSubmitLoaded?.abortComments();
     closeGallery({ restoreFocus: false });
     shell.setAttribute("aria-busy", "true");
     try {

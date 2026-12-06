@@ -66,9 +66,12 @@ export function parseArgs(args) {
   return options;
 }
 
-function safeName(value, label) {
-  if (!/^[\p{L}\p{N}][\p{L}\p{N}_-]*$/u) throw new Error(`${label} may contain only letters, numbers, hyphens, and underscores`);
-  return value;
+export function safeName(value, label) {
+  const text = String(value ?? "");
+  if (!/^[\p{L}\p{N}][\p{L}\p{N}_-]*$/u.test(text)) {
+    throw new Error(`${label} may contain only letters, numbers, hyphens, and underscores`);
+  }
+  return text;
 }
 
 export function resolveOutput(output, slug, projectRoot = root) {
@@ -119,7 +122,8 @@ export async function main(args = process.argv.slice(2)) {
   console.log(`Created ${path.relative(root, destination)}`);
 }
 
-if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(import.meta.filename)) {
+const scriptFilename = fileURLToPath(import.meta.url);
+if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(scriptFilename)) {
   main().catch((error) => {
     if (error.code === "EEXIST") console.error("A post with that slug already exists. Choose --slug or use --force.");
     else console.error(error.message);

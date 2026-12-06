@@ -41,6 +41,12 @@ test("VPS deployment switches complete releases atomically", async () => {
   assert.match(script, /NPM_CONFIG_UPDATE_NOTIFIER=false/);
   assert.match(script, /npm prune --omit=dev/);
   assert.match(nginx, /root \/var\/www\/freshmark\/current\/public;/);
+  assert.match(nginx, /location = \/api\/poll \{/);
+  assert.match(nginx, /limit_req zone=freshmark_poll_vote/);
+  assert.match(nginx, /location ~\* \\\.svg\$ \{[\s\S]*?Content-Security-Policy "default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; sandbox"/);
+  assert.match(nginx, /error_page 404 \/404\.html;/);
+  assert.match(nginx, /error_page 404 \/en\/404\.html;/);
+  assert.match(script, /\[ "\$force" = false \] && \[ "\$\{FRESHMARK_FORCE_BUILD:-false\}" != true \]/);
   assert.match(service, /WorkingDirectory=\/var\/www\/freshmark\/current/);
   assert.match(service, /ExecStart=\/usr\/bin\/node \/var\/www\/freshmark\/current\/server\/server\.mjs/);
   assert.match(build, /process\.env\.FRESHMARK_IMAGE_CACHE_DIR/);

@@ -9,8 +9,9 @@ import { composePost, counterpartFile, readPost, serializeField, splitFrontmatte
 import { createPost, createTranslation, listPosts, loadPost, movePost, normalizePostPath, resolveContentPath, saveAsset, savePost, vocabulary } from "../lib/editor-store.mjs";
 import { gitCommit, gitStatus, parseStatus } from "../lib/editor-git.mjs";
 import { execFileSync } from "node:child_process";
-import { parseFrontmatter } from "../lib/markdown.mjs";
-import { mathSyntax, mathSource } from "../editor/math.js";
+import { parseFrontmatter, renderMarkdown } from "../lib/markdown.mjs";
+import { renderMathHtml } from "../lib/math-html.mjs";
+import { mathSyntax, mathSource, renderMath } from "../editor/math.js";
 import { svgSyntax, svgSource, isSafeSvgUrl, sanitizeSvgStyle, sanitizeSvgElement } from "../editor/svg.js";
 
 const root = new URL("../", import.meta.url);
@@ -386,4 +387,39 @@ test("svg URL, style and element sanitizers strip XSS vectors and preserve safe 
   assert.equal(styleEl.textContent, " .axis { stroke: currentColor; marker-end: url(#axis-arrow); }");
   assert.equal(pathEl.getAttribute("onclick"), null);
   assert.equal(pathEl.getAttribute("marker-end"), "url(#axis-arrow)");
+});
+
+test("editor and build isolate KaTeX global macros, sanitize table links, support astral CJK bold, and handle auxiliary md files on move", async () => {
+  renderMathHtml("\\gdef\\leakedMacro{LEAKED}x");
+  const nextHtml = renderMathHtml("\\leakedMacro");
+  assert.doesNotMatch(nextHtml, />LEAKED</, "\\gdef must not leak across renderMathHtml calls");
+
+  renderMath("\\gdef\\editorLeak{LEAKED}x", false);
+  assert.match(renderMath("\\editorLeak", false), /math-error/, "\\gdef must not leak across editor renderMath calls");
+
+  const { html: astralHtml } = await renderMarkdown("𠀀**加粗**文本");
+  assert.match(astralHtml, /𠀀<strong>加粗<\/strong>文本/);
+
+  const livePreviewSource = await readFile(new URL("../editor/live-preview.js", import.meta.url), "utf8");
+  assert.match(livePreviewSource, /function safeTableHref/);
+  assert.match(livePreviewSource, /rel="noopener noreferrer"/);
+
+  const editorServerSource = await readFile(new URL("../scripts/editor.mjs", import.meta.url), "utf8");
+  assert.match(editorServerSource, /content-security-policy[^}]*sandbox/);
+
+  const { directory, cleanup } = await scratch();
+  try {
+    const { file } = await createPost(directory, { folder: "math", slug: "with-notes", title: "Main", templateFile });
+    await writeFile(path.join(directory, "math/with-notes/scratch-notes.md"), "Plain notes without frontmatter\n");
+    const moved = await movePost(directory, { file, to: "math/relocated/index.md" });
+    assert.equal(moved.file, "math/relocated/index.md");
+
+    const single = await createPost(directory, { folder: "chemistry", slug: "", filename: "aldol.md", title: "Aldol", locale: "zh", templateFile });
+    await createTranslation(directory, single.file);
+    await movePost(directory, { file: single.file, to: "chemistry/aldol-condensation.md" });
+    const enCounterpart = await loadPost(directory, "chemistry/aldol.en.md");
+    assert.equal(enCounterpart.data.alternate, "/posts/chemistry/aldol-condensation/");
+  } finally {
+    await cleanup();
+  }
 });

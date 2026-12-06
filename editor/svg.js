@@ -247,7 +247,9 @@ export function sanitizeSvgElement(root) {
         }
         for (const key of ["from", "to", "values"]) {
           const val = child.getAttribute?.(key);
-          if (val && /(?:javascript|vbscript)\s*:/i.test(val)) child.removeAttribute(key);
+          if (val && /(?:javascript|vbscript|data)\s*:/i.test(val.replace(/[\u0000-\u001f\u007f]/g, ""))) {
+            child.removeAttribute(key);
+          }
         }
       }
       if (tag === "style") {

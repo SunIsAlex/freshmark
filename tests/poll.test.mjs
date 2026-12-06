@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { renderMarkdown, summaryFromBody } from "../lib/markdown.mjs";
+import { renderMarkdown, searchTextFromMarkdown, summaryFromBody } from "../lib/markdown.mjs";
 import { parsePollBody, renderPolls } from "../lib/markdown-poll.mjs";
 import pollHandler, { computeVoterHash, pollStorageKey } from "../netlify/functions/poll.mjs";
 import { setStoreFactory } from "../netlify/lib/store.mjs";
@@ -253,4 +253,88 @@ test("hash anchor navigation settles content-visibility layout and protects anch
   assert.match(app, /prose\.dataset\.layoutSettled\s*=\s*""/);
   assert.match(app, /scrollToHash\(url,\s*\{\s*push:\s*false,\s*behavior:\s*"auto"\s*\}\)/);
   assert.match(app, /scrollToHash\(initialUrl,\s*\{\s*push:\s*false,\s*behavior:\s*"auto"\s*\}\)/);
+});
+
+test("poll API survives malformed cookies, blocks cross-origin requests, and bounds optionCount", async () => {
+  const temporaryDirectory = await mkdtemp(path.join(os.tmpdir(), "freshmark-poll-security-"));
+  try {
+    setStoreFactory(createFileStoreFactory(temporaryDirectory));
+
+    const malformedGet = await pollHandler(new Request("http://localhost/api/poll?id=safe-poll", {
+      method: "GET",
+      headers: { cookie: "fm_voter=%E0%A4%A" },
+    }));
+    assert.equal(malformedGet.status, 200);
+
+    const crossOriginPost = await pollHandler(new Request("http://localhost/api/poll", {
+      method: "POST",
+      headers: { "content-type": "application/json", origin: "https://evil.example" },
+      body: JSON.stringify({ id: "safe-poll", path: "/posts/test/", optionIndex: 0, voterToken: "voter-12345678" }),
+    }));
+    assert.equal(crossOriginPost.status, 403);
+
+    const invalidPathPost = await pollHandler(new Request("http://localhost/api/poll", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ id: "safe-poll", path: "/about/", optionIndex: 0, voterToken: "voter-12345678" }),
+    }));
+    assert.equal(invalidPathPost.status, 400);
+
+    const validVote = await pollHandler(new Request("http://localhost/api/poll", {
+      method: "POST",
+      headers: { "content-type": "application/json", cookie: "fm_voter=%E0%A4%A" },
+      body: JSON.stringify({ id: "safe-poll", path: "/posts/test/", optionIndex: 1, optionCount: 3, voterToken: "voter-12345678" }),
+    }));
+    assert.equal(validVote.status, 200);
+    const validData = await validVote.json();
+    assert.deepEqual(validData.counts, [0, 1, 0]);
+
+    const outOfBoundsVote = await pollHandler(new Request("http://localhost/api/poll", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ id: "safe-poll", path: "/posts/test/", optionIndex: 5, voterToken: "voter-87654321" }),
+    }));
+    assert.equal(outOfBoundsVote.status, 400);
+  } finally {
+    await rm(temporaryDirectory, { recursive: true, force: true });
+  }
+});
+
+test("poll Markdown respects code fences, renders math in fence polls, isolates TOC headings, and supports English locale", async () => {
+  const source = [
+    "## Visible Section",
+    "",
+    "```markdown",
+    ":::poll inside-code-fence",
+    "Should stay literal code",
+    "- A",
+    "- B",
+    ":::",
+    "```",
+    "",
+    "```poll fence-math-poll",
+    "Solve $y = 2x$ at $x = 3$:",
+    "- [ ] $y = 5$",
+    "- [x] $y = 6$",
+    ":::reveal",
+    "### Hidden Reveal Heading",
+    "Substitute $x = 3$ to get $y = 6$.",
+    ":::",
+    "```",
+  ].join("\n");
+
+  const { html, headings } = await renderMarkdown(source, { locale: "en" });
+  assert.deepEqual(headings.map((h) => h.text), ["Visible Section"], "hidden reveal headings must not leak into TOC");
+  assert.doesNotMatch(html, /data-poll-id="inside-code-fence"/);
+  assert.match(html, /:::poll inside-code-fence/);
+  assert.match(html, /data-poll-id="fence-math-poll"/);
+  assert.match(html, /aria-label="Poll options"/);
+  assert.match(html, />Vote<\/button>/);
+  assert.match(html, /0 participants/);
+  assert.match(html, /Answer &amp; Explanation/);
+  assert.match(html, /aria-label="y = 6"/);
+
+  const searchText = searchTextFromMarkdown(":::poll my-secret-poll-id\nQuestion text\n- Option A\n- Option B\n:::");
+  assert.doesNotMatch(searchText, /my-secret-poll-id|:::poll/);
+  assert.match(searchText, /Question text/);
 });

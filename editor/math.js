@@ -93,7 +93,7 @@ export function renderMath(source, display) {
   let html = cache.get(key);
   if (html === undefined) {
     try {
-      html = katex.renderToString(source.trim() || "\\;", { ...katexOptions, displayMode: display, output: "html", throwOnError: true });
+      html = katex.renderToString(source.trim() || "\\;", { ...katexOptions, macros: { ...katexOptions.macros }, displayMode: display, output: "html", throwOnError: true });
     } catch (error) {
       html = `<span class="math-error" title="${String(error.message).replace(/"/g, "&quot;")}">${source.replace(/[&<>]/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[char])}</span>`;
     }

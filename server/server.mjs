@@ -81,7 +81,7 @@ async function webRequest(request) {
 }
 
 async function sendWebResponse(response, result) {
-  const headers = {};
+  const headers = { "x-content-type-options": "nosniff" };
   for (const [name, value] of result.headers) headers[name] = value;
   response.writeHead(result.status, headers);
   if (!result.body) return response.end();

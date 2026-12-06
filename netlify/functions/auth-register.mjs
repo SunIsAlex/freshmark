@@ -9,8 +9,13 @@ import {
 import { sameOrigin } from "../lib/comments.mjs";
 import { sendRegistrationVerification } from "../lib/mailer.mjs";
 
-const headers = { "cache-control": "no-store", "content-type": "application/json; charset=utf-8" };
+const headers = {
+  "cache-control": "no-store",
+  "content-type": "application/json; charset=utf-8",
+  "x-content-type-options": "nosniff",
+};
 const json = (body, status = 200) => new Response(JSON.stringify(body), { status, headers });
+const PUBLIC_REGISTER_ERRORS = new Set(["mailer_not_configured", "mailer_unavailable", "rate_limited"]);
 
 export default async function handler(request) {
   if (!commentsEnabled() || !commentsAuthEnabled()) return json({ error: "not_found" }, 404);
@@ -50,7 +55,8 @@ export default async function handler(request) {
     }, 202);
   } catch (error) {
     console.error("Freshmark registration failed", error);
-    return json({ error: error?.code || "unavailable" }, 503);
+    const code = PUBLIC_REGISTER_ERRORS.has(error?.code) ? error.code : "unavailable";
+    return json({ error: code }, code === "rate_limited" ? 429 : 503);
   }
 }
 

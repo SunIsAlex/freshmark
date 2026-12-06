@@ -202,7 +202,7 @@ D. 若小球的绕行方向不变，速率为其做匀速圆周运动速率的 $
 1. 反冲离子沿 $-z$ 方向加速度 $a = \frac{eE}{M}$，下落距离 $L$ 用时 $t = \sqrt{\frac{2ML}{eE}}$，恰满足 $L = \frac{1}{2}at^2$，故 $v_{z0} = 0$。$x$ 方向匀速：$v_x = \frac{x_0}{t} = x_0\sqrt{\frac{eE}{2ML}}$。由爆炸过程动量守恒，$|p_{ex}| = M|v_x| = |x_0|\sqrt{\frac{eEM}{2L}}$。
 2. 同理 $v_y = y_0\sqrt{\frac{eE}{2ML}}$，$v_z = at = 2L\sqrt{\frac{eE}{2ML}}$，合动量 $p = M\sqrt{v_x^2 + v_y^2 + v_z^2} = \sqrt{\frac{eEM(x_0^2 + y_0^2 + 4L^2)}{2L}}$。
 3. 电子在 $+z$ 方向做初速为 0 的匀加速直线运动：$L = \frac{1}{2}\frac{eE}{m}t'^2$，代入 $E = \frac{2eL}{121\pi^2 m}B^2$ 得 $t' = \frac{11\pi m}{eB} = \frac{11}{2}T$（恰好 $5.5$ 个圆周周期！）。  
-   在 $xOy$ 平面内，由动量守恒知电子初速度 $u_x = -\frac{M}{m}v_x = -\frac{x_0 eB}{11\pi m}\sqrt{\frac{M}{m}}$，$u_y = -\sqrt{3}u_x$，合初速率 $u = \frac{2x_0 eB}{11\pi m}\sqrt{\frac{M}{m}}$，与 $-y$ 轴夹角 $\theta = 30^\circ$，轨道半径 $r = \frac{mu}{eB} = \frac{2x_0}{11\pi}\sqrt{\frac{M}{m}}$。经过 $\frac{11}{2}T$ 恰好转过半周到达直径另一端：
+   在 $xOy$ 平面内，由动量守恒知电子初速度 $u_x = -\frac{M}{m}v_x = -\frac{x_0 eB}{11\pi m}\sqrt{\frac{M}{m}}$，$u_y = \sqrt{3}u_x$，合初速率 $u = \frac{2|x_0| eB}{11\pi m}\sqrt{\frac{M}{m}}$，与 $-y$ 轴夹角 $\theta = 30^\circ$（不妨设 $x_0 > 0$；$x_0 < 0$ 时结果表达式完全相同），轨道半径 $r = \frac{mu}{eB} = \frac{2|x_0|}{11\pi}\sqrt{\frac{M}{m}}$。经过 $\frac{11}{2}T$ 恰好转过半周到达直径另一端：
    $$x = 2r\cos 30^\circ = \frac{2\sqrt{3}x_0}{11\pi}\sqrt{\frac{M}{m}}, \quad y = -2r\sin 30^\circ = -\frac{2x_0}{11\pi}\sqrt{\frac{M}{m}}, \quad z = L$$
 
 ---

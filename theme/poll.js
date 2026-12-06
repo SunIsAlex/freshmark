@@ -1,18 +1,58 @@
+const POLL_STRINGS = {
+  zh: {
+    vote: "投票",
+    voted: "已投票",
+    submitting: "提交中...",
+    participants: (n) => `${n} 人参与`,
+    totalParticipants: (n) => `共 ${n} 人参与`,
+    votes: (n) => `(${n} 票)`,
+    alreadyVoted: "您已投过票",
+    voteSuccess: "✓ 投票成功",
+    localPreview: "✓ 已揭晓（离线/本地预览）",
+    rateLimited: "操作过于频繁，请稍后再试",
+    voteFailed: "提交失败，请稍后重试",
+  },
+  en: {
+    vote: "Vote",
+    voted: "Voted",
+    submitting: "Submitting...",
+    participants: (n) => `${n} ${n === 1 ? "participant" : "participants"}`,
+    totalParticipants: (n) => `${n} total ${n === 1 ? "vote" : "votes"}`,
+    votes: (n) => `(${n})`,
+    alreadyVoted: "Already voted",
+    voteSuccess: "✓ Vote recorded",
+    localPreview: "✓ Revealed (offline preview)",
+    rateLimited: "Too many attempts, please try again later",
+    voteFailed: "Could not submit vote, please retry",
+  },
+};
+
+function pollStrings() {
+  const lang = (window.FRESHMARK?.locale || document.documentElement.lang || "zh").toLowerCase();
+  return lang.startsWith("en") ? POLL_STRINGS.en : POLL_STRINGS.zh;
+}
+
 function getCookie(name) {
   const match = document.cookie.match(new RegExp(`(?:^|;\\s*)${name}=([^;]+)`));
-  return match ? decodeURIComponent(match[1]) : null;
+  if (!match) return null;
+  try {
+    return decodeURIComponent(match[1]);
+  } catch {
+    return null;
+  }
 }
 
 function setCookie(name, value, days = 365) {
   const maxAge = days * 24 * 60 * 60;
-  document.cookie = `${name}=${encodeURIComponent(value)}; Path=/; Max-Age=${maxAge}; SameSite=Lax`;
+  const secure = location.protocol === "https:" ? "; Secure" : "";
+  document.cookie = `${name}=${encodeURIComponent(value)}; Path=/; Max-Age=${maxAge}; SameSite=Lax${secure}`;
 }
 
 function getVoterToken() {
   try {
     let token = localStorage.getItem("freshmark-voter-token");
-    if (!token) token = getCookie("fm_voter");
-    if (!token) {
+    if (!token || token.length < 8) token = getCookie("fm_voter");
+    if (!token || token.length < 8) {
       token = (typeof crypto !== "undefined" && crypto.randomUUID)
         ? crypto.randomUUID()
         : `${Math.random().toString(36).slice(2)}${Date.now().toString(36)}`;
@@ -42,7 +82,56 @@ function setStoredVote(pollId, data) {
   }
 }
 
-function updatePollUI(poll, votedOption, stats) {
+function clearStoredVote(pollId) {
+  try {
+    localStorage.removeItem(`freshmark-poll:${pollId}`);
+  } catch {
+    // Ignore storage errors
+  }
+}
+
+function resetPollUI(poll, totalVotes = 0) {
+  const t = pollStrings();
+  poll.classList.remove("is-voted");
+
+  const inputs = poll.querySelectorAll("input[type='radio']");
+  for (const input of inputs) {
+    input.disabled = false;
+    input.checked = false;
+  }
+
+  poll.querySelectorAll(".poll-option").forEach((opt) => {
+    opt.classList.remove("is-selected", "is-voted-option");
+    const bar = opt.querySelector(".poll-result-bar");
+    const pctEl = opt.querySelector(".poll-result-percent");
+    const votesEl = opt.querySelector(".poll-result-votes");
+    if (bar) bar.style.width = "0%";
+    if (pctEl) pctEl.textContent = "0%";
+    if (votesEl) votesEl.textContent = "";
+  });
+
+  const submitBtn = poll.querySelector(".poll-submit-btn");
+  if (submitBtn) {
+    submitBtn.disabled = true;
+    submitBtn.textContent = t.vote;
+  }
+
+  const statusEl = poll.querySelector(".poll-status");
+  if (statusEl) statusEl.textContent = "";
+
+  const totalCountEl = poll.querySelector(".poll-total-count");
+  if (totalCountEl) totalCountEl.textContent = t.participants(totalVotes);
+
+  const revealEl = poll.querySelector(".poll-reveal");
+  if (revealEl) {
+    revealEl.setAttribute("hidden", "");
+    revealEl.setAttribute("aria-hidden", "true");
+    revealEl.classList.remove("is-revealed");
+  }
+}
+
+function updatePollUI(poll, votedOption, stats, { localOnly = false } = {}) {
+  const t = pollStrings();
   poll.classList.add("is-voted");
 
   const inputs = poll.querySelectorAll("input[type='radio']");
@@ -64,15 +153,19 @@ function updatePollUI(poll, votedOption, stats) {
   const submitBtn = poll.querySelector(".poll-submit-btn");
   if (submitBtn) {
     submitBtn.disabled = true;
-    submitBtn.textContent = "已投票";
+    submitBtn.textContent = t.voted;
   }
 
   const totalCountEl = poll.querySelector(".poll-total-count");
-  if (totalCountEl && typeof stats?.totalVotes === "number") {
-    totalCountEl.textContent = `共 ${stats.totalVotes} 人参与`;
+  if (totalCountEl) {
+    if (!localOnly && typeof stats?.totalVotes === "number") {
+      totalCountEl.textContent = t.totalParticipants(stats.totalVotes);
+    } else if (localOnly) {
+      totalCountEl.textContent = "";
+    }
   }
 
-  if (Array.isArray(stats?.percentages)) {
+  if (!localOnly && Array.isArray(stats?.percentages)) {
     const optionEls = poll.querySelectorAll(".poll-option");
     optionEls.forEach((opt, idx) => {
       const pct = stats.percentages[idx] || 0;
@@ -84,8 +177,16 @@ function updatePollUI(poll, votedOption, stats) {
       if (bar) bar.style.width = `${pct}%`;
       if (pctEl) pctEl.textContent = `${pct}%`;
       if (votesEl && votes !== null && votes !== undefined) {
-        votesEl.textContent = `(${votes} 票)`;
+        votesEl.textContent = t.votes(votes);
       }
+    });
+  } else if (localOnly) {
+    const optionEls = poll.querySelectorAll(".poll-option");
+    optionEls.forEach((opt) => {
+      const pctEl = opt.querySelector(".poll-result-percent");
+      const votesEl = opt.querySelector(".poll-result-votes");
+      if (pctEl) pctEl.textContent = "";
+      if (votesEl) votesEl.textContent = "";
     });
   }
 
@@ -101,40 +202,51 @@ function initPoll(poll) {
   if (poll.dataset.pollInitialized === "true") return;
   poll.dataset.pollInitialized = "true";
 
+  const t = pollStrings();
   const pollId = poll.dataset.pollId;
   const form = poll.querySelector(".poll-form");
   const options = poll.querySelectorAll(".poll-option");
   const submitBtn = poll.querySelector(".poll-submit-btn");
   const statusEl = poll.querySelector(".poll-status");
   const totalCountEl = poll.querySelector(".poll-total-count");
-  const endpoint = window.FRESHMARK?.poll?.endpoint || "/api/poll";
+  const pollConfig = window.FRESHMARK?.poll;
+  const backendEnabled = pollConfig?.enabled !== false;
+  const endpoint = pollConfig?.endpoint || "/api/poll";
 
   // Check local storage for previous vote
   const localVote = getStoredVote(pollId);
   if (localVote && typeof localVote.option === "number") {
-    updatePollUI(poll, localVote.option, localVote.stats);
+    updatePollUI(poll, localVote.option, localVote.stats, { localOnly: Boolean(localVote.localOnly) });
+  } else if (!backendEnabled && totalCountEl) {
+    totalCountEl.textContent = "";
   }
 
-  // Fetch latest stats from server
-  const voterToken = getVoterToken();
-  const query = new URLSearchParams({
-    id: pollId,
-    path: location.pathname,
-    voter: voterToken,
-  });
+  // Fetch latest stats from server when backend is enabled
+  if (backendEnabled) {
+    const voterToken = getVoterToken();
+    const query = new URLSearchParams({
+      id: pollId,
+      path: location.pathname,
+      voter: voterToken,
+    });
 
-  fetch(`${endpoint}?${query.toString()}`)
-    .then((res) => (res.ok ? res.json() : null))
-    .then((data) => {
-      if (!data) return;
-      if (data.hasVoted) {
-        setStoredVote(pollId, { option: data.votedOption, stats: data });
-        updatePollUI(poll, data.votedOption, data);
-      } else if (typeof data.totalVotes === "number" && totalCountEl && !poll.classList.contains("is-voted")) {
-        totalCountEl.textContent = `${data.totalVotes} 人参与`;
-      }
-    })
-    .catch(() => {});
+    fetch(`${endpoint}?${query.toString()}`, { credentials: "same-origin", cache: "no-store" })
+      .then((res) => (res.ok && res.headers.get("content-type")?.includes("application/json") ? res.json() : null))
+      .then((data) => {
+        if (!data) return;
+        if (data.hasVoted) {
+          setStoredVote(pollId, { option: data.votedOption, stats: data, localOnly: false });
+          updatePollUI(poll, data.votedOption, data, { localOnly: false });
+        } else if (localVote?.localOnly) {
+          // Clear unrecorded offline preview vote now that real server is reachable
+          clearStoredVote(pollId);
+          resetPollUI(poll, typeof data.totalVotes === "number" ? data.totalVotes : 0);
+        } else if (typeof data.totalVotes === "number" && totalCountEl && !poll.classList.contains("is-voted")) {
+          totalCountEl.textContent = t.participants(data.totalVotes);
+        }
+      })
+      .catch(() => {});
+  }
 
   // Handle radio selection
   form.addEventListener("change", () => {
@@ -144,6 +256,7 @@ function initPoll(poll) {
     if (checked) {
       checked.closest(".poll-option")?.classList.add("is-selected");
       if (submitBtn) submitBtn.disabled = false;
+      if (statusEl) statusEl.textContent = "";
     }
   });
 
@@ -158,50 +271,67 @@ function initPoll(poll) {
     const optionIndex = Number(checked.value);
     if (Number.isNaN(optionIndex)) return;
 
+    if (!backendEnabled) {
+      setStoredVote(pollId, { option: optionIndex, stats: null, localOnly: true });
+      updatePollUI(poll, optionIndex, null, { localOnly: true });
+      if (statusEl) statusEl.textContent = t.localPreview;
+      return;
+    }
+
     if (submitBtn) {
       submitBtn.disabled = true;
-      submitBtn.textContent = "提交中...";
+      submitBtn.textContent = t.submitting;
     }
 
     try {
       const response = await fetch(endpoint, {
         method: "POST",
-        headers: { "content-type": "application/json" },
+        headers: { "content-type": "application/json", accept: "application/json" },
+        credentials: "same-origin",
+        cache: "no-store",
         body: JSON.stringify({
           id: pollId,
           path: location.pathname,
           optionIndex,
+          optionCount: options.length,
           voterToken: getVoterToken(),
         }),
       });
 
-      const result = await response.json();
+      const isJson = response.headers.get("content-type")?.includes("application/json");
+      const result = isJson ? await response.json().catch(() => ({})) : {};
+
       if (response.ok && (result.ok || result.error === "already_voted")) {
         const votedOption = result.votedOption !== undefined ? result.votedOption : optionIndex;
-        setStoredVote(pollId, { option: votedOption, stats: result });
-        updatePollUI(poll, votedOption, result);
+        setStoredVote(pollId, { option: votedOption, stats: result, localOnly: false });
+        updatePollUI(poll, votedOption, result, { localOnly: false });
         if (statusEl) {
-          statusEl.textContent = result.error === "already_voted" ? "您已投过票" : "✓ 投票成功";
+          statusEl.textContent = result.error === "already_voted" ? t.alreadyVoted : t.voteSuccess;
         }
-      } else {
-        throw new Error(result.error || "failed");
+        return;
+      }
+
+      // Static preview server returning 404 HTML: allow local preview without poisoning server state
+      if (response.status === 404 && !isJson) {
+        setStoredVote(pollId, { option: optionIndex, stats: null, localOnly: true });
+        updatePollUI(poll, optionIndex, null, { localOnly: true });
+        if (statusEl) statusEl.textContent = t.localPreview;
+        return;
+      }
+
+      // Transient server / rate-limit / validation error: keep form unlocked for retry
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = t.vote;
+      }
+      if (statusEl) {
+        statusEl.textContent = response.status === 429 ? t.rateLimited : t.voteFailed;
       }
     } catch {
-      // Offline fallback: calculate local distribution and reveal answers
-      const countList = new Array(options.length).fill(0);
-      countList[optionIndex] = 1;
-      const pctList = new Array(options.length).fill(0);
-      pctList[optionIndex] = 100;
-
-      const fallbackStats = {
-        totalVotes: 1,
-        counts: countList,
-        percentages: pctList,
-      };
-
-      setStoredVote(pollId, { option: optionIndex, stats: fallbackStats });
-      updatePollUI(poll, optionIndex, fallbackStats);
-      if (statusEl) statusEl.textContent = "✓ 投票成功";
+      // Genuine network offline fallback: reveal locally with localOnly=true so online reload recovers
+      setStoredVote(pollId, { option: optionIndex, stats: null, localOnly: true });
+      updatePollUI(poll, optionIndex, null, { localOnly: true });
+      if (statusEl) statusEl.textContent = t.localPreview;
     }
   });
 }

@@ -140,6 +140,7 @@ html[data-navigation-direction="back"]::view-transition-new(freshmark-main) { an
 .freshmark-poll.is-voted .poll-option.is-correct-answer { border-color:#10b981; }
 .freshmark-poll.is-voted .poll-option.is-correct-answer .poll-result-bar { background:color-mix(in srgb,#10b981 22%,transparent); }
 .freshmark-poll.is-voted .poll-option.is-correct-answer::after { content:"✓ 正确选项"; position:relative; z-index:2; flex-shrink:0; white-space:nowrap; align-self:center; margin-left:0; padding:2px 8px; border-radius:4px; font-size:.78em; font-weight:600; line-height:1.5; background:#10b981; color:#fff; }
+html[lang^="en"] .freshmark-poll.is-voted .poll-option.is-correct-answer::after { content:"✓ Correct"; }
 .poll-actions { display:flex; align-items:center; justify-content:space-between; gap:16px; padding-top:4px; }
 .poll-submit-btn { padding:7px 20px; border:1px solid var(--accent); border-radius:999px; background:var(--accent); color:#fff; font-size:.92em; font-weight:600; cursor:pointer; transition:opacity .18s ease,transform .14s ease,background-color .18s ease; }
 .poll-submit-btn:hover:not(:disabled) { opacity:.9; transform:translateY(-1px); }

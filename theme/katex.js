@@ -13,6 +13,7 @@ export function renderMathList(formulas) {
     formula.setAttribute("aria-label", source);
     katex.render(source, formula, {
       ...katexOptions,
+      macros: { ...katexOptions.macros },
       displayMode: formula.hasAttribute("data-math-display"),
     });
     formula.dataset.mathUpgraded = "1";

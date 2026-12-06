@@ -64,7 +64,7 @@ const json = (response, status, value) => send(response, status, JSON.stringify(
 async function readBody(request, limit) {
   const chunks = [];
   let size = 0;
-  for await (const chunk of request) {
+  for await (const chunk of request.iterator({ destroyOnReturn: false })) {
     size += chunk.length;
     if (size > limit) throw new EditorError(413, "Request body too large");
     chunks.push(chunk);
@@ -89,10 +89,10 @@ const fromLoopback = (request) => ["127.0.0.1", "::1", "::ffff:127.0.0.1"].inclu
 const trustedLocal = (request) => fromLoopback(request) && loopbackNames.has(hostName(request));
 const cookieToken = (request) => String(request.headers.cookie || "").match(/(?:^|;\s*)fm_editor=([^;]+)/)?.[1];
 
-async function serveStatic(response, file, type) {
+async function serveStatic(response, file, type, extraHeaders = {}) {
   const contents = await fs.readFile(file).catch(() => null);
   if (!contents) return send(response, 404, "Not found");
-  send(response, 200, contents, { "content-type": type, "cache-control": "no-cache" });
+  send(response, 200, contents, { "content-type": type, "cache-control": "no-cache", ...extraHeaders });
 }
 
 async function handleApi(request, response, url) {
@@ -131,9 +131,19 @@ const server = http.createServer(async (request, response) => {
     }
     if (url.pathname.startsWith("/content/")) {
       if (!trustedLocal(request) && !tokenMatches(cookieToken(request))) return send(response, 401, "Unauthorized");
-      const relative = decodeURIComponent(url.pathname.slice("/content/".length));
+      let relative;
+      try { relative = decodeURIComponent(url.pathname.slice("/content/".length)); }
+      catch { throw new EditorError(400, "Invalid path"); }
       const extension = path.extname(relative).toLowerCase();
-      return await serveStatic(response, resolveContentPath(contentDir, relative, { extensions: Object.keys(imageTypes) }), imageTypes[extension]);
+      return await serveStatic(
+        response,
+        resolveContentPath(contentDir, relative, { extensions: Object.keys(imageTypes) }),
+        imageTypes[extension],
+        {
+          "content-security-policy": "default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; frame-ancestors 'self'; sandbox",
+          "x-frame-options": "SAMEORIGIN",
+        },
+      );
     }
     if (url.pathname === "/assets/editor.js") return send(response, 200, (await bundle()).js, { "content-type": types[".js"], "cache-control": "no-cache" });
     if (url.pathname === "/assets/editor.css") return send(response, 200, (await bundle()).css, { "content-type": types[".css"], "cache-control": "no-cache" });
@@ -154,7 +164,10 @@ const server = http.createServer(async (request, response) => {
     }
     send(response, 404, "Not found");
   } catch (error) {
-    if (error instanceof EditorError) return json(response, error.status, { error: error.message, ...(error.currentHash ? { currentHash: error.currentHash } : {}) });
+    if (error instanceof EditorError) {
+      if (error.status === 413) response.setHeader("connection", "close");
+      return json(response, error.status, { error: error.message, ...(error.currentHash ? { currentHash: error.currentHash } : {}) });
+    }
     if (error.code === "ENOENT") return json(response, 404, { error: "Not found" });
     console.error(error);
     json(response, 500, { error: error.message });

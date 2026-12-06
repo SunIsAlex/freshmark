@@ -4,7 +4,7 @@ import os from "node:os";
 import path from "node:path";
 import test from "node:test";
 import { generateMarkdown, renderTemplate, slugify, yamlList } from "../lib/templates.mjs";
-import { parseArgs, resolveOutput, templateVariables } from "../scripts/new.mjs";
+import { parseArgs, resolveOutput, safeName, templateVariables } from "../scripts/new.mjs";
 
 test("template helpers create safe Markdown values", () => {
   assert.equal(slugify(" A Thoughtful Post! "), "a-thoughtful-post");
@@ -46,4 +46,13 @@ test("generator creates parent directories and refuses accidental overwrites", a
   await assert.rejects(generateMarkdown({ template, destination, variables: { title: "Second" } }), { code: "EEXIST" });
   await generateMarkdown({ template, destination, variables: { title: "Second" }, force: true });
   assert.equal(await fs.readFile(destination, "utf8"), "# Second\n");
+});
+
+
+test("safeName rejects empty slugs and path traversal in template or slug arguments", () => {
+  assert.equal(safeName("valid-slug_1", "slug"), "valid-slug_1");
+  for (const invalid of ["", "../README", "nested/slug", ".hidden", "-leading-dash"]) {
+    assert.throws(() => safeName(invalid, "slug"), /only letters, numbers, hyphens, and underscores/);
+  }
+  assert.throws(() => templateVariables(parseArgs(["???"])), /slug may contain only/);
 });

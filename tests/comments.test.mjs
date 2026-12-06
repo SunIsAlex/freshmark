@@ -15,6 +15,8 @@ import {
 import commentHandler, { config as submitConfig } from "../netlify/functions/comment.mjs";
 import commentsHandler, { config as listConfig } from "../netlify/functions/comments.mjs";
 import adminHandler from "../netlify/functions/comment-admin.mjs";
+import registerHandler from "../netlify/functions/auth-register.mjs";
+import { setStoreFactory } from "../netlify/lib/store.mjs";
 import { sendRegistrationVerification } from "../netlify/lib/mailer.mjs";
 import { renderCommentMarkdown } from "../netlify/lib/comment-markdown.mjs";
 
@@ -264,4 +266,52 @@ test("public comment endpoints declare separate platform rate limits", () => {
   assert.equal(submitConfig.method, "POST");
   assert.equal(submitConfig.rateLimit.windowLimit, 5);
   assert.deepEqual(submitConfig.rateLimit.aggregateBy, ["ip", "domain"]);
+});
+
+test("auth-register maps mailer 429 to HTTP 429 and masks internal storage error codes", async () => {
+  const prevComments = process.env.FRESHMARK_COMMENTS;
+  const prevAuth = process.env.FRESHMARK_COMMENTS_AUTH;
+  const prevEndpoint = process.env.FRESHMARK_MAILER_ENDPOINT;
+  const prevToken = process.env.FRESHMARK_MAILER_TOKEN;
+  const prevFetch = globalThis.fetch;
+  process.env.FRESHMARK_COMMENTS = "true";
+  process.env.FRESHMARK_COMMENTS_AUTH = "true";
+  process.env.FRESHMARK_MAILER_ENDPOINT = "https://mailer.example/send";
+  process.env.FRESHMARK_MAILER_TOKEN = "secret";
+  try {
+    setStoreFactory(() => ({
+      async get() {
+        const err = new Error("disk full");
+        err.code = "ENOSPC";
+        throw err;
+      },
+    }));
+    const storageFail = await registerHandler(new Request("https://example.com/api/auth/register", {
+      method: "POST",
+      headers: { "content-type": "application/json", origin: "https://example.com" },
+      body: JSON.stringify({ name: "Alex", email: "alex@example.com", password: "correct horse" }),
+    }));
+    assert.equal(storageFail.status, 503);
+    assert.deepEqual(await storageFail.json(), { error: "unavailable" });
+
+    setStoreFactory(() => ({
+      async get() { return null; },
+      async setJSON() { return { modified: true }; },
+      async delete() {},
+    }));
+    globalThis.fetch = async () => new Response(JSON.stringify({ error: "rate_limited" }), { status: 429 });
+    const rateLimited = await registerHandler(new Request("https://example.com/api/auth/register", {
+      method: "POST",
+      headers: { "content-type": "application/json", origin: "https://example.com" },
+      body: JSON.stringify({ name: "Alex", email: "alex@example.com", password: "correct horse" }),
+    }));
+    assert.equal(rateLimited.status, 429);
+    assert.deepEqual(await rateLimited.json(), { error: "rate_limited" });
+  } finally {
+    globalThis.fetch = prevFetch;
+    if (prevComments === undefined) delete process.env.FRESHMARK_COMMENTS; else process.env.FRESHMARK_COMMENTS = prevComments;
+    if (prevAuth === undefined) delete process.env.FRESHMARK_COMMENTS_AUTH; else process.env.FRESHMARK_COMMENTS_AUTH = prevAuth;
+    if (prevEndpoint === undefined) delete process.env.FRESHMARK_MAILER_ENDPOINT; else process.env.FRESHMARK_MAILER_ENDPOINT = prevEndpoint;
+    if (prevToken === undefined) delete process.env.FRESHMARK_MAILER_TOKEN; else process.env.FRESHMARK_MAILER_TOKEN = prevToken;
+  }
 });

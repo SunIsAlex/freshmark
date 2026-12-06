@@ -15,6 +15,7 @@ import {
   commentsAuthEnabled as resolveCommentsAuthEnabled,
   commentsEnabled as resolveCommentsEnabled,
   netlifyFunctionsEnabled,
+  pollsEnabled as resolvePollsEnabled,
   resolveBaseUrl,
 } from "../lib/site-config.mjs";
 
@@ -47,6 +48,7 @@ const viewsEnabled = netlifyFunctionsEnabled();
 const viewsEndpoint = "/api/views";
 const commentsEnabled = resolveCommentsEnabled();
 const commentsAuthEnabled = resolveCommentsAuthEnabled();
+const pollsEnabled = resolvePollsEnabled() && (viewsEnabled || commentsEnabled || process.env.FRESHMARK_POLLS !== undefined);
 const commentsListEndpoint = "/api/comments";
 const commentsSubmitEndpoint = "/api/comments/submit";
 const commentsAuthEndpoints = {
@@ -136,7 +138,7 @@ async function loadPosts(renderOnlySource = "") {
     const date = String(data.date).slice(0, 10);
     const shouldRender = !renderOnlySource || sourceFile === renderOnlySource;
     const { html, headings, spaHtml, spaHeadings } = shouldRender
-      ? await buildWorkers.run("render-markdown", { body, sourceFile })
+      ? await buildWorkers.run("render-markdown", { body, sourceFile, locale })
       : { html: "", headings: [], spaHtml: "", spaHeadings: [] };
     const words = body.replace(/[#*`>\[\]()_-]/g, " ").split(/\s+/).filter(Boolean).length;
     const relativeSlug = sourceFile.slice(0, -suffix.length).replace(/(^|\/)index$/, "");
@@ -150,14 +152,18 @@ async function loadPosts(renderOnlySource = "") {
   }));
   const posts = loadedPosts.filter(Boolean);
   const groups = new Map();
+  const postsByPath = new Map();
   for (const post of posts) {
     if (!groups.has(post.translationKey)) groups.set(post.translationKey, new Map());
     groups.get(post.translationKey).set(post.locale, post);
+    postsByPath.set(localizedPath(post.locale, `/posts/${post.slug}/`), post);
   }
   for (const post of posts) {
     post.translations = groups.get(post.translationKey);
     const alternateLocale = locales[post.locale].alternate;
-    const alternatePost = post.translations.get(alternateLocale);
+    const explicitAlternate = post.alternate ? postsByPath.get(post.alternate) : null;
+    const alternatePost = post.translations.get(alternateLocale)
+      || (explicitAlternate?.locale === alternateLocale ? explicitAlternate : null);
     post.hasTranslation = Boolean(alternatePost);
     post.alternatePath = alternatePost ? localizedPath(alternateLocale, `/posts/${alternatePost.slug}/`) : localizedPath(alternateLocale, "/");
   }
@@ -195,10 +201,9 @@ function page({ locale = defaultLocale, title, description, content, article = f
   const fullTitle = title ? `${escapeHtml(title)} — ${escapeHtml(config.title)}` : `${escapeHtml(config.title)} — ${escapeHtml(messages.siteDescription)}`;
   const stylesUrl = assetHref("/assets/styles.css");
   const deferredStyles = `<link rel="modulepreload" href="${assetHref("/assets/app.js")}"><link rel="stylesheet" href="${stylesUrl}" media="print" onload="this.onload=null;this.media='all'"><noscript><link rel="stylesheet" href="${stylesUrl}"></noscript>`;
-  const mathStyles = content.includes('class="katex-html"') ? `<link rel="preload" href="${assetHref("/assets/katex.min.css")}" as="style" data-katex-styles onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="${assetHref("/assets/katex.min.css")}"></noscript>` : "";
   const defaultPath = locale === defaultLocale ? pathName : alternatePath;
   const alternateLink = hasAlternate ? `<link rel="alternate" hreflang="${alternate.language}" href="${absolute(alternatePath)}">` : "";
-  return `<!doctype html><html lang="${escapeHtml(messages.language)}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="${escapeHtml(config.themeColor)}"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="${escapeHtml(config.title)}"><title>${fullTitle}</title><meta name="description" content="${escapeHtml(pageDescription)}"><link rel="canonical" href="${absolute(pathName)}"><link rel="alternate" hreflang="${messages.language}" href="${absolute(pathName)}">${alternateLink}<link rel="alternate" hreflang="x-default" href="${absolute(defaultPath)}"><link rel="manifest" href="${localeHref(locale, "/manifest.webmanifest")}"><link rel="icon" href="${href("/favicon.svg")}" type="image/svg+xml"><link rel="apple-touch-icon" href="${href("/icons/apple-touch-icon.png")}"><link rel="alternate" type="application/rss+xml" title="${escapeHtml(config.title)} RSS" href="${localeHref(locale, "/rss.xml")}"><script>try{var d=document.documentElement,s=localStorage.getItem('freshmark-skin');d.dataset.theme=localStorage.getItem('freshmark-theme')||'';if(/^(${skinNames.join("|")})$/.test(s)){var l=document.createElement('link');l.rel='stylesheet';l.href=${JSON.stringify(assetHref("/assets/skins.css"))};l.setAttribute('blocking','render');l.setAttribute('data-skin-styles','');document.head.appendChild(l);d.dataset.skin=s}}catch(e){}</script><style data-critical>${criticalCss}</style>${mathStyles}${deferredStyles}</head><body><div class="site-shell"><div class="ambient"></div>${article ? '<div class="reading-progress" data-reading-progress></div>' : ""}${header(locale, alternatePath)}${content}${footer(locale)}</div>${searchModal(locale)}<script>window.FRESHMARK={basePath:${JSON.stringify(basePath)},title:${JSON.stringify(config.title)},locale:${JSON.stringify(locale)},language:${JSON.stringify(messages.language)},messages:${serializedClientMessages[locale]},localeRoot:${JSON.stringify(localeHref(locale, "/"))},alternateRoot:${JSON.stringify(localeHref(alternateLocale, "/"))},postsRoot:${JSON.stringify(localeHref(locale, "/posts/"))},searchIndexPath:${JSON.stringify(localeHref(locale, "/search-index.json"))},assetVersion:${JSON.stringify(assetVersion)},skinStyles:${JSON.stringify(assetHref("/assets/skins.css"))},views:${JSON.stringify({ enabled: viewsEnabled, endpoint: viewsEndpoint })},comments:${JSON.stringify({ enabled: commentsEnabled, auth: commentsAuthEnabled, listEndpoint: commentsListEndpoint, submitEndpoint: commentsSubmitEndpoint, authEndpoints: commentsAuthEndpoints })},poll:${JSON.stringify({ endpoint: "/api/poll" })}};</script><script type="module" src="${assetHref("/assets/app.js")}"></script></body></html>`;
+  return `<!doctype html><html lang="${escapeHtml(messages.language)}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="${escapeHtml(config.themeColor)}"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="${escapeHtml(config.title)}"><title>${fullTitle}</title><meta name="description" content="${escapeHtml(pageDescription)}"><link rel="canonical" href="${absolute(pathName)}"><link rel="alternate" hreflang="${messages.language}" href="${absolute(pathName)}">${alternateLink}<link rel="alternate" hreflang="x-default" href="${absolute(defaultPath)}"><link rel="manifest" href="${localeHref(locale, "/manifest.webmanifest")}"><link rel="icon" href="${href("/favicon.svg")}" type="image/svg+xml"><link rel="apple-touch-icon" href="${href("/icons/apple-touch-icon.png")}"><link rel="alternate" type="application/rss+xml" title="${escapeHtml(config.title)} RSS" href="${localeHref(locale, "/rss.xml")}"><script>try{var d=document.documentElement,s=localStorage.getItem('freshmark-skin');d.dataset.theme=localStorage.getItem('freshmark-theme')||'';if(/^(${skinNames.join("|")})$/.test(s)){var l=document.createElement('link');l.rel='stylesheet';l.href=${JSON.stringify(assetHref("/assets/skins.css"))};l.setAttribute('blocking','render');l.setAttribute('data-skin-styles','');document.head.appendChild(l);d.dataset.skin=s}}catch(e){}</script><style data-critical>${criticalCss}</style>${deferredStyles}</head><body><div class="site-shell"><div class="ambient"></div>${article ? '<div class="reading-progress" data-reading-progress></div>' : ""}${header(locale, alternatePath)}${content}${footer(locale)}</div>${searchModal(locale)}<script>window.FRESHMARK={basePath:${JSON.stringify(basePath)},title:${JSON.stringify(config.title)},locale:${JSON.stringify(locale)},language:${JSON.stringify(messages.language)},messages:${serializedClientMessages[locale]},localeRoot:${JSON.stringify(localeHref(locale, "/"))},alternateRoot:${JSON.stringify(localeHref(alternateLocale, "/"))},postsRoot:${JSON.stringify(localeHref(locale, "/posts/"))},searchIndexPath:${JSON.stringify(localeHref(locale, "/search-index.json"))},assetVersion:${JSON.stringify(assetVersion)},skinStyles:${JSON.stringify(assetHref("/assets/skins.css"))},views:${JSON.stringify({ enabled: viewsEnabled, endpoint: viewsEndpoint })},comments:${JSON.stringify({ enabled: commentsEnabled, auth: commentsAuthEnabled, listEndpoint: commentsListEndpoint, submitEndpoint: commentsSubmitEndpoint, authEndpoints: commentsAuthEndpoints })},poll:${JSON.stringify({ enabled: pollsEnabled, endpoint: "/api/poll" })}};</script><script type="module" src="${assetHref("/assets/app.js")}"></script></body></html>`;
 }
 
 function webManifest(locale = defaultLocale) {
@@ -414,7 +419,11 @@ async function copyPostAssets(post) {
   await fs.mkdir(outputDirectory, { recursive: true });
   await fs.cp(sourceDirectory, outputDirectory, {
     recursive: true,
-    filter: (source) => source === sourceDirectory || (!source.endsWith(".md") && !source.endsWith(".md.bak")),
+    filter: (source) => {
+      if (source === sourceDirectory) return true;
+      const base = path.basename(source);
+      return !base.startsWith(".") && !/\.(?:md|bak|tmp|swp)$/i.test(base) && !base.endsWith("~");
+    },
   });
 }
 

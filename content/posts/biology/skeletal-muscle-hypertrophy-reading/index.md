@@ -182,7 +182,7 @@ Clearly, we do not have a complete picture of the loading-induced hypertrophic p
 
 ![Figure 1: Relationship between exogenous and endogenous variables in skeletal muscle hypertrophy](fig1-exogenous-endogenous.svg)
 
-*Figure 1. Schematic summary of how exogenous stimuli act through endogenous molecular mediators to drive skeletal muscle hypertrophy (adapted from Joanisse et al., 2020).*
+*Figure 1. Schematic summary of how exogenous stimuli act through endogenous molecular mediators to drive skeletal muscle hypertrophy (adapted from Joanisse et al., 2020).*<br>
 *图 1. 外源性刺激经由内源性分子通路驱动骨骼肌肥大的机制示意图（改编自 Joanisse 等，2020）。*
 
 | 类别（Category） | 核心因素（Key Factors） | 证据与核心结论（Evidence &amp; Key Takeaways） |
@@ -251,7 +251,7 @@ We speculate that the overall increased protein turnover (as a result of cumulat
 
 ![Figure 2: Muscle protein turnover in untrained versus trained states](fig2-protein-turnover.svg)
 
-*Figure 2. Schematic time-course of MPS, MPB, and net protein balance (NPB) across fasted, RE + fasted, and RE + fed states in untrained versus trained muscle (adapted from Joanisse et al., 2020).*
+*Figure 2. Schematic time-course of MPS, MPB, and net protein balance (NPB) across fasted, RE + fasted, and RE + fed states in untrained versus trained muscle (adapted from Joanisse et al., 2020).*<br>
 *图 2. 未受训与长期受训骨骼肌在空腹静息、空腹抗阻与抗阻+进食状态下的 MPS、MPB 及净蛋白平衡（NPB）动态示意图（改编自 Joanisse 等，2020）。*
 
 | 生理状态（Physiological State） | 肌肉蛋白合成（MPS） | 肌肉蛋白分解（MPB） | 净蛋白平衡（NPB） |
@@ -358,7 +358,7 @@ Skeletal muscle is a **post-mitotic** tissue; therefore, the addition of new myo
 
 ![Figure 3: Satellite cells and the myonuclear domain theory of muscle hypertrophy](fig3-satellite-cells-myonuclear-domain.svg)
 
-*Figure 3. Schematic overview of the myogenic program, myonuclear accretion, and myonuclear domain theory.*
+*Figure 3. Schematic overview of the myogenic program, myonuclear accretion, and myonuclear domain theory.*<br>
 *图 3. 成肌程序、肌核累积与肌核域理论示意图。*
 
 Activation of SCs occurs following various stimuli such as injury, damage, and exercise.

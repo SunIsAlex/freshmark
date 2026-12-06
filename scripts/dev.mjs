@@ -106,7 +106,10 @@ createServer(async (request, response) => {
     response.writeHead(200, { "content-type": types[path.extname(file)] || "application/octet-stream", "cache-control": "no-store" });
     response.end(data);
   } catch {
-    const fallback = await fs.readFile(path.join(output, "404.html"));
-    response.writeHead(404, { "content-type": "text/html; charset=utf-8" }); response.end(fallback);
+    const fallback = await fs.readFile(path.join(output, "404.html")).catch(() => "404 Not Found");
+    response.writeHead(404, {
+      "content-type": typeof fallback === "string" ? "text/plain; charset=utf-8" : "text/html; charset=utf-8",
+    });
+    response.end(fallback);
   }
 }).listen(port, host, () => console.log(`Freshmark preview: http://${host}:${port}`));

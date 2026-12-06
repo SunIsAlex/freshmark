@@ -66,12 +66,27 @@ export function renderInline(text) {
   return parts.join("");
 }
 
+function safeTableHref(escapedHref) {
+  const raw = String(escapedHref || "")
+    .replaceAll("&amp;", "&")
+    .replaceAll("&quot;", '"')
+    .replace(/[\u0000-\u001f\u007f]/g, "")
+    .trim();
+  if (!raw) return "";
+  if (raw.startsWith("#") || raw.startsWith("/")) return escapedHref;
+  if (/^(?:https?:|mailto:|tel:)/i.test(raw)) return escapedHref;
+  return /^[^/?#]*:/.test(raw) ? "" : escapedHref;
+}
+
 function formatText(text) {
   return escapeHtml(text)
     .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
     .replace(/(^|[^*])\*([^*]+)\*/g, "$1<em>$2</em>")
     .replace(/~~(.+?)~~/g, "<del>$1</del>")
-    .replace(/\[([^\]]+)\]\(([^)\s]+)[^)]*\)/g, '<a href="$2">$1</a>');
+    .replace(/\[([^\]]+)\]\(([^)\s]+)[^)]*\)/g, (_, label, href) => {
+      const safe = safeTableHref(href);
+      return safe ? `<a href="${safe}" target="_blank" rel="noopener noreferrer">${label}</a>` : label;
+    });
 }
 
 class MathWidget extends WidgetType {

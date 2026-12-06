@@ -41,6 +41,7 @@ Environment overrides:
   FRESHMARK_GIT_BRANCH       Branch to deploy (default: vps-release)
   FRESHMARK_KEEP_RELEASES    Number of complete releases to retain (default: 3)
   FRESHMARK_BUILD_ENV_FILE   Root-readable build environment file
+  FRESHMARK_FORCE_BUILD      Set to true to always rebuild public/ on the VPS
   FRESHMARK_API_SERVICE      systemd API unit
   FRESHMARK_NPM_CACHE_DIR    Writable npm cache outside root's home directory
 EOF
@@ -306,7 +307,7 @@ export NPM_CONFIG_UPDATE_NOTIFIER=false
 
 (
   cd "$stage"
-  if [ -f "public/index.html" ] && [ -f "public/version.json" ]; then
+  if [ "$force" = false ] && [ "${FRESHMARK_FORCE_BUILD:-false}" != true ] && [ -f "public/index.html" ] && [ -f "public/version.json" ]; then
     npm ci --omit=dev
   else
     npm ci --include=dev

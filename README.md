@@ -262,20 +262,20 @@ editing the config file. An unset or blank value falls back to
 FRESHMARK_BASE_URL=https://preview.example.com npm run build
 ```
 
-### Optional Netlify view counts
+### Optional view counts
 
-Set `FRESHMARK_NETLIFY_FUNCTIONS=true` in Netlify and make it available to both
-the Builds and Functions scopes. The next deploy will show a site-wide view
-count in the footer and a per-article view count in article metadata:
+Set `FRESHMARK_NETLIFY_FUNCTIONS=true` when building the site and running the
+VPS API (`server/server.mjs`). The build will show a site-wide view count in the
+footer and a per-article view count in article metadata:
 
 ```bash
 FRESHMARK_NETLIFY_FUNCTIONS=true npm run build
 ```
 
-`netlify.toml` already configures `public/` as the publish directory and
-`netlify/functions/` as the Functions directory. Counts are stored persistently
-in Netlify Blobs. The function uses strongly consistent reads and conditional
-writes so concurrent visits do not overwrite one another.
+On the `vps` branch, counts are stored persistently in the atomic file-backed
+key/value store (`server/file-store.mjs`) under `FRESHMARK_DATA_DIR`. The
+handler uses strongly consistent reads and conditional writes so concurrent
+visits do not overwrite one another.
 
 The browser waits until after the first paint before sending the request. SPA
 navigation is counted after the new page has rendered; slow or failed counter
@@ -284,23 +284,24 @@ requests never block page rendering or navigation. Leave the variable unset
 
 ### Optional lightweight comments
 
-Set `FRESHMARK_COMMENTS=true` in Netlify for both the Builds and Functions
-scopes. Article pages will then use a framework-free comment form backed by
-Netlify Functions and Blobs:
+Set `FRESHMARK_COMMENTS=true` for both the static build and the VPS API
+environment. Article pages will then include a framework-free comment form
+backed by `/api/comments*` and the VPS file store:
 
 ```bash
 FRESHMARK_COMMENTS=true npm run build
 ```
 
-Comments accept plain text and never expose email addresses through the public
-API. The interface loads after the article has rendered, supports pagination,
-and stays isolated from article rendering when the backend is slow or
-unavailable. Submissions are protected by field and payload limits, a
-honeypot, same-origin checks, and Netlify's per-IP/domain rate limiting.
+Comments support safe Markdown (bold, emphasis, code, blockquotes, lists, and
+links) and never expose email addresses through the public API. The interface
+loads after the article has rendered, supports pagination, and stays isolated
+from article rendering when the backend is slow or unavailable. Submissions are
+protected by field and payload limits, a honeypot, same-origin checks, and
+Nginx per-IP rate limiting (`ops/freshmark-vps/nginx-rate-limits.conf`).
 
 To require a lightweight account before commenting, set the following
-variables. The auth switch must be available to both Builds and Functions; the
-mailer settings are Functions-only secrets:
+variables (the auth switch must be available to both the build and the API
+process; the mailer settings are runtime-only secrets):
 
 ```text
 FRESHMARK_COMMENTS_AUTH=true
