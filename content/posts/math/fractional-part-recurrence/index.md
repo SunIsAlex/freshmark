@@ -1,7 +1,7 @@
 ---
 title: "取余递推"
 date: "2026-10-11"
-summary: '6. 已知实数 $x_0\in[0,1)$，数列 $\{x_n\}$ 满足对任意的 $n\in\mathbf{N}^*$，有 $$x_n=\begin{cases}2x_{n-1}, & x_{n-1}<\dfrac{1}{2},\\[2mm] 2x_{n-1}-1, & x_{n-1}\geqslant\dfrac{1}{2}.\end{cases}$$ 若 $x_{2021}=x_0$，则所有可能的 $x_0$ 的个数为\ \ \ \ \ \ \ \ \ \ 。 A、$2021$'
+summary: '6. 已知实数 $x_0\in[0,1)$，数列 $\{x_n\}$ 满足对任意的 $n\in\mathbf{N}^*$，有 $x_n=\begin{cases}2x_{n-1}, & x_{n-1}<\frac{1}{2},\\ 2x_{n-1}-1, & x_{n-1}\geqslant\frac{1}{2}.\end{cases}$ 若 $x_{2021}=x_0$，则所有可能的 $x_0$ 的个数为 ______ 。 A、$2021$'
 lang: "zh"
 tags: []
 categories:

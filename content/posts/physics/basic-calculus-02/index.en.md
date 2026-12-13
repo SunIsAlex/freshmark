@@ -91,15 +91,12 @@ $=\frac{7}{2}\sin 2x$
 The following are commonly used indefinite integral tables:
 
 $$
-\begin{gathered}
-  % Common integrals for high-school physics competitions
-% ============ Basic integrals ============
+\begin{aligned}
 \int x^n\,dx &= \frac{x^{n+1}}{n+1}+C, \quad n\neq -1 \\
 \int \frac{1}{x}\,dx &= \ln|x|+C \\
 \int e^{ax}\,dx &= \frac{1}{a}e^{ax}+C \\
 \int a^{x}\,dx &= \frac{a^x}{\ln a}+C \\
 \int \ln x\,dx &= x\ln x - x+C \\
-% ============ Trigonometric functions ============
 \int \sin x\,dx &= -\cos x+C \\
 \int \cos x\,dx &= \sin x+C \\
 \int \tan x\,dx &= -\ln|\cos x|+C \\
@@ -107,26 +104,23 @@ $$
 \int \cos^2 x\,dx &= \frac{x}{2}+\frac{\sin 2x}{4}+C \\
 \int \sin(ax)\,dx &= -\frac{\cos(ax)}{a}+C \\
 \int \cos(ax)\,dx &= \frac{\sin(ax)}{a}+C \\
-% ============ Rational and radical forms ============
 \int \frac{dx}{x^2+a^2} &= \frac{1}{a}\arctan\frac{x}{a}+C \\
 \int \frac{dx}{x^2-a^2} &= \frac{1}{2a}\ln\left|\frac{x-a}{x+a}\right|+C \\
 \int \frac{dx}{\sqrt{a^2-x^2}} &= \arcsin\frac{x}{a}+C \\
 \int \frac{dx}{\sqrt{x^2\pm a^2}} &= \ln\left|x+\sqrt{x^2\pm a^2}\right|+C \\
 \int \sqrt{a^2-x^2}\,dx &= \frac{x\sqrt{a^2-x^2}}{2}+\frac{a^2}{2}\arcsin\frac{x}{a}+C \\
-% ============ Frequently used definite integrals ============
 \int_0^\infty e^{-ax}\,dx &= \frac{1}{a} \\
 \int_0^\infty x^n e^{-ax}\,dx &= \frac{n!}{a^{n+1}} \\
 \int_{-\infty}^{+\infty} e^{-x^2}\,dx &= \sqrt{\pi} \\
 \int_0^{\pi} \sin^2\theta\,d\theta = \int_0^{\pi}\cos^2\theta\,d\theta &= \frac{\pi}{2} \\
 \int_0^{2\pi} \sin^2\theta\,d\theta = \int_0^{2\pi}\cos^2\theta\,d\theta &= \pi \\
-% ============ Integration by parts ============
 \int u\,dv &= uv - \int v\,du \\
 \int x e^{ax}\,dx &= \frac{e^{ax}}{a}\left(x-\frac{1}{a}\right)+C \\
 \int x\sin(ax)\,dx &= \frac{\sin(ax)}{a^2}-\frac{x\cos(ax)}{a}+C \\
 \int x\cos(ax)\,dx &= \frac{\cos(ax)}{a^2}+\frac{x\sin(ax)}{a}+C \\
 \int e^{ax}\sin(bx)\,dx &= \frac{e^{ax}(a\sin bx - b\cos bx)}{a^2+b^2}+C \\
 \int e^{ax}\cos(bx)\,dx &= \frac{e^{ax}(a\cos bx + b\sin bx)}{a^2+b^2}+C
-\end{gathered}
+\end{aligned}
 $$
 
 ### Description

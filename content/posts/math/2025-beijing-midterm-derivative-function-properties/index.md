@@ -36,7 +36,7 @@ $$-\frac\pi{3}\omega+\frac\pi6=-\frac\pi2+2k\pi,k\in\Z\\
 
 $$\frac\pi6\omega+\frac\pi6\gt\frac\pi2\\
 \omega\gt2\\
-k=-1,\omega_\min=8$$
+k=-1,\omega_{\min}=8$$
 
 正确答案:B
 
