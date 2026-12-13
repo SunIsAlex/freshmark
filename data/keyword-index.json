@@ -1,0 +1,649 @@
+{
+  "version": 1,
+  "model": "BGE-M3 + BGE-Reranker-v2-M3 Prerequisite Keyword Indexer (Colab NVIDIA L4)",
+  "method": "bge-m3-rerank-prerequisite-keywords",
+  "generatedAt": "2026-12-13T03:24:27.765868+00:00",
+  "locales": {
+    "zh": {
+      "glossary": [
+        {
+          "term": "极限",
+          "targetSlug": "physics/basic-calculus-01",
+          "targetTitle": "微积分基础导论:极限与导数",
+          "targetDate": "2026-05-17",
+          "targetRole": "theory",
+          "subject": "physics",
+          "authority": 0.5154,
+          "mentions": 9
+        },
+        {
+          "term": "复数",
+          "targetSlug": "math/2027-strong-foundation-plan/complex-numbers",
+          "targetTitle": "[2027强基计划]复数",
+          "targetDate": "2026-08-04",
+          "targetRole": "theory",
+          "subject": "math",
+          "authority": 0.2938,
+          "mentions": 8
+        },
+        {
+          "term": "直线方程",
+          "targetSlug": "math/family-of-straight-lines",
+          "targetTitle": "[解析几何]直线系",
+          "targetDate": "2026-11-08",
+          "targetRole": "theory",
+          "subject": "math",
+          "authority": 0.7328,
+          "mentions": 4
+        },
+        {
+          "term": "均值不等式",
+          "targetSlug": "math/2027-strong-foundation-plan/02-AM-GM-inequalities",
+          "targetTitle": "2027 年强基计划数学：均值不等式",
+          "targetDate": "2026-07-11",
+          "targetRole": "theory",
+          "subject": "math",
+          "authority": 0.7014,
+          "mentions": 4
+        },
+        {
+          "term": "构造函数",
+          "targetSlug": "math/2027-strong-foundation-plan/03-constructing-functions",
+          "targetTitle": "[2027强基计划]构造函数",
+          "targetDate": "2026-07-31",
+          "targetRole": "theory",
+          "subject": "math",
+          "authority": 0.6231,
+          "mentions": 4
+        },
+        {
+          "term": "平面向量",
+          "targetSlug": "math/2027-strong-foundation-plan/09-plane-vectors",
+          "targetTitle": "[2027强基计划]平面向量",
+          "targetDate": "2026-08-02",
+          "targetRole": "theory",
+          "subject": "math",
+          "authority": 0.3876,
+          "mentions": 4
+        },
+        {
+          "term": "判别式",
+          "targetSlug": "math/cubic-function-properties",
+          "targetTitle": "一元三次方程的判别式",
+          "targetDate": "2026-08-08",
+          "targetRole": "theory",
+          "subject": "math",
+          "authority": 0.634,
+          "mentions": 3
+        },
+        {
+          "term": "焦点弦长公式",
+          "targetSlug": "math/focal-chord-length-formula",
+          "targetTitle": "圆锥曲线的焦半径公式",
+          "targetDate": "2026-05-10",
+          "targetRole": "theory",
+          "subject": "math",
+          "authority": 0.8189,
+          "mentions": 2
+        },
+        {
+          "term": "天体运动",
+          "targetSlug": "physics/universal-law-of-graviation",
+          "targetTitle": "天体运动:万有引力定律",
+          "targetDate": "2026-06-07",
+          "targetRole": "theory",
+          "subject": "physics",
+          "authority": 0.8828,
+          "mentions": 1
+        },
+        {
+          "term": "万有引力定律",
+          "targetSlug": "physics/universal-law-of-graviation",
+          "targetTitle": "天体运动:万有引力定律",
+          "targetDate": "2026-06-07",
+          "targetRole": "theory",
+          "subject": "physics",
+          "authority": 0.8407,
+          "mentions": 1
+        },
+        {
+          "term": "OpenClaw",
+          "targetSlug": "technology/openclaw-vps-operations",
+          "targetTitle": "把 AI 助手放进 VPS：OpenClaw 入门与轻量运维实战",
+          "targetDate": "2026-07-30",
+          "targetRole": "theory",
+          "subject": "technology",
+          "authority": 0.784,
+          "mentions": 1
+        },
+        {
+          "term": "一元三次方程",
+          "targetSlug": "math/cubic-function-properties",
+          "targetTitle": "一元三次方程的判别式",
+          "targetDate": "2026-08-08",
+          "targetRole": "theory",
+          "subject": "math",
+          "authority": 0.7805,
+          "mentions": 1
+        },
+        {
+          "term": "苏格拉底",
+          "targetSlug": "english/socrates",
+          "targetTitle": "雅典的牛虻：苏格拉底的生平、产婆术与未受审视的人生",
+          "targetDate": "2026-11-11",
+          "targetRole": "theory",
+          "subject": "english",
+          "authority": 0.7506,
+          "mentions": 1
+        },
+        {
+          "term": "产婆术",
+          "targetSlug": "english/haidian-love-in-my-family",
+          "targetTitle": "[海淀期中]\"爱在我家\"",
+          "targetDate": "2026-11-05",
+          "targetRole": "theory",
+          "subject": "english",
+          "authority": 0.6975,
+          "mentions": 1
+        },
+        {
+          "term": "配速法",
+          "targetSlug": "physics/particle-in-crossed-fields",
+          "targetTitle": "[高中电磁学]粒子在正交复合场中的运动",
+          "targetDate": "2026-12-06",
+          "targetRole": "theory",
+          "subject": "physics",
+          "authority": 0.6542,
+          "mentions": 1
+        },
+        {
+          "term": "氧化还原反应",
+          "targetSlug": "chemistry/inorganic/manganese",
+          "targetTitle": "[锰]五彩斑斓的黑",
+          "targetDate": "2026-07-25",
+          "targetRole": "theory",
+          "subject": "chemistry",
+          "authority": 0.603,
+          "mentions": 1
+        },
+        {
+          "term": "in the end",
+          "targetSlug": "english/at-the-end-vs-in-the-end",
+          "targetTitle": "从林肯公园到《指环王》：彻底分清 at the end 与 in the end 的细微差别",
+          "targetDate": "2026-11-20",
+          "targetRole": "theory",
+          "subject": "english",
+          "authority": 0.5888,
+          "mentions": 1
+        },
+        {
+          "term": "近观参差",
+          "targetSlug": "chinese/haidian-order-and-diversity",
+          "targetTitle": "[海淀期末]近观参差，远望整齐：审题、评价与升格成文",
+          "targetDate": "2026-11-22",
+          "targetRole": "theory",
+          "subject": "chinese",
+          "authority": 0.5798,
+          "mentions": 1
+        },
+        {
+          "term": "连续项",
+          "targetSlug": "math/consecutive-subsequence-sums",
+          "targetTitle": "连续项和构成的集合",
+          "targetDate": "2026-10-02",
+          "targetRole": "theory",
+          "subject": "math",
+          "authority": 0.3751,
+          "mentions": 1
+        }
+      ],
+      "linksByPost": {
+        "physics/velocity-matching-and-compound-fields": [
+          {
+            "term": "配速法",
+            "targetSlug": "physics/particle-in-crossed-fields",
+            "targetTitle": "[高中电磁学]粒子在正交复合场中的运动",
+            "subject": "physics",
+            "score": 0.8738
+          },
+          {
+            "term": "极限",
+            "targetSlug": "physics/basic-calculus-01",
+            "targetTitle": "微积分基础导论:极限与导数",
+            "subject": "physics",
+            "score": 0.646
+          }
+        ],
+        "chinese/shipei-essay-revision": [
+          {
+            "term": "近观参差",
+            "targetSlug": "chinese/haidian-order-and-diversity",
+            "targetTitle": "[海淀期末]近观参差，远望整齐：审题、评价与升格成文",
+            "subject": "chinese",
+            "score": 0.9141
+          }
+        ],
+        "english/duolingo/01-phrasal-verbs-and-actions": [
+          {
+            "term": "in the end",
+            "targetSlug": "english/at-the-end-vs-in-the-end",
+            "targetTitle": "从林肯公园到《指环王》：彻底分清 at the end 与 in the end 的细微差别",
+            "subject": "english",
+            "score": 0.7061
+          },
+          {
+            "term": "复数",
+            "targetSlug": "math/2027-strong-foundation-plan/complex-numbers",
+            "targetTitle": "[2027强基计划]复数",
+            "subject": "math",
+            "score": 0.3005
+          }
+        ],
+        "chinese/haidian-order-and-diversity": [
+          {
+            "term": "苏格拉底",
+            "targetSlug": "english/socrates",
+            "targetTitle": "雅典的牛虻：苏格拉底的生平、产婆术与未受审视的人生",
+            "subject": "english",
+            "score": 0.6728
+          }
+        ],
+        "english/socrates": [
+          {
+            "term": "产婆术",
+            "targetSlug": "english/haidian-love-in-my-family",
+            "targetTitle": "[海淀期中]\"爱在我家\"",
+            "subject": "english",
+            "score": 0.8544
+          }
+        ],
+        "math/2027-dxyz-weekly-test-08": [
+          {
+            "term": "焦点弦长公式",
+            "targetSlug": "math/focal-chord-length-formula",
+            "targetTitle": "圆锥曲线的焦半径公式",
+            "subject": "math",
+            "score": 0.9485
+          },
+          {
+            "term": "直线方程",
+            "targetSlug": "math/family-of-straight-lines",
+            "targetTitle": "[解析几何]直线系",
+            "subject": "math",
+            "score": 0.3256
+          },
+          {
+            "term": "判别式",
+            "targetSlug": "math/cubic-function-properties",
+            "targetTitle": "一元三次方程的判别式",
+            "subject": "math",
+            "score": 0.4371
+          }
+        ],
+        "math/conic-same-root-equations": [
+          {
+            "term": "直线方程",
+            "targetSlug": "math/family-of-straight-lines",
+            "targetTitle": "[解析几何]直线系",
+            "subject": "math",
+            "score": 0.6145
+          }
+        ],
+        "math/2022-labour-day/5-01-01": [
+          {
+            "term": "直线方程",
+            "targetSlug": "math/family-of-straight-lines",
+            "targetTitle": "[解析几何]直线系",
+            "subject": "math",
+            "score": 0.3178
+          }
+        ],
+        "math/2022-labour-day/4-30-01": [
+          {
+            "term": "焦点弦长公式",
+            "targetSlug": "math/focal-chord-length-formula",
+            "targetTitle": "圆锥曲线的焦半径公式",
+            "subject": "math",
+            "score": 0.9255
+          },
+          {
+            "term": "均值不等式",
+            "targetSlug": "math/2027-strong-foundation-plan/02-AM-GM-inequalities",
+            "targetTitle": "2027 年强基计划数学：均值不等式",
+            "subject": "math",
+            "score": 0.8314
+          },
+          {
+            "term": "直线方程",
+            "targetSlug": "math/family-of-straight-lines",
+            "targetTitle": "[解析几何]直线系",
+            "subject": "math",
+            "score": 0.6506
+          },
+          {
+            "term": "判别式",
+            "targetSlug": "math/cubic-function-properties",
+            "targetTitle": "一元三次方程的判别式",
+            "subject": "math",
+            "score": 0.5106
+          }
+        ],
+        "math/subsequence-sum-collection": [
+          {
+            "term": "连续项",
+            "targetSlug": "math/consecutive-subsequence-sums",
+            "targetTitle": "连续项和构成的集合",
+            "subject": "math",
+            "score": 0.7538
+          }
+        ],
+        "math/2025-beijing-midterm-derivative-function-properties": [
+          {
+            "term": "一元三次方程",
+            "targetSlug": "math/cubic-function-properties",
+            "targetTitle": "一元三次方程的判别式",
+            "subject": "math",
+            "score": 0.801
+          }
+        ],
+        "math/orthogonal-focal-chord-midpoints": [
+          {
+            "term": "判别式",
+            "targetSlug": "math/cubic-function-properties",
+            "targetTitle": "一元三次方程的判别式",
+            "subject": "math",
+            "score": 0.458
+          }
+        ],
+        "physics/particle-in-crossed-fields": [
+          {
+            "term": "复数",
+            "targetSlug": "math/2027-strong-foundation-plan/complex-numbers",
+            "targetTitle": "[2027强基计划]复数",
+            "subject": "math",
+            "score": 0.5661
+          }
+        ],
+        "english/duolingo/03-grammar-and-discourse": [
+          {
+            "term": "复数",
+            "targetSlug": "math/2027-strong-foundation-plan/complex-numbers",
+            "targetTitle": "[2027强基计划]复数",
+            "subject": "math",
+            "score": 0.3405
+          }
+        ],
+        "english/duolingo/07-work-business-and-logic": [
+          {
+            "term": "复数",
+            "targetSlug": "math/2027-strong-foundation-plan/complex-numbers",
+            "targetTitle": "[2027强基计划]复数",
+            "subject": "math",
+            "score": 0.3322
+          }
+        ],
+        "english/duolingo/08-arts-media-magic-and-space": [
+          {
+            "term": "复数",
+            "targetSlug": "math/2027-strong-foundation-plan/complex-numbers",
+            "targetTitle": "[2027强基计划]复数",
+            "subject": "math",
+            "score": 0.394
+          }
+        ],
+        "math/2026-beijing-senior3-midterm-selected-problems": [
+          {
+            "term": "平面向量",
+            "targetSlug": "math/2027-strong-foundation-plan/09-plane-vectors",
+            "targetTitle": "[2027强基计划]平面向量",
+            "subject": "math",
+            "score": 0.6864
+          },
+          {
+            "term": "复数",
+            "targetSlug": "math/2027-strong-foundation-plan/complex-numbers",
+            "targetTitle": "[2027强基计划]复数",
+            "subject": "math",
+            "score": 0.3803
+          }
+        ],
+        "math/2025-gaokao-math-quick-questions": [
+          {
+            "term": "复数",
+            "targetSlug": "math/2027-strong-foundation-plan/complex-numbers",
+            "targetTitle": "[2027强基计划]复数",
+            "subject": "math",
+            "score": 0.4694
+          }
+        ],
+        "math/2026-math-olympiad-preliminary-a": [
+          {
+            "term": "平面向量",
+            "targetSlug": "math/2027-strong-foundation-plan/09-plane-vectors",
+            "targetTitle": "[2027强基计划]平面向量",
+            "subject": "math",
+            "score": 0.5495
+          },
+          {
+            "term": "复数",
+            "targetSlug": "math/2027-strong-foundation-plan/complex-numbers",
+            "targetTitle": "[2027强基计划]复数",
+            "subject": "math",
+            "score": 0.6479
+          }
+        ],
+        "math/2027-strong-foundation-plan/solving-triangles": [
+          {
+            "term": "平面向量",
+            "targetSlug": "math/2027-strong-foundation-plan/09-plane-vectors",
+            "targetTitle": "[2027强基计划]平面向量",
+            "subject": "math",
+            "score": 0.7822
+          }
+        ],
+        "math/2027-strong-foundation-plan/complex-numbers": [
+          {
+            "term": "平面向量",
+            "targetSlug": "math/2027-strong-foundation-plan/09-plane-vectors",
+            "targetTitle": "[2027强基计划]平面向量",
+            "subject": "math",
+            "score": 0.726
+          }
+        ],
+        "math/angle-bisector": [
+          {
+            "term": "构造函数",
+            "targetSlug": "math/2027-strong-foundation-plan/03-constructing-functions",
+            "targetTitle": "[2027强基计划]构造函数",
+            "subject": "math",
+            "score": 0.5433
+          }
+        ],
+        "math/2027-hunan-nine-school-september-exam-t19": [
+          {
+            "term": "构造函数",
+            "targetSlug": "math/2027-strong-foundation-plan/03-constructing-functions",
+            "targetTitle": "[2027强基计划]构造函数",
+            "subject": "math",
+            "score": 0.6877
+          }
+        ],
+        "math/2026-high-school-opening-exam-question-bundle": [
+          {
+            "term": "构造函数",
+            "targetSlug": "math/2027-strong-foundation-plan/03-constructing-functions",
+            "targetTitle": "[2027强基计划]构造函数",
+            "subject": "math",
+            "score": 0.7417
+          }
+        ],
+        "math/2022-labour-day/5-01-02": [
+          {
+            "term": "均值不等式",
+            "targetSlug": "math/2027-strong-foundation-plan/02-AM-GM-inequalities",
+            "targetTitle": "2027 年强基计划数学：均值不等式",
+            "subject": "math",
+            "score": 0.7328
+          },
+          {
+            "term": "构造函数",
+            "targetSlug": "math/2027-strong-foundation-plan/03-constructing-functions",
+            "targetTitle": "[2027强基计划]构造函数",
+            "subject": "math",
+            "score": 0.6415
+          }
+        ],
+        "technology/安全报告": [
+          {
+            "term": "OpenClaw",
+            "targetSlug": "technology/openclaw-vps-operations",
+            "targetTitle": "把 AI 助手放进 VPS：OpenClaw 入门与轻量运维实战",
+            "subject": "technology",
+            "score": 0.885
+          }
+        ],
+        "chemistry/competition/2026-beijing-preliminary": [
+          {
+            "term": "氧化还原反应",
+            "targetSlug": "chemistry/inorganic/manganese",
+            "targetTitle": "[锰]五彩斑斓的黑",
+            "subject": "chemistry",
+            "score": 0.7392
+          }
+        ],
+        "math/2027-strong-foundation-plan/03-constructing-functions": [
+          {
+            "term": "均值不等式",
+            "targetSlug": "math/2027-strong-foundation-plan/02-AM-GM-inequalities",
+            "targetTitle": "2027 年强基计划数学：均值不等式",
+            "subject": "math",
+            "score": 0.8216
+          }
+        ],
+        "math/AM-GM-inequality-01": [
+          {
+            "term": "均值不等式",
+            "targetSlug": "math/2027-strong-foundation-plan/02-AM-GM-inequalities",
+            "targetTitle": "2027 年强基计划数学：均值不等式",
+            "subject": "math",
+            "score": 0.7164
+          }
+        ],
+        "physics/celestial-movement": [
+          {
+            "term": "万有引力定律",
+            "targetSlug": "physics/universal-law-of-graviation",
+            "targetTitle": "天体运动:万有引力定律",
+            "subject": "physics",
+            "score": 0.8963
+          }
+        ],
+        "physics/application-of-the-law-of-gravitation": [
+          {
+            "term": "天体运动",
+            "targetSlug": "physics/universal-law-of-graviation",
+            "targetTitle": "天体运动:万有引力定律",
+            "subject": "physics",
+            "score": 0.8876
+          },
+          {
+            "term": "极限",
+            "targetSlug": "physics/basic-calculus-01",
+            "targetTitle": "微积分基础导论:极限与导数",
+            "subject": "physics",
+            "score": 0.5099
+          }
+        ],
+        "english/duolingo/06-people-social-and-fitness": [
+          {
+            "term": "极限",
+            "targetSlug": "physics/basic-calculus-01",
+            "targetTitle": "微积分基础导论:极限与导数",
+            "subject": "physics",
+            "score": 0.3281
+          }
+        ],
+        "english/duolingo/09-az-index": [
+          {
+            "term": "极限",
+            "targetSlug": "physics/basic-calculus-01",
+            "targetTitle": "微积分基础导论:极限与导数",
+            "subject": "physics",
+            "score": 0.3342
+          }
+        ],
+        "physics/parallel-plate-capacitor": [
+          {
+            "term": "极限",
+            "targetSlug": "physics/basic-calculus-01",
+            "targetTitle": "微积分基础导论:极限与导数",
+            "subject": "physics",
+            "score": 0.5078
+          }
+        ],
+        "math/family-of-straight-lines": [
+          {
+            "term": "极限",
+            "targetSlug": "physics/basic-calculus-01",
+            "targetTitle": "微积分基础导论:极限与导数",
+            "subject": "physics",
+            "score": 0.5247
+          }
+        ],
+        "math/2027-strong-foundation-plan/advanced-sequences": [
+          {
+            "term": "极限",
+            "targetSlug": "physics/basic-calculus-01",
+            "targetTitle": "微积分基础导论:极限与导数",
+            "subject": "physics",
+            "score": 0.3501
+          }
+        ],
+        "math/2024-2026-beijing-first-mock-basic-properties-of-functions": [
+          {
+            "term": "极限",
+            "targetSlug": "physics/basic-calculus-01",
+            "targetTitle": "微积分基础导论:极限与导数",
+            "subject": "physics",
+            "score": 0.4301
+          }
+        ],
+        "math/LYW-math-lessons-review/001": [
+          {
+            "term": "极限",
+            "targetSlug": "physics/basic-calculus-01",
+            "targetTitle": "微积分基础导论:极限与导数",
+            "subject": "physics",
+            "score": 0.5951
+          }
+        ]
+      }
+    },
+    "en": {
+      "glossary": [
+        {
+          "term": "Conic Sections",
+          "targetSlug": "math/focal-chord-length-formula",
+          "targetTitle": "Focal Radius Formulas for Conic Sections",
+          "targetDate": "2026-05-10",
+          "targetRole": "theory",
+          "subject": "math",
+          "authority": 0.3732,
+          "mentions": 1
+        }
+      ],
+      "linksByPost": {
+        "physics/application-of-the-law-of-gravitation": [
+          {
+            "term": "Conic Sections",
+            "targetSlug": "math/focal-chord-length-formula",
+            "targetTitle": "Focal Radius Formulas for Conic Sections",
+            "subject": "math",
+            "score": 0.3157
+          }
+        ]
+      }
+    }
+  },
+  "corpusFingerprint": "f9d8de512fc2a8c6"
+}

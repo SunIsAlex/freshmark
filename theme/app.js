@@ -43,6 +43,7 @@ import { searchableLatexText } from "../lib/search-text.mjs";
   let viewRequest = 0;
   let commentSubmitLoaded;
   let navigationController;
+  let cleanupKnowledgeMap;
   const retryableOnce = (load) => {
     let pending;
     return () => (pending ||= load().catch((error) => {
@@ -108,6 +109,17 @@ import { searchableLatexText } from "../lib/search-text.mjs";
   const getCommentAuthModule = retryableOnce(() => import("./comment-auth.js"));
   const getPollModule = retryableOnce(() => import("./poll.js"));
   const getShareModule = retryableOnce(() => import("./share.js"));
+  const getKnowledgeMapModule = retryableOnce(() => import("./knowledge-map.js"));
+
+  function prepareKnowledgeMap(scope = document) {
+    cleanupKnowledgeMap?.();
+    cleanupKnowledgeMap = null;
+    const host = scope.querySelector("[data-knowledge-map]");
+    if (!host) return;
+    getKnowledgeMapModule().then((module) => {
+      if (host.isConnected) cleanupKnowledgeMap = module.mountKnowledgeMap(host);
+    }).catch(() => {});
+  }
 
   function prepareComments() {
     const section = document.querySelector("[data-comments]");
@@ -1059,6 +1071,7 @@ import { searchableLatexText } from "../lib/search-text.mjs";
         document.fonts?.ready.then(() => updateInlineMathOverflow(nextMain));
         prepareAnswerReveals(nextMain);
         preparePolls(nextMain);
+        prepareKnowledgeMap(nextMain);
         prepareGallery(nextMain);
         preloadPhotoSwipe(nextMain);
         scheduleArticlePrefetch(nextMain);
@@ -1199,6 +1212,7 @@ import { searchableLatexText } from "../lib/search-text.mjs";
     document.fonts?.ready.then(() => updateInlineMathOverflow());
     prepareAnswerReveals();
     preparePolls();
+    prepareKnowledgeMap();
     prepareGallery();
     const initialSearchMatch = highlightSearchTerm(initialUrl);
     if (initialSearchMatch) requestAnimationFrame(() => scrollToSearchHighlight(initialSearchMatch));

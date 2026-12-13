@@ -1,0 +1,5870 @@
+{
+  "version": 1,
+  "model": "BGE-M3 + BGE-Reranker-v2-M3 + UMAP (Colab NVIDIA L4)",
+  "method": "bge-m3-rerank-umap",
+  "generatedAt": "2026-12-07T00:05:53.077048+00:00",
+  "locales": {
+    "zh": {
+      "nodes": [
+        {
+          "slug": "biology/creatine-monohydrate-guide-reading",
+          "x": 0.3737,
+          "y": 0.4991,
+          "cluster": 7,
+          "clusterLabel": "化学 · 化学竞赛"
+        },
+        {
+          "slug": "chinese/shipei-essay-revision",
+          "x": 0.7551,
+          "y": 0.6556,
+          "cluster": 4,
+          "clusterLabel": "英语"
+        },
+        {
+          "slug": "physics/particle-in-crossed-fields",
+          "x": 0.1919,
+          "y": 0.3478,
+          "cluster": 3,
+          "clusterLabel": "物理 · 微积分"
+        },
+        {
+          "slug": "physics/velocity-matching-and-compound-fields",
+          "x": 0.2996,
+          "y": 0.3545,
+          "cluster": 3,
+          "clusterLabel": "物理 · 微积分"
+        },
+        {
+          "slug": "biology/skeletal-muscle-hypertrophy-reading",
+          "x": 0.2229,
+          "y": 0.3684,
+          "cluster": 4,
+          "clusterLabel": "英语"
+        },
+        {
+          "slug": "english/idiomatic-uses-of-feature",
+          "x": 0.8285,
+          "y": 0.9154,
+          "cluster": 2,
+          "clusterLabel": "英语"
+        },
+        {
+          "slug": "chinese/haidian-midterm-micro-writing-q1",
+          "x": 0.6568,
+          "y": 0.7084,
+          "cluster": 4,
+          "clusterLabel": "英语"
+        },
+        {
+          "slug": "math/orthogonal-focal-chord-midpoints",
+          "x": 0.0857,
+          "y": 0.2517,
+          "cluster": 5,
+          "clusterLabel": "数学"
+        },
+        {
+          "slug": "english/whereas-that-said-contrast-connectors",
+          "x": 0.8044,
+          "y": 0.833,
+          "cluster": 2,
+          "clusterLabel": "英语"
+        },
+        {
+          "slug": "chinese/haidian-order-and-diversity",
+          "x": 0.7273,
+          "y": 0.7113,
+          "cluster": 4,
+          "clusterLabel": "英语"
+        },
+        {
+          "slug": "physics/equivalent-source",
+          "x": 0.2452,
+          "y": 0.3393,
+          "cluster": 3,
+          "clusterLabel": "物理 · 微积分"
+        },
+        {
+          "slug": "chemistry/chemistry-experiment-operations",
+          "x": 0.2991,
+          "y": 0.4259,
+          "cluster": 7,
+          "clusterLabel": "化学 · 化学竞赛"
+        },
+        {
+          "slug": "english/duolingo/00-overview",
+          "x": 0.9084,
+          "y": 0.8192,
+          "cluster": 2,
+          "clusterLabel": "英语"
+        },
+        {
+          "slug": "english/duolingo/01-phrasal-verbs-and-actions",
+          "x": 0.9082,
+          "y": 0.9156,
+          "cluster": 2,
+          "clusterLabel": "英语"
+        },
+        {
+          "slug": "english/duolingo/02-idioms-and-spoken",
+          "x": 0.866,
+          "y": 0.92,
+          "cluster": 2,
+          "clusterLabel": "英语"
+        },
+        {
+          "slug": "english/duolingo/03-grammar-and-discourse",
+          "x": 0.8122,
+          "y": 0.8687,
+          "cluster": 2,
+          "clusterLabel": "英语"
+        },
+        {
+          "slug": "english/duolingo/04-home-food-and-shopping",
+          "x": 0.8424,
+          "y": 0.847,
+          "cluster": 2,
+          "clusterLabel": "英语"
+        },
+        {
+          "slug": "english/duolingo/05-travel-places-and-outdoors",
+          "x": 0.8707,
+          "y": 0.8231,
+          "cluster": 2,
+          "clusterLabel": "英语"
+        },
+        {
+          "slug": "english/duolingo/06-people-social-and-fitness",
+          "x": 0.8648,
+          "y": 0.7871,
+          "cluster": 2,
+          "clusterLabel": "英语"
+        },
+        {
+          "slug": "english/duolingo/07-work-business-and-logic",
+          "x": 0.8352,
+          "y": 0.8112,
+          "cluster": 2,
+          "clusterLabel": "英语"
+        },
+        {
+          "slug": "english/duolingo/08-arts-media-magic-and-space",
+          "x": 0.893,
+          "y": 0.8525,
+          "cluster": 2,
+          "clusterLabel": "英语"
+        },
+        {
+          "slug": "english/duolingo/09-az-index",
+          "x": 0.8466,
+          "y": 0.8833,
+          "cluster": 2,
+          "clusterLabel": "英语"
+        },
+        {
+          "slug": "math/angle-bisector",
+          "x": 0.1177,
+          "y": 0.2708,
+          "cluster": 5,
+          "clusterLabel": "数学"
+        },
+        {
+          "slug": "english/at-the-end-vs-in-the-end",
+          "x": 0.8838,
+          "y": 0.8879,
+          "cluster": 2,
+          "clusterLabel": "英语"
+        },
+        {
+          "slug": "english/active-form-passive-meaning",
+          "x": 0.794,
+          "y": 0.9008,
+          "cluster": 4,
+          "clusterLabel": "英语"
+        },
+        {
+          "slug": "english/it-stands-to-reason",
+          "x": 0.7746,
+          "y": 0.8679,
+          "cluster": 2,
+          "clusterLabel": "英语"
+        },
+        {
+          "slug": "english/what-makes-hemingway-hemingway",
+          "x": 0.7897,
+          "y": 0.6699,
+          "cluster": 4,
+          "clusterLabel": "英语"
+        },
+        {
+          "slug": "chinese/geoffrey-hinton-ai-warning",
+          "x": 0.711,
+          "y": 0.6404,
+          "cluster": 4,
+          "clusterLabel": "英语"
+        },
+        {
+          "slug": "english/2026-beijing-midterm-english-ideas",
+          "x": 0.7592,
+          "y": 0.692,
+          "cluster": 4,
+          "clusterLabel": "英语"
+        },
+        {
+          "slug": "math/2026-beijing-senior3-midterm-selected-problems",
+          "x": 0.3854,
+          "y": 0.2897,
+          "cluster": 0,
+          "clusterLabel": "数学"
+        },
+        {
+          "slug": "math/orchestrate-then-execute",
+          "x": 0.1437,
+          "y": 0.3072,
+          "cluster": 5,
+          "clusterLabel": "数学"
+        },
+        {
+          "slug": "physics/parallel-plate-capacitor",
+          "x": 0.2602,
+          "y": 0.3729,
+          "cluster": 3,
+          "clusterLabel": "物理 · 微积分"
+        },
+        {
+          "slug": "technology/jingshibang-crawler",
+          "x": 0.2703,
+          "y": 0.2896,
+          "cluster": 6,
+          "clusterLabel": "技术 · 多模态模型"
+        },
+        {
+          "slug": "english/socrates",
+          "x": 0.7232,
+          "y": 0.6749,
+          "cluster": 4,
+          "clusterLabel": "英语"
+        },
+        {
+          "slug": "math/2027-dxyz-weekly-test-08",
+          "x": 0.1509,
+          "y": 0.2188,
+          "cluster": 5,
+          "clusterLabel": "数学"
+        },
+        {
+          "slug": "chinese/beijing-gaokao-2020-beidou-gongyong",
+          "x": 0.7089,
+          "y": 0.6039,
+          "cluster": 1,
+          "clusterLabel": "语文"
+        },
+        {
+          "slug": "chinese/beijing-gaokao-2021-shengfeng-qishi",
+          "x": 0.7428,
+          "y": 0.6211,
+          "cluster": 1,
+          "clusterLabel": "语文"
+        },
+        {
+          "slug": "chinese/beijing-gaokao-2022-xuexi-jinshuo",
+          "x": 0.7415,
+          "y": 0.5846,
+          "cluster": 1,
+          "clusterLabel": "语文"
+        },
+        {
+          "slug": "chinese/beijing-gaokao-2023-xuhang",
+          "x": 0.7842,
+          "y": 0.6326,
+          "cluster": 1,
+          "clusterLabel": "语文"
+        },
+        {
+          "slug": "chinese/beijing-gaokao-2024-lijiu-mixin",
+          "x": 0.7775,
+          "y": 0.5966,
+          "cluster": 1,
+          "clusterLabel": "语文"
+        },
+        {
+          "slug": "english/six-dimensions-of-but",
+          "x": 0.7903,
+          "y": 0.7911,
+          "cluster": 4,
+          "clusterLabel": "英语"
+        },
+        {
+          "slug": "math/conic-same-root-equations",
+          "x": 0.1067,
+          "y": 0.3136,
+          "cluster": 5,
+          "clusterLabel": "数学"
+        },
+        {
+          "slug": "math/family-of-straight-lines",
+          "x": 0.1778,
+          "y": 0.2437,
+          "cluster": 5,
+          "clusterLabel": "数学"
+        },
+        {
+          "slug": "chinese/haidian-noise-reduction",
+          "x": 0.6916,
+          "y": 0.6946,
+          "cluster": 4,
+          "clusterLabel": "英语"
+        },
+        {
+          "slug": "english/haidian-love-in-my-family",
+          "x": 0.7004,
+          "y": 0.7368,
+          "cluster": 4,
+          "clusterLabel": "英语"
+        },
+        {
+          "slug": "math/001",
+          "x": 0.4081,
+          "y": 0.1949,
+          "cluster": 0,
+          "clusterLabel": "数学"
+        },
+        {
+          "slug": "physics/kinetic-konig-theroem",
+          "x": 0.2134,
+          "y": 0.4038,
+          "cluster": 3,
+          "clusterLabel": "物理 · 微积分"
+        },
+        {
+          "slug": "biology/alcohol-biology-experiment",
+          "x": 0.2933,
+          "y": 0.3901,
+          "cluster": 7,
+          "clusterLabel": "化学 · 化学竞赛"
+        },
+        {
+          "slug": "math/fixed-chord-dot",
+          "x": 0.1551,
+          "y": 0.2726,
+          "cluster": 3,
+          "clusterLabel": "物理 · 微积分"
+        },
+        {
+          "slug": "english/stop-at-a-corner-feel-beijing",
+          "x": 0.7936,
+          "y": 0.7068,
+          "cluster": 4,
+          "clusterLabel": "英语"
+        },
+        {
+          "slug": "english/zhihui-zhonghua-reply-letter",
+          "x": 0.7813,
+          "y": 0.7413,
+          "cluster": 4,
+          "clusterLabel": "英语"
+        },
+        {
+          "slug": "chemistry/dxyz-compounds-experiments",
+          "x": 0.3363,
+          "y": 0.4226,
+          "cluster": 7,
+          "clusterLabel": "化学 · 化学竞赛"
+        },
+        {
+          "slug": "math/subsequence-sum-collection",
+          "x": 0.3756,
+          "y": 0.2556,
+          "cluster": 0,
+          "clusterLabel": "数学"
+        },
+        {
+          "slug": "math/sin-squared-sum-equals-sin-c",
+          "x": 0.201,
+          "y": 0.2151,
+          "cluster": 5,
+          "clusterLabel": "数学"
+        },
+        {
+          "slug": "math/derivative-01",
+          "x": 0.3478,
+          "y": 0.2799,
+          "cluster": 0,
+          "clusterLabel": "数学"
+        },
+        {
+          "slug": "math/fractional-part-recurrence",
+          "x": 0.3966,
+          "y": 0.1426,
+          "cluster": 0,
+          "clusterLabel": "数学"
+        },
+        {
+          "slug": "technology/twoplayergames-ad-remover",
+          "x": 0.5867,
+          "y": 0.6875,
+          "cluster": 6,
+          "clusterLabel": "技术 · 多模态模型"
+        },
+        {
+          "slug": "chemistry/gaokao-chem-lab-tips",
+          "x": 0.2746,
+          "y": 0.4535,
+          "cluster": 7,
+          "clusterLabel": "化学 · 化学竞赛"
+        },
+        {
+          "slug": "math/2025-gaokao-math-quick-questions",
+          "x": 0.3113,
+          "y": 0.2714,
+          "cluster": 0,
+          "clusterLabel": "数学"
+        },
+        {
+          "slug": "technology/nucleus-documentary",
+          "x": 0.2507,
+          "y": 0.4084,
+          "cluster": 7,
+          "clusterLabel": "化学 · 化学竞赛"
+        },
+        {
+          "slug": "math/2027-hunan-nine-school-september-exam-t19",
+          "x": 0.275,
+          "y": 0.2187,
+          "cluster": 0,
+          "clusterLabel": "数学"
+        },
+        {
+          "slug": "math/consecutive-subsequence-sums",
+          "x": 0.4014,
+          "y": 0.2302,
+          "cluster": 0,
+          "clusterLabel": "数学"
+        },
+        {
+          "slug": "math/2026-high-school-opening-exam-question-bundle",
+          "x": 0.2777,
+          "y": 0.2552,
+          "cluster": 0,
+          "clusterLabel": "数学"
+        },
+        {
+          "slug": "math/2027-strong-foundation-plan/advanced-sequences",
+          "x": 0.3405,
+          "y": 0.1727,
+          "cluster": 0,
+          "clusterLabel": "数学"
+        },
+        {
+          "slug": "math/2026-math-olympiad-preliminary-a",
+          "x": 0.3463,
+          "y": 0.3497,
+          "cluster": 0,
+          "clusterLabel": "数学"
+        },
+        {
+          "slug": "math/monge-circle",
+          "x": 0.2063,
+          "y": 0.2666,
+          "cluster": 5,
+          "clusterLabel": "数学"
+        },
+        {
+          "slug": "physics/no-calculus-ellipse-orbit-proof",
+          "x": 0.1162,
+          "y": 0.3489,
+          "cluster": 3,
+          "clusterLabel": "物理 · 微积分"
+        },
+        {
+          "slug": "english/english-advanced-vocabulary",
+          "x": 0.92,
+          "y": 0.8779,
+          "cluster": 2,
+          "clusterLabel": "英语"
+        },
+        {
+          "slug": "math/2025-beijing-midterm-derivative-function-properties",
+          "x": 0.4073,
+          "y": 0.3367,
+          "cluster": 0,
+          "clusterLabel": "数学"
+        },
+        {
+          "slug": "math/2024-2026-beijing-first-mock-basic-properties-of-functions",
+          "x": 0.3723,
+          "y": 0.3235,
+          "cluster": 0,
+          "clusterLabel": "数学"
+        },
+        {
+          "slug": "math/2024-2026-beijing-first-mock-logarithmic-functions",
+          "x": 0.3356,
+          "y": 0.3145,
+          "cluster": 0,
+          "clusterLabel": "数学"
+        },
+        {
+          "slug": "math/2027-strong-foundation-plan/solving-triangles",
+          "x": 0.1937,
+          "y": 0.1794,
+          "cluster": 0,
+          "clusterLabel": "数学"
+        },
+        {
+          "slug": "math/cubic-function-properties",
+          "x": 0.2894,
+          "y": 0.185,
+          "cluster": 0,
+          "clusterLabel": "数学"
+        },
+        {
+          "slug": "math/2026-dxyz/day01-functions",
+          "x": 0.2531,
+          "y": 0.0988,
+          "cluster": 0,
+          "clusterLabel": "数学"
+        },
+        {
+          "slug": "math/2027-strong-foundation-plan/complex-numbers",
+          "x": 0.3336,
+          "y": 0.1156,
+          "cluster": 0,
+          "clusterLabel": "数学"
+        },
+        {
+          "slug": "technology/安全报告",
+          "x": 0.6507,
+          "y": 0.6701,
+          "cluster": 6,
+          "clusterLabel": "技术 · 多模态模型"
+        },
+        {
+          "slug": "math/2027-strong-foundation-plan/09-plane-vectors",
+          "x": 0.2885,
+          "y": 0.0875,
+          "cluster": 0,
+          "clusterLabel": "数学"
+        },
+        {
+          "slug": "math/2027-strong-foundation-plan/05-function-iteration",
+          "x": 0.3095,
+          "y": 0.153,
+          "cluster": 0,
+          "clusterLabel": "数学"
+        },
+        {
+          "slug": "math/2027-strong-foundation-plan/03-constructing-functions",
+          "x": 0.2871,
+          "y": 0.1239,
+          "cluster": 0,
+          "clusterLabel": "数学"
+        },
+        {
+          "slug": "math/2027-strong-foundation-plan/04-functions-and-equations",
+          "x": 0.2678,
+          "y": 0.1552,
+          "cluster": 0,
+          "clusterLabel": "数学"
+        },
+        {
+          "slug": "technology/openclaw-vps-operations",
+          "x": 0.676,
+          "y": 0.6269,
+          "cluster": 6,
+          "clusterLabel": "技术 · 多模态模型"
+        },
+        {
+          "slug": "math/2027-strong-foundation-plan/08-trigonometric-functions",
+          "x": 0.2009,
+          "y": 0.1424,
+          "cluster": 0,
+          "clusterLabel": "数学"
+        },
+        {
+          "slug": "technology/self-hosted-email-verification",
+          "x": 0.6225,
+          "y": 0.646,
+          "cluster": 6,
+          "clusterLabel": "技术 · 多模态模型"
+        },
+        {
+          "slug": "math/2027-strong-foundation-plan/07-trigonometric-functions",
+          "x": 0.2386,
+          "y": 0.1319,
+          "cluster": 0,
+          "clusterLabel": "数学"
+        },
+        {
+          "slug": "technology/ocrbit",
+          "x": 0.2794,
+          "y": 0.3245,
+          "cluster": 6,
+          "clusterLabel": "技术 · 多模态模型"
+        },
+        {
+          "slug": "chemistry/inorganic/manganese",
+          "x": 0.3737,
+          "y": 0.4225,
+          "cluster": 7,
+          "clusterLabel": "化学 · 化学竞赛"
+        },
+        {
+          "slug": "math/2027-strong-foundation-plan/02-AM-GM-inequalities",
+          "x": 0.3593,
+          "y": 0.1419,
+          "cluster": 0,
+          "clusterLabel": "数学"
+        },
+        {
+          "slug": "chemistry/babychem/overview-of-stereochemistry",
+          "x": 0.4045,
+          "y": 0.4016,
+          "cluster": 7,
+          "clusterLabel": "化学 · 化学竞赛"
+        },
+        {
+          "slug": "math/2027-strong-foundation-plan/01-algebraic-manipulation",
+          "x": 0.3252,
+          "y": 0.08,
+          "cluster": 0,
+          "clusterLabel": "数学"
+        },
+        {
+          "slug": "chemistry/babychem/alcohol-to-halide-conversion-and-alcohol-elimination",
+          "x": 0.3408,
+          "y": 0.4589,
+          "cluster": 7,
+          "clusterLabel": "化学 · 化学竞赛"
+        },
+        {
+          "slug": "math/2022-labour-day/5-01-02",
+          "x": 0.243,
+          "y": 0.2632,
+          "cluster": 0,
+          "clusterLabel": "数学"
+        },
+        {
+          "slug": "chemistry/babychem/basic-properties-of-alcohols",
+          "x": 0.4072,
+          "y": 0.439,
+          "cluster": 7,
+          "clusterLabel": "化学 · 化学竞赛"
+        },
+        {
+          "slug": "chemistry/organic/perkin-reaction",
+          "x": 0.3782,
+          "y": 0.4628,
+          "cluster": 7,
+          "clusterLabel": "化学 · 化学竞赛"
+        },
+        {
+          "slug": "math/2022-labour-day/5-01-01",
+          "x": 0.234,
+          "y": 0.2986,
+          "cluster": 0,
+          "clusterLabel": "数学"
+        },
+        {
+          "slug": "physics/celestial-movement",
+          "x": 0.1822,
+          "y": 0.3834,
+          "cluster": 3,
+          "clusterLabel": "物理 · 微积分"
+        },
+        {
+          "slug": "math/2022-labour-day/4-30-01",
+          "x": 0.1841,
+          "y": 0.2958,
+          "cluster": 5,
+          "clusterLabel": "数学"
+        },
+        {
+          "slug": "physics/application-of-the-law-of-gravitation",
+          "x": 0.1477,
+          "y": 0.3687,
+          "cluster": 3,
+          "clusterLabel": "物理 · 微积分"
+        },
+        {
+          "slug": "physics/universal-law-of-graviation",
+          "x": 0.1151,
+          "y": 0.3957,
+          "cluster": 3,
+          "clusterLabel": "物理 · 微积分"
+        },
+        {
+          "slug": "math/LYW-math-lessons-review/001",
+          "x": 0.3068,
+          "y": 0.2354,
+          "cluster": 0,
+          "clusterLabel": "数学"
+        },
+        {
+          "slug": "math/hypergeometric-distribution",
+          "x": 0.3426,
+          "y": 0.2416,
+          "cluster": 3,
+          "clusterLabel": "物理 · 微积分"
+        },
+        {
+          "slug": "math/beijing-2025-haidian-final-exam-grade11",
+          "x": 0.3649,
+          "y": 0.2124,
+          "cluster": 0,
+          "clusterLabel": "数学"
+        },
+        {
+          "slug": "physics/basic-calculus-04",
+          "x": 0.1514,
+          "y": 0.4051,
+          "cluster": 3,
+          "clusterLabel": "物理 · 微积分"
+        },
+        {
+          "slug": "physics/basic-calculus-03",
+          "x": 0.1829,
+          "y": 0.425,
+          "cluster": 3,
+          "clusterLabel": "物理 · 微积分"
+        },
+        {
+          "slug": "physics/basic-calculus-02",
+          "x": 0.1803,
+          "y": 0.4628,
+          "cluster": 3,
+          "clusterLabel": "物理 · 微积分"
+        },
+        {
+          "slug": "physics/basic-calculus-01",
+          "x": 0.1494,
+          "y": 0.4416,
+          "cluster": 3,
+          "clusterLabel": "物理 · 微积分"
+        },
+        {
+          "slug": "math/focal-chord-length-formula",
+          "x": 0.08,
+          "y": 0.2879,
+          "cluster": 5,
+          "clusterLabel": "数学"
+        },
+        {
+          "slug": "math/AM-GM-inequality-01",
+          "x": 0.322,
+          "y": 0.203,
+          "cluster": 0,
+          "clusterLabel": "数学"
+        },
+        {
+          "slug": "android/PJX110-crdroid",
+          "x": 0.5638,
+          "y": 0.6586,
+          "cluster": 7,
+          "clusterLabel": "化学 · 化学竞赛"
+        },
+        {
+          "slug": "math/max-minus-min-sequence",
+          "x": 0.3777,
+          "y": 0.1741,
+          "cluster": 0,
+          "clusterLabel": "数学"
+        },
+        {
+          "slug": "math/hermite-hadamard-inequality",
+          "x": 0.2451,
+          "y": 0.1985,
+          "cluster": 3,
+          "clusterLabel": "物理 · 微积分"
+        },
+        {
+          "slug": "chemistry/competition/2026-beijing-preliminary",
+          "x": 0.3706,
+          "y": 0.3849,
+          "cluster": 7,
+          "clusterLabel": "化学 · 化学竞赛"
+        },
+        {
+          "slug": "chemistry/competition/2026-summar-vacation-7-12",
+          "x": 0.333,
+          "y": 0.3862,
+          "cluster": 7,
+          "clusterLabel": "化学 · 化学竞赛"
+        },
+        {
+          "slug": "math/arithmetic-geometric-sequence-lambda",
+          "x": 0.4383,
+          "y": 0.2362,
+          "cluster": 0,
+          "clusterLabel": "数学"
+        },
+        {
+          "slug": "math/sequence-transform-t1-t2",
+          "x": 0.4131,
+          "y": 0.265,
+          "cluster": 0,
+          "clusterLabel": "数学"
+        },
+        {
+          "slug": "math/factor-a3-b3-c3-3abc",
+          "x": 0.2286,
+          "y": 0.1664,
+          "cluster": 0,
+          "clusterLabel": "数学"
+        }
+      ],
+      "edges": [
+        {
+          "source": "physics/application-of-the-law-of-gravitation",
+          "target": "physics/universal-law-of-graviation",
+          "weight": 0.9971
+        },
+        {
+          "source": "physics/basic-calculus-02",
+          "target": "physics/basic-calculus-03",
+          "weight": 0.9954
+        },
+        {
+          "source": "english/duolingo/00-overview",
+          "target": "english/duolingo/09-az-index",
+          "weight": 0.9931
+        },
+        {
+          "source": "chinese/beijing-gaokao-2022-xuexi-jinshuo",
+          "target": "chinese/beijing-gaokao-2024-lijiu-mixin",
+          "weight": 0.9925
+        },
+        {
+          "source": "english/duolingo/00-overview",
+          "target": "english/duolingo/08-arts-media-magic-and-space",
+          "weight": 0.9917
+        },
+        {
+          "source": "math/2024-2026-beijing-first-mock-basic-properties-of-functions",
+          "target": "math/2024-2026-beijing-first-mock-logarithmic-functions",
+          "weight": 0.9899
+        },
+        {
+          "source": "chinese/beijing-gaokao-2020-beidou-gongyong",
+          "target": "chinese/beijing-gaokao-2024-lijiu-mixin",
+          "weight": 0.9887
+        },
+        {
+          "source": "english/duolingo/00-overview",
+          "target": "english/duolingo/03-grammar-and-discourse",
+          "weight": 0.9885
+        },
+        {
+          "source": "english/duolingo/08-arts-media-magic-and-space",
+          "target": "english/duolingo/09-az-index",
+          "weight": 0.988
+        },
+        {
+          "source": "chinese/beijing-gaokao-2023-xuhang",
+          "target": "chinese/beijing-gaokao-2024-lijiu-mixin",
+          "weight": 0.9868
+        },
+        {
+          "source": "math/2025-beijing-midterm-derivative-function-properties",
+          "target": "math/2026-beijing-senior3-midterm-selected-problems",
+          "weight": 0.986
+        },
+        {
+          "source": "chinese/beijing-gaokao-2022-xuexi-jinshuo",
+          "target": "chinese/beijing-gaokao-2023-xuhang",
+          "weight": 0.986
+        },
+        {
+          "source": "math/2027-strong-foundation-plan/04-functions-and-equations",
+          "target": "math/2027-strong-foundation-plan/05-function-iteration",
+          "weight": 0.9858
+        },
+        {
+          "source": "chinese/beijing-gaokao-2020-beidou-gongyong",
+          "target": "chinese/beijing-gaokao-2022-xuexi-jinshuo",
+          "weight": 0.9848
+        },
+        {
+          "source": "english/duolingo/00-overview",
+          "target": "english/duolingo/04-home-food-and-shopping",
+          "weight": 0.9842
+        },
+        {
+          "source": "english/duolingo/00-overview",
+          "target": "english/duolingo/07-work-business-and-logic",
+          "weight": 0.9838
+        },
+        {
+          "source": "chinese/beijing-gaokao-2021-shengfeng-qishi",
+          "target": "chinese/beijing-gaokao-2023-xuhang",
+          "weight": 0.9836
+        },
+        {
+          "source": "chinese/beijing-gaokao-2021-shengfeng-qishi",
+          "target": "chinese/beijing-gaokao-2022-xuexi-jinshuo",
+          "weight": 0.9835
+        },
+        {
+          "source": "physics/basic-calculus-02",
+          "target": "physics/basic-calculus-04",
+          "weight": 0.9825
+        },
+        {
+          "source": "english/duolingo/07-work-business-and-logic",
+          "target": "english/duolingo/09-az-index",
+          "weight": 0.9824
+        },
+        {
+          "source": "chinese/beijing-gaokao-2020-beidou-gongyong",
+          "target": "chinese/beijing-gaokao-2023-xuhang",
+          "weight": 0.9814
+        },
+        {
+          "source": "math/2024-2026-beijing-first-mock-logarithmic-functions",
+          "target": "math/2026-beijing-senior3-midterm-selected-problems",
+          "weight": 0.9806
+        },
+        {
+          "source": "math/2027-strong-foundation-plan/03-constructing-functions",
+          "target": "math/2027-strong-foundation-plan/04-functions-and-equations",
+          "weight": 0.9802
+        },
+        {
+          "source": "math/2024-2026-beijing-first-mock-basic-properties-of-functions",
+          "target": "math/2026-beijing-senior3-midterm-selected-problems",
+          "weight": 0.9776
+        },
+        {
+          "source": "math/2022-labour-day/5-01-01",
+          "target": "math/2022-labour-day/5-01-02",
+          "weight": 0.977
+        },
+        {
+          "source": "english/duolingo/03-grammar-and-discourse",
+          "target": "english/duolingo/09-az-index",
+          "weight": 0.9766
+        },
+        {
+          "source": "chinese/beijing-gaokao-2021-shengfeng-qishi",
+          "target": "chinese/beijing-gaokao-2024-lijiu-mixin",
+          "weight": 0.9761
+        },
+        {
+          "source": "math/2026-beijing-senior3-midterm-selected-problems",
+          "target": "math/2026-high-school-opening-exam-question-bundle",
+          "weight": 0.9753
+        },
+        {
+          "source": "math/2027-strong-foundation-plan/01-algebraic-manipulation",
+          "target": "math/2027-strong-foundation-plan/05-function-iteration",
+          "weight": 0.9748
+        },
+        {
+          "source": "chemistry/chemistry-experiment-operations",
+          "target": "chemistry/gaokao-chem-lab-tips",
+          "weight": 0.9742
+        },
+        {
+          "source": "math/2027-strong-foundation-plan/03-constructing-functions",
+          "target": "math/2027-strong-foundation-plan/07-trigonometric-functions",
+          "weight": 0.9722
+        },
+        {
+          "source": "english/duolingo/04-home-food-and-shopping",
+          "target": "english/duolingo/09-az-index",
+          "weight": 0.9711
+        },
+        {
+          "source": "math/2027-strong-foundation-plan/01-algebraic-manipulation",
+          "target": "math/2027-strong-foundation-plan/03-constructing-functions",
+          "weight": 0.971
+        },
+        {
+          "source": "math/2022-labour-day/4-30-01",
+          "target": "math/2022-labour-day/5-01-02",
+          "weight": 0.9684
+        },
+        {
+          "source": "math/2026-beijing-senior3-midterm-selected-problems",
+          "target": "physics/velocity-matching-and-compound-fields",
+          "weight": 0.9682
+        },
+        {
+          "source": "math/2027-strong-foundation-plan/03-constructing-functions",
+          "target": "math/2027-strong-foundation-plan/05-function-iteration",
+          "weight": 0.9677
+        },
+        {
+          "source": "math/2027-strong-foundation-plan/02-AM-GM-inequalities",
+          "target": "math/2027-strong-foundation-plan/05-function-iteration",
+          "weight": 0.9669
+        },
+        {
+          "source": "math/2027-strong-foundation-plan/02-AM-GM-inequalities",
+          "target": "math/2027-strong-foundation-plan/03-constructing-functions",
+          "weight": 0.9655
+        },
+        {
+          "source": "math/2027-strong-foundation-plan/solving-triangles",
+          "target": "math/sin-squared-sum-equals-sin-c",
+          "weight": 0.9629
+        },
+        {
+          "source": "math/2022-labour-day/4-30-01",
+          "target": "math/2022-labour-day/5-01-01",
+          "weight": 0.9626
+        },
+        {
+          "source": "physics/basic-calculus-01",
+          "target": "physics/basic-calculus-03",
+          "weight": 0.9608
+        },
+        {
+          "source": "math/2024-2026-beijing-first-mock-logarithmic-functions",
+          "target": "math/2025-beijing-midterm-derivative-function-properties",
+          "weight": 0.9602
+        },
+        {
+          "source": "physics/basic-calculus-03",
+          "target": "physics/basic-calculus-04",
+          "weight": 0.9582
+        },
+        {
+          "source": "math/2027-strong-foundation-plan/03-constructing-functions",
+          "target": "math/2027-strong-foundation-plan/08-trigonometric-functions",
+          "weight": 0.9576
+        },
+        {
+          "source": "math/2027-strong-foundation-plan/01-algebraic-manipulation",
+          "target": "math/2027-strong-foundation-plan/02-AM-GM-inequalities",
+          "weight": 0.9574
+        },
+        {
+          "source": "english/duolingo/07-work-business-and-logic",
+          "target": "english/duolingo/08-arts-media-magic-and-space",
+          "weight": 0.9558
+        },
+        {
+          "source": "math/2024-2026-beijing-first-mock-basic-properties-of-functions",
+          "target": "math/2025-beijing-midterm-derivative-function-properties",
+          "weight": 0.9554
+        },
+        {
+          "source": "math/2027-strong-foundation-plan/02-AM-GM-inequalities",
+          "target": "math/2027-strong-foundation-plan/04-functions-and-equations",
+          "weight": 0.9546
+        },
+        {
+          "source": "math/2027-strong-foundation-plan/07-trigonometric-functions",
+          "target": "math/2027-strong-foundation-plan/solving-triangles",
+          "weight": 0.9517
+        },
+        {
+          "source": "math/2027-strong-foundation-plan/04-functions-and-equations",
+          "target": "math/2027-strong-foundation-plan/08-trigonometric-functions",
+          "weight": 0.9512
+        },
+        {
+          "source": "math/2027-strong-foundation-plan/01-algebraic-manipulation",
+          "target": "math/2027-strong-foundation-plan/complex-numbers",
+          "weight": 0.9504
+        },
+        {
+          "source": "math/2027-strong-foundation-plan/04-functions-and-equations",
+          "target": "math/2027-strong-foundation-plan/07-trigonometric-functions",
+          "weight": 0.9441
+        },
+        {
+          "source": "math/2027-strong-foundation-plan/05-function-iteration",
+          "target": "math/2027-strong-foundation-plan/complex-numbers",
+          "weight": 0.9427
+        },
+        {
+          "source": "math/2027-strong-foundation-plan/02-AM-GM-inequalities",
+          "target": "math/2027-strong-foundation-plan/complex-numbers",
+          "weight": 0.9422
+        },
+        {
+          "source": "math/2027-strong-foundation-plan/05-function-iteration",
+          "target": "math/2027-strong-foundation-plan/advanced-sequences",
+          "weight": 0.9417
+        },
+        {
+          "source": "math/2026-dxyz/day01-functions",
+          "target": "math/2027-strong-foundation-plan/07-trigonometric-functions",
+          "weight": 0.9416
+        },
+        {
+          "source": "math/2027-strong-foundation-plan/02-AM-GM-inequalities",
+          "target": "math/2027-strong-foundation-plan/advanced-sequences",
+          "weight": 0.9406
+        },
+        {
+          "source": "math/2027-strong-foundation-plan/01-algebraic-manipulation",
+          "target": "math/2027-strong-foundation-plan/08-trigonometric-functions",
+          "weight": 0.9406
+        },
+        {
+          "source": "math/2027-strong-foundation-plan/01-algebraic-manipulation",
+          "target": "math/2027-strong-foundation-plan/advanced-sequences",
+          "weight": 0.9349
+        },
+        {
+          "source": "english/duolingo/02-idioms-and-spoken",
+          "target": "english/duolingo/09-az-index",
+          "weight": 0.9348
+        },
+        {
+          "source": "math/angle-bisector",
+          "target": "math/conic-same-root-equations",
+          "weight": 0.9346
+        },
+        {
+          "source": "physics/basic-calculus-01",
+          "target": "physics/basic-calculus-04",
+          "weight": 0.9344
+        },
+        {
+          "source": "math/conic-same-root-equations",
+          "target": "math/focal-chord-length-formula",
+          "weight": 0.9331
+        },
+        {
+          "source": "math/2026-beijing-senior3-midterm-selected-problems",
+          "target": "math/2026-math-olympiad-preliminary-a",
+          "weight": 0.933
+        },
+        {
+          "source": "chemistry/babychem/basic-properties-of-alcohols",
+          "target": "chemistry/babychem/overview-of-stereochemistry",
+          "weight": 0.9326
+        },
+        {
+          "source": "math/2027-strong-foundation-plan/08-trigonometric-functions",
+          "target": "math/2027-strong-foundation-plan/solving-triangles",
+          "weight": 0.9313
+        },
+        {
+          "source": "math/2027-strong-foundation-plan/01-algebraic-manipulation",
+          "target": "math/2027-strong-foundation-plan/09-plane-vectors",
+          "weight": 0.9306
+        },
+        {
+          "source": "english/duolingo/03-grammar-and-discourse",
+          "target": "english/duolingo/04-home-food-and-shopping",
+          "weight": 0.9263
+        },
+        {
+          "source": "physics/particle-in-crossed-fields",
+          "target": "physics/velocity-matching-and-compound-fields",
+          "weight": 0.9258
+        },
+        {
+          "source": "math/2022-labour-day/5-01-02",
+          "target": "math/conic-same-root-equations",
+          "weight": 0.924
+        },
+        {
+          "source": "physics/application-of-the-law-of-gravitation",
+          "target": "physics/celestial-movement",
+          "weight": 0.9235
+        },
+        {
+          "source": "physics/celestial-movement",
+          "target": "physics/universal-law-of-graviation",
+          "weight": 0.9234
+        },
+        {
+          "source": "math/conic-same-root-equations",
+          "target": "math/orchestrate-then-execute",
+          "weight": 0.9208
+        },
+        {
+          "source": "math/2024-2026-beijing-first-mock-logarithmic-functions",
+          "target": "physics/velocity-matching-and-compound-fields",
+          "weight": 0.917
+        },
+        {
+          "source": "math/2027-dxyz-weekly-test-08",
+          "target": "math/2027-strong-foundation-plan/solving-triangles",
+          "weight": 0.9153
+        },
+        {
+          "source": "math/2026-dxyz/day01-functions",
+          "target": "math/2027-strong-foundation-plan/04-functions-and-equations",
+          "weight": 0.9136
+        },
+        {
+          "source": "physics/basic-calculus-01",
+          "target": "physics/basic-calculus-02",
+          "weight": 0.9091
+        },
+        {
+          "source": "english/duolingo/02-idioms-and-spoken",
+          "target": "english/duolingo/03-grammar-and-discourse",
+          "weight": 0.9076
+        },
+        {
+          "source": "math/2022-labour-day/5-01-02",
+          "target": "math/2026-high-school-opening-exam-question-bundle",
+          "weight": 0.9046
+        },
+        {
+          "source": "math/2027-strong-foundation-plan/solving-triangles",
+          "target": "math/factor-a3-b3-c3-3abc",
+          "weight": 0.9018
+        },
+        {
+          "source": "math/2027-hunan-nine-school-september-exam-t19",
+          "target": "math/2027-strong-foundation-plan/04-functions-and-equations",
+          "weight": 0.8998
+        },
+        {
+          "source": "math/2027-strong-foundation-plan/02-AM-GM-inequalities",
+          "target": "math/2027-strong-foundation-plan/09-plane-vectors",
+          "weight": 0.8976
+        },
+        {
+          "source": "math/2026-dxyz/day01-functions",
+          "target": "math/2027-strong-foundation-plan/08-trigonometric-functions",
+          "weight": 0.8961
+        },
+        {
+          "source": "chemistry/babychem/alcohol-to-halide-conversion-and-alcohol-elimination",
+          "target": "chemistry/babychem/overview-of-stereochemistry",
+          "weight": 0.896
+        },
+        {
+          "source": "math/2027-strong-foundation-plan/04-functions-and-equations",
+          "target": "math/2027-strong-foundation-plan/09-plane-vectors",
+          "weight": 0.8939
+        },
+        {
+          "source": "math/conic-same-root-equations",
+          "target": "math/orthogonal-focal-chord-midpoints",
+          "weight": 0.8797
+        },
+        {
+          "source": "math/2027-strong-foundation-plan/05-function-iteration",
+          "target": "math/factor-a3-b3-c3-3abc",
+          "weight": 0.8794
+        },
+        {
+          "source": "math/2027-hunan-nine-school-september-exam-t19",
+          "target": "math/2027-strong-foundation-plan/05-function-iteration",
+          "weight": 0.878
+        },
+        {
+          "source": "math/2022-labour-day/5-01-02",
+          "target": "math/factor-a3-b3-c3-3abc",
+          "weight": 0.8712
+        },
+        {
+          "source": "chemistry/babychem/alcohol-to-halide-conversion-and-alcohol-elimination",
+          "target": "chemistry/babychem/basic-properties-of-alcohols",
+          "weight": 0.8684
+        },
+        {
+          "source": "math/2026-high-school-opening-exam-question-bundle",
+          "target": "math/2027-hunan-nine-school-september-exam-t19",
+          "weight": 0.8619
+        },
+        {
+          "source": "math/2025-beijing-midterm-derivative-function-properties",
+          "target": "math/cubic-function-properties",
+          "weight": 0.8606
+        },
+        {
+          "source": "math/2027-strong-foundation-plan/04-functions-and-equations",
+          "target": "math/cubic-function-properties",
+          "weight": 0.8561
+        },
+        {
+          "source": "math/2027-dxyz-weekly-test-08",
+          "target": "math/focal-chord-length-formula",
+          "weight": 0.8559
+        },
+        {
+          "source": "chinese/beijing-gaokao-2020-beidou-gongyong",
+          "target": "english/2026-beijing-midterm-english-ideas",
+          "weight": 0.8557
+        },
+        {
+          "source": "math/focal-chord-length-formula",
+          "target": "math/orchestrate-then-execute",
+          "weight": 0.8556
+        },
+        {
+          "source": "math/2026-beijing-senior3-midterm-selected-problems",
+          "target": "math/2027-dxyz-weekly-test-08",
+          "weight": 0.854
+        },
+        {
+          "source": "math/2022-labour-day/5-01-01",
+          "target": "math/2027-strong-foundation-plan/complex-numbers",
+          "weight": 0.8526
+        },
+        {
+          "source": "math/2027-strong-foundation-plan/advanced-sequences",
+          "target": "math/consecutive-subsequence-sums",
+          "weight": 0.8516
+        },
+        {
+          "source": "math/2026-high-school-opening-exam-question-bundle",
+          "target": "math/sin-squared-sum-equals-sin-c",
+          "weight": 0.8503
+        },
+        {
+          "source": "math/2024-2026-beijing-first-mock-logarithmic-functions",
+          "target": "math/2026-math-olympiad-preliminary-a",
+          "weight": 0.8416
+        },
+        {
+          "source": "math/2027-hunan-nine-school-september-exam-t19",
+          "target": "math/derivative-01",
+          "weight": 0.8392
+        },
+        {
+          "source": "math/2025-beijing-midterm-derivative-function-properties",
+          "target": "math/derivative-01",
+          "weight": 0.8361
+        },
+        {
+          "source": "english/duolingo/01-phrasal-verbs-and-actions",
+          "target": "english/duolingo/09-az-index",
+          "weight": 0.8357
+        },
+        {
+          "source": "math/2025-gaokao-math-quick-questions",
+          "target": "math/2026-beijing-senior3-midterm-selected-problems",
+          "weight": 0.8318
+        },
+        {
+          "source": "math/2026-beijing-senior3-midterm-selected-problems",
+          "target": "math/consecutive-subsequence-sums",
+          "weight": 0.8311
+        },
+        {
+          "source": "math/2022-labour-day/4-30-01",
+          "target": "math/orchestrate-then-execute",
+          "weight": 0.8305
+        },
+        {
+          "source": "math/focal-chord-length-formula",
+          "target": "math/orthogonal-focal-chord-midpoints",
+          "weight": 0.8222
+        },
+        {
+          "source": "math/2027-dxyz-weekly-test-08",
+          "target": "math/sin-squared-sum-equals-sin-c",
+          "weight": 0.8186
+        },
+        {
+          "source": "chemistry/competition/2026-beijing-preliminary",
+          "target": "chemistry/competition/2026-summar-vacation-7-12",
+          "weight": 0.8181
+        },
+        {
+          "source": "chinese/haidian-midterm-micro-writing-q1",
+          "target": "chinese/haidian-noise-reduction",
+          "weight": 0.8127
+        },
+        {
+          "source": "chemistry/competition/2026-beijing-preliminary",
+          "target": "math/2026-math-olympiad-preliminary-a",
+          "weight": 0.8106
+        },
+        {
+          "source": "math/2022-labour-day/4-30-01",
+          "target": "math/2025-gaokao-math-quick-questions",
+          "weight": 0.8102
+        },
+        {
+          "source": "math/2022-labour-day/4-30-01",
+          "target": "math/angle-bisector",
+          "weight": 0.8061
+        },
+        {
+          "source": "math/2026-beijing-senior3-midterm-selected-problems",
+          "target": "math/beijing-2025-haidian-final-exam-grade11",
+          "weight": 0.8052
+        },
+        {
+          "source": "english/duolingo/00-overview",
+          "target": "english/duolingo/06-people-social-and-fitness",
+          "weight": 0.8043
+        },
+        {
+          "source": "english/duolingo/04-home-food-and-shopping",
+          "target": "english/duolingo/05-travel-places-and-outdoors",
+          "weight": 0.7935
+        },
+        {
+          "source": "math/2022-labour-day/4-30-01",
+          "target": "math/family-of-straight-lines",
+          "weight": 0.7901
+        },
+        {
+          "source": "math/2027-strong-foundation-plan/02-AM-GM-inequalities",
+          "target": "math/AM-GM-inequality-01",
+          "weight": 0.7862
+        },
+        {
+          "source": "english/duolingo/06-people-social-and-fitness",
+          "target": "english/duolingo/07-work-business-and-logic",
+          "weight": 0.7844
+        },
+        {
+          "source": "chinese/haidian-order-and-diversity",
+          "target": "english/2026-beijing-midterm-english-ideas",
+          "weight": 0.7735
+        },
+        {
+          "source": "chinese/haidian-midterm-micro-writing-q1",
+          "target": "english/haidian-love-in-my-family",
+          "weight": 0.7732
+        },
+        {
+          "source": "chinese/haidian-midterm-micro-writing-q1",
+          "target": "chinese/haidian-order-and-diversity",
+          "weight": 0.7624
+        },
+        {
+          "source": "math/angle-bisector",
+          "target": "math/focal-chord-length-formula",
+          "weight": 0.7609
+        },
+        {
+          "source": "math/2022-labour-day/4-30-01",
+          "target": "math/orthogonal-focal-chord-midpoints",
+          "weight": 0.7537
+        },
+        {
+          "source": "english/duolingo/00-overview",
+          "target": "english/duolingo/02-idioms-and-spoken",
+          "weight": 0.7497
+        },
+        {
+          "source": "chinese/beijing-gaokao-2020-beidou-gongyong",
+          "target": "chinese/geoffrey-hinton-ai-warning",
+          "weight": 0.7464
+        },
+        {
+          "source": "english/duolingo/00-overview",
+          "target": "english/duolingo/01-phrasal-verbs-and-actions",
+          "weight": 0.7461
+        },
+        {
+          "source": "english/duolingo/01-phrasal-verbs-and-actions",
+          "target": "english/duolingo/02-idioms-and-spoken",
+          "weight": 0.742
+        },
+        {
+          "source": "chinese/haidian-noise-reduction",
+          "target": "english/2026-beijing-midterm-english-ideas",
+          "weight": 0.7364
+        },
+        {
+          "source": "math/2022-labour-day/4-30-01",
+          "target": "math/cubic-function-properties",
+          "weight": 0.7271
+        },
+        {
+          "source": "math/conic-same-root-equations",
+          "target": "physics/no-calculus-ellipse-orbit-proof",
+          "weight": 0.7229
+        },
+        {
+          "source": "chinese/beijing-gaokao-2024-lijiu-mixin",
+          "target": "chinese/shipei-essay-revision",
+          "weight": 0.7202
+        },
+        {
+          "source": "math/2025-gaokao-math-quick-questions",
+          "target": "math/2026-high-school-opening-exam-question-bundle",
+          "weight": 0.7164
+        },
+        {
+          "source": "chinese/haidian-noise-reduction",
+          "target": "chinese/haidian-order-and-diversity",
+          "weight": 0.7104
+        },
+        {
+          "source": "chemistry/chemistry-experiment-operations",
+          "target": "math/2026-beijing-senior3-midterm-selected-problems",
+          "weight": 0.6984
+        },
+        {
+          "source": "physics/basic-calculus-03",
+          "target": "physics/no-calculus-ellipse-orbit-proof",
+          "weight": 0.6912
+        },
+        {
+          "source": "math/2024-2026-beijing-first-mock-logarithmic-functions",
+          "target": "math/derivative-01",
+          "weight": 0.6837
+        },
+        {
+          "source": "chinese/beijing-gaokao-2024-lijiu-mixin",
+          "target": "chinese/geoffrey-hinton-ai-warning",
+          "weight": 0.6826
+        },
+        {
+          "source": "math/conic-same-root-equations",
+          "target": "math/family-of-straight-lines",
+          "weight": 0.6786
+        },
+        {
+          "source": "english/duolingo/05-travel-places-and-outdoors",
+          "target": "english/duolingo/06-people-social-and-fitness",
+          "weight": 0.6765
+        },
+        {
+          "source": "math/2027-dxyz-weekly-test-08",
+          "target": "math/family-of-straight-lines",
+          "weight": 0.6745
+        },
+        {
+          "source": "math/2027-strong-foundation-plan/05-function-iteration",
+          "target": "math/consecutive-subsequence-sums",
+          "weight": 0.6674
+        },
+        {
+          "source": "chemistry/chemistry-experiment-operations",
+          "target": "physics/velocity-matching-and-compound-fields",
+          "weight": 0.6634
+        },
+        {
+          "source": "math/monge-circle",
+          "target": "math/sin-squared-sum-equals-sin-c",
+          "weight": 0.6541
+        },
+        {
+          "source": "chemistry/chemistry-experiment-operations",
+          "target": "chemistry/competition/2026-beijing-preliminary",
+          "weight": 0.6435
+        },
+        {
+          "source": "chinese/beijing-gaokao-2022-xuexi-jinshuo",
+          "target": "chinese/shipei-essay-revision",
+          "weight": 0.6425
+        },
+        {
+          "source": "chinese/beijing-gaokao-2021-shengfeng-qishi",
+          "target": "chinese/shipei-essay-revision",
+          "weight": 0.6323
+        },
+        {
+          "source": "math/consecutive-subsequence-sums",
+          "target": "math/subsequence-sum-collection",
+          "weight": 0.6282
+        },
+        {
+          "source": "math/2022-labour-day/4-30-01",
+          "target": "math/monge-circle",
+          "weight": 0.6185
+        },
+        {
+          "source": "math/001",
+          "target": "math/2027-strong-foundation-plan/advanced-sequences",
+          "weight": 0.6129
+        },
+        {
+          "source": "math/LYW-math-lessons-review/001",
+          "target": "math/beijing-2025-haidian-final-exam-grade11",
+          "weight": 0.611
+        },
+        {
+          "source": "math/orchestrate-then-execute",
+          "target": "physics/no-calculus-ellipse-orbit-proof",
+          "weight": 0.6084
+        },
+        {
+          "source": "physics/basic-calculus-04",
+          "target": "physics/celestial-movement",
+          "weight": 0.5995
+        },
+        {
+          "source": "english/duolingo/00-overview",
+          "target": "english/duolingo/05-travel-places-and-outdoors",
+          "weight": 0.5991
+        },
+        {
+          "source": "english/duolingo/03-grammar-and-discourse",
+          "target": "english/it-stands-to-reason",
+          "weight": 0.5886
+        },
+        {
+          "source": "physics/no-calculus-ellipse-orbit-proof",
+          "target": "physics/universal-law-of-graviation",
+          "weight": 0.5835
+        },
+        {
+          "source": "english/duolingo/09-az-index",
+          "target": "english/it-stands-to-reason",
+          "weight": 0.5817
+        },
+        {
+          "source": "chinese/haidian-order-and-diversity",
+          "target": "english/haidian-love-in-my-family",
+          "weight": 0.5774
+        },
+        {
+          "source": "english/six-dimensions-of-but",
+          "target": "english/whereas-that-said-contrast-connectors",
+          "weight": 0.5773
+        },
+        {
+          "source": "math/2022-labour-day/5-01-02",
+          "target": "math/monge-circle",
+          "weight": 0.5746
+        },
+        {
+          "source": "chemistry/babychem/alcohol-to-halide-conversion-and-alcohol-elimination",
+          "target": "chemistry/organic/perkin-reaction",
+          "weight": 0.5713
+        },
+        {
+          "source": "chinese/beijing-gaokao-2022-xuexi-jinshuo",
+          "target": "chinese/geoffrey-hinton-ai-warning",
+          "weight": 0.57
+        },
+        {
+          "source": "english/2026-beijing-midterm-english-ideas",
+          "target": "english/zhihui-zhonghua-reply-letter",
+          "weight": 0.5651
+        },
+        {
+          "source": "math/001",
+          "target": "math/consecutive-subsequence-sums",
+          "weight": 0.5624
+        },
+        {
+          "source": "english/active-form-passive-meaning",
+          "target": "english/duolingo/09-az-index",
+          "weight": 0.5583
+        },
+        {
+          "source": "chinese/haidian-noise-reduction",
+          "target": "english/haidian-love-in-my-family",
+          "weight": 0.5548
+        },
+        {
+          "source": "english/at-the-end-vs-in-the-end",
+          "target": "english/duolingo/03-grammar-and-discourse",
+          "weight": 0.5517
+        },
+        {
+          "source": "math/AM-GM-inequality-01",
+          "target": "math/LYW-math-lessons-review/001",
+          "weight": 0.5412
+        },
+        {
+          "source": "physics/parallel-plate-capacitor",
+          "target": "physics/velocity-matching-and-compound-fields",
+          "weight": 0.5362
+        },
+        {
+          "source": "chemistry/babychem/basic-properties-of-alcohols",
+          "target": "chemistry/chemistry-experiment-operations",
+          "weight": 0.5266
+        },
+        {
+          "source": "english/2026-beijing-midterm-english-ideas",
+          "target": "english/six-dimensions-of-but",
+          "weight": 0.5194
+        },
+        {
+          "source": "english/active-form-passive-meaning",
+          "target": "english/duolingo/03-grammar-and-discourse",
+          "weight": 0.5007
+        },
+        {
+          "source": "physics/application-of-the-law-of-gravitation",
+          "target": "physics/basic-calculus-03",
+          "weight": 0.4879
+        },
+        {
+          "source": "english/active-form-passive-meaning",
+          "target": "english/it-stands-to-reason",
+          "weight": 0.484
+        },
+        {
+          "source": "english/at-the-end-vs-in-the-end",
+          "target": "english/duolingo/09-az-index",
+          "weight": 0.4729
+        },
+        {
+          "source": "math/2027-strong-foundation-plan/advanced-sequences",
+          "target": "math/beijing-2025-haidian-final-exam-grade11",
+          "weight": 0.4717
+        },
+        {
+          "source": "english/duolingo/09-az-index",
+          "target": "english/whereas-that-said-contrast-connectors",
+          "weight": 0.4581
+        },
+        {
+          "source": "math/2026-beijing-senior3-midterm-selected-problems",
+          "target": "math/sequence-transform-t1-t2",
+          "weight": 0.4475
+        },
+        {
+          "source": "english/2026-beijing-midterm-english-ideas",
+          "target": "english/stop-at-a-corner-feel-beijing",
+          "weight": 0.4454
+        },
+        {
+          "source": "chemistry/babychem/basic-properties-of-alcohols",
+          "target": "chemistry/competition/2026-summar-vacation-7-12",
+          "weight": 0.4312
+        },
+        {
+          "source": "chemistry/babychem/overview-of-stereochemistry",
+          "target": "chemistry/competition/2026-beijing-preliminary",
+          "weight": 0.4302
+        },
+        {
+          "source": "english/duolingo/03-grammar-and-discourse",
+          "target": "english/whereas-that-said-contrast-connectors",
+          "weight": 0.4301
+        },
+        {
+          "source": "math/fixed-chord-dot",
+          "target": "math/orthogonal-focal-chord-midpoints",
+          "weight": 0.4229
+        },
+        {
+          "source": "chemistry/babychem/basic-properties-of-alcohols",
+          "target": "chemistry/organic/perkin-reaction",
+          "weight": 0.4191
+        },
+        {
+          "source": "math/2027-strong-foundation-plan/advanced-sequences",
+          "target": "math/max-minus-min-sequence",
+          "weight": 0.4049
+        },
+        {
+          "source": "chemistry/chemistry-experiment-operations",
+          "target": "chemistry/dxyz-compounds-experiments",
+          "weight": 0.4036
+        },
+        {
+          "source": "english/duolingo/09-az-index",
+          "target": "english/english-advanced-vocabulary",
+          "weight": 0.4033
+        },
+        {
+          "source": "english/at-the-end-vs-in-the-end",
+          "target": "english/duolingo/08-arts-media-magic-and-space",
+          "weight": 0.4026
+        },
+        {
+          "source": "math/2026-high-school-opening-exam-question-bundle",
+          "target": "math/max-minus-min-sequence",
+          "weight": 0.4014
+        },
+        {
+          "source": "math/2026-beijing-senior3-midterm-selected-problems",
+          "target": "math/arithmetic-geometric-sequence-lambda",
+          "weight": 0.3991
+        },
+        {
+          "source": "english/six-dimensions-of-but",
+          "target": "math/2022-labour-day/5-01-02",
+          "weight": 0.393
+        },
+        {
+          "source": "chemistry/babychem/overview-of-stereochemistry",
+          "target": "chemistry/organic/perkin-reaction",
+          "weight": 0.3928
+        },
+        {
+          "source": "chemistry/babychem/alcohol-to-halide-conversion-and-alcohol-elimination",
+          "target": "chemistry/competition/2026-summar-vacation-7-12",
+          "weight": 0.3856
+        },
+        {
+          "source": "math/2026-math-olympiad-preliminary-a",
+          "target": "math/fixed-chord-dot",
+          "weight": 0.3834
+        },
+        {
+          "source": "math/2022-labour-day/5-01-02",
+          "target": "math/AM-GM-inequality-01",
+          "weight": 0.3765
+        },
+        {
+          "source": "chemistry/babychem/basic-properties-of-alcohols",
+          "target": "chemistry/inorganic/manganese",
+          "weight": 0.3728
+        },
+        {
+          "source": "math/2026-beijing-senior3-midterm-selected-problems",
+          "target": "math/subsequence-sum-collection",
+          "weight": 0.367
+        },
+        {
+          "source": "english/duolingo/00-overview",
+          "target": "english/english-advanced-vocabulary",
+          "weight": 0.3638
+        },
+        {
+          "source": "math/2022-labour-day/5-01-02",
+          "target": "physics/equivalent-source",
+          "weight": 0.3622
+        },
+        {
+          "source": "math/2022-labour-day/5-01-01",
+          "target": "physics/particle-in-crossed-fields",
+          "weight": 0.3616
+        },
+        {
+          "source": "math/001",
+          "target": "math/2027-strong-foundation-plan/04-functions-and-equations",
+          "weight": 0.3608
+        },
+        {
+          "source": "english/duolingo/02-idioms-and-spoken",
+          "target": "english/idiomatic-uses-of-feature",
+          "weight": 0.3607
+        },
+        {
+          "source": "math/2027-strong-foundation-plan/advanced-sequences",
+          "target": "math/fractional-part-recurrence",
+          "weight": 0.358
+        },
+        {
+          "source": "math/2026-beijing-senior3-midterm-selected-problems",
+          "target": "math/fractional-part-recurrence",
+          "weight": 0.3571
+        },
+        {
+          "source": "math/2022-labour-day/5-01-02",
+          "target": "technology/jingshibang-crawler",
+          "weight": 0.3545
+        },
+        {
+          "source": "english/2026-beijing-midterm-english-ideas",
+          "target": "english/what-makes-hemingway-hemingway",
+          "weight": 0.3544
+        },
+        {
+          "source": "biology/alcohol-biology-experiment",
+          "target": "chemistry/chemistry-experiment-operations",
+          "weight": 0.3541
+        },
+        {
+          "source": "physics/kinetic-konig-theroem",
+          "target": "physics/velocity-matching-and-compound-fields",
+          "weight": 0.3512
+        },
+        {
+          "source": "math/2022-labour-day/5-01-02",
+          "target": "math/LYW-math-lessons-review/001",
+          "weight": 0.3511
+        },
+        {
+          "source": "math/2022-labour-day/5-01-02",
+          "target": "math/fixed-chord-dot",
+          "weight": 0.351
+        },
+        {
+          "source": "chemistry/competition/2026-summar-vacation-7-12",
+          "target": "chemistry/inorganic/manganese",
+          "weight": 0.3509
+        }
+      ],
+      "clusters": [
+        {
+          "id": 0,
+          "label": "数学",
+          "x": 0.3216,
+          "y": 0.2081,
+          "count": 35
+        },
+        {
+          "id": 1,
+          "label": "语文",
+          "x": 0.751,
+          "y": 0.6078,
+          "count": 5
+        },
+        {
+          "id": 2,
+          "label": "英语",
+          "x": 0.8573,
+          "y": 0.8606,
+          "count": 15
+        },
+        {
+          "id": 3,
+          "label": "物理 · 微积分",
+          "x": 0.1986,
+          "y": 0.3601,
+          "count": 16
+        },
+        {
+          "id": 4,
+          "label": "英语",
+          "x": 0.7069,
+          "y": 0.6923,
+          "count": 14
+        },
+        {
+          "id": 5,
+          "label": "数学",
+          "x": 0.1454,
+          "y": 0.2671,
+          "count": 10
+        },
+        {
+          "id": 6,
+          "label": "技术 · 多模态模型",
+          "x": 0.5143,
+          "y": 0.5408,
+          "count": 6
+        },
+        {
+          "id": 7,
+          "label": "化学 · 化学竞赛",
+          "x": 0.3571,
+          "y": 0.4438,
+          "count": 14
+        }
+      ],
+      "related": {
+        "biology/creatine-monohydrate-guide-reading": [
+          {
+            "slug": "english/2026-beijing-midterm-english-ideas",
+            "score": 0.3047,
+            "sharedTerms": []
+          }
+        ],
+        "chinese/shipei-essay-revision": [
+          {
+            "slug": "chinese/beijing-gaokao-2024-lijiu-mixin",
+            "score": 0.7202,
+            "sharedTerms": [
+              "语文",
+              "高考作文"
+            ]
+          },
+          {
+            "slug": "chinese/beijing-gaokao-2022-xuexi-jinshuo",
+            "score": 0.6425,
+            "sharedTerms": [
+              "语文",
+              "高考作文"
+            ]
+          },
+          {
+            "slug": "chinese/beijing-gaokao-2021-shengfeng-qishi",
+            "score": 0.6323,
+            "sharedTerms": [
+              "语文",
+              "高考作文"
+            ]
+          },
+          {
+            "slug": "chinese/beijing-gaokao-2023-xuhang",
+            "score": 0.6157,
+            "sharedTerms": [
+              "语文",
+              "高考作文"
+            ]
+          }
+        ],
+        "physics/particle-in-crossed-fields": [
+          {
+            "slug": "physics/velocity-matching-and-compound-fields",
+            "score": 0.9258,
+            "sharedTerms": [
+              "物理"
+            ]
+          },
+          {
+            "slug": "math/2022-labour-day/5-01-01",
+            "score": 0.3616,
+            "sharedTerms": []
+          },
+          {
+            "slug": "math/2022-labour-day/4-30-01",
+            "score": 0.326,
+            "sharedTerms": []
+          },
+          {
+            "slug": "physics/basic-calculus-03",
+            "score": 0.2996,
+            "sharedTerms": [
+              "微积分"
+            ]
+          }
+        ],
+        "physics/velocity-matching-and-compound-fields": [
+          {
+            "slug": "math/2026-beijing-senior3-midterm-selected-problems",
+            "score": 0.9682,
+            "sharedTerms": []
+          },
+          {
+            "slug": "physics/particle-in-crossed-fields",
+            "score": 0.9258,
+            "sharedTerms": [
+              "物理"
+            ]
+          },
+          {
+            "slug": "math/2024-2026-beijing-first-mock-logarithmic-functions",
+            "score": 0.917,
+            "sharedTerms": []
+          },
+          {
+            "slug": "math/2024-2026-beijing-first-mock-basic-properties-of-functions",
+            "score": 0.8539,
+            "sharedTerms": []
+          }
+        ],
+        "biology/skeletal-muscle-hypertrophy-reading": [],
+        "english/idiomatic-uses-of-feature": [
+          {
+            "slug": "english/duolingo/02-idioms-and-spoken",
+            "score": 0.3607,
+            "sharedTerms": [
+              "地道表达",
+              "英语"
+            ]
+          },
+          {
+            "slug": "english/duolingo/03-grammar-and-discourse",
+            "score": 0.3288,
+            "sharedTerms": [
+              "地道表达",
+              "英语"
+            ]
+          },
+          {
+            "slug": "english/duolingo/09-az-index",
+            "score": 0.3175,
+            "sharedTerms": [
+              "地道表达",
+              "英语"
+            ]
+          },
+          {
+            "slug": "english/duolingo/08-arts-media-magic-and-space",
+            "score": 0.3048,
+            "sharedTerms": [
+              "地道表达",
+              "英语"
+            ]
+          }
+        ],
+        "chinese/haidian-midterm-micro-writing-q1": [
+          {
+            "slug": "chinese/haidian-noise-reduction",
+            "score": 0.8127,
+            "sharedTerms": []
+          },
+          {
+            "slug": "english/haidian-love-in-my-family",
+            "score": 0.7732,
+            "sharedTerms": []
+          },
+          {
+            "slug": "chinese/haidian-order-and-diversity",
+            "score": 0.7624,
+            "sharedTerms": [
+              "语文"
+            ]
+          },
+          {
+            "slug": "math/2026-beijing-senior3-midterm-selected-problems",
+            "score": 0.5946,
+            "sharedTerms": []
+          }
+        ],
+        "math/orthogonal-focal-chord-midpoints": [
+          {
+            "slug": "math/conic-same-root-equations",
+            "score": 0.8797,
+            "sharedTerms": [
+              "圆锥曲线"
+            ]
+          },
+          {
+            "slug": "math/focal-chord-length-formula",
+            "score": 0.8222,
+            "sharedTerms": [
+              "圆锥曲线"
+            ]
+          },
+          {
+            "slug": "math/2022-labour-day/4-30-01",
+            "score": 0.7537,
+            "sharedTerms": []
+          },
+          {
+            "slug": "math/angle-bisector",
+            "score": 0.7494,
+            "sharedTerms": [
+              "圆锥曲线",
+              "数学"
+            ]
+          }
+        ],
+        "english/whereas-that-said-contrast-connectors": [
+          {
+            "slug": "english/six-dimensions-of-but",
+            "score": 0.5773,
+            "sharedTerms": [
+              "英语"
+            ]
+          },
+          {
+            "slug": "english/duolingo/09-az-index",
+            "score": 0.4581,
+            "sharedTerms": [
+              "地道表达",
+              "英语"
+            ]
+          },
+          {
+            "slug": "english/duolingo/03-grammar-and-discourse",
+            "score": 0.4301,
+            "sharedTerms": [
+              "地道表达",
+              "英语"
+            ]
+          },
+          {
+            "slug": "english/duolingo/07-work-business-and-logic",
+            "score": 0.3198,
+            "sharedTerms": [
+              "地道表达",
+              "英语"
+            ]
+          }
+        ],
+        "chinese/haidian-order-and-diversity": [
+          {
+            "slug": "english/2026-beijing-midterm-english-ideas",
+            "score": 0.7735,
+            "sharedTerms": []
+          },
+          {
+            "slug": "chinese/haidian-midterm-micro-writing-q1",
+            "score": 0.7624,
+            "sharedTerms": [
+              "语文"
+            ]
+          },
+          {
+            "slug": "chinese/haidian-noise-reduction",
+            "score": 0.7104,
+            "sharedTerms": []
+          },
+          {
+            "slug": "math/2026-beijing-senior3-midterm-selected-problems",
+            "score": 0.6481,
+            "sharedTerms": []
+          }
+        ],
+        "physics/equivalent-source": [
+          {
+            "slug": "math/2022-labour-day/5-01-02",
+            "score": 0.3622,
+            "sharedTerms": []
+          },
+          {
+            "slug": "physics/parallel-plate-capacitor",
+            "score": 0.3481,
+            "sharedTerms": [
+              "物理"
+            ]
+          },
+          {
+            "slug": "physics/velocity-matching-and-compound-fields",
+            "score": 0.3471,
+            "sharedTerms": [
+              "物理"
+            ]
+          },
+          {
+            "slug": "math/2027-hunan-nine-school-september-exam-t19",
+            "score": 0.2205,
+            "sharedTerms": []
+          }
+        ],
+        "chemistry/chemistry-experiment-operations": [
+          {
+            "slug": "chemistry/gaokao-chem-lab-tips",
+            "score": 0.9742,
+            "sharedTerms": [
+              "化学实验"
+            ]
+          },
+          {
+            "slug": "math/2026-beijing-senior3-midterm-selected-problems",
+            "score": 0.6984,
+            "sharedTerms": []
+          },
+          {
+            "slug": "physics/velocity-matching-and-compound-fields",
+            "score": 0.6634,
+            "sharedTerms": [
+              "一轮复习"
+            ]
+          },
+          {
+            "slug": "chemistry/competition/2026-beijing-preliminary",
+            "score": 0.6435,
+            "sharedTerms": []
+          }
+        ],
+        "english/duolingo/00-overview": [
+          {
+            "slug": "english/duolingo/09-az-index",
+            "score": 0.9931,
+            "sharedTerms": [
+              "Duolingo",
+              "地道表达",
+              "复习系列"
+            ]
+          },
+          {
+            "slug": "english/duolingo/08-arts-media-magic-and-space",
+            "score": 0.9917,
+            "sharedTerms": [
+              "Duolingo",
+              "地道表达",
+              "复习系列"
+            ]
+          },
+          {
+            "slug": "english/duolingo/03-grammar-and-discourse",
+            "score": 0.9885,
+            "sharedTerms": [
+              "Duolingo",
+              "地道表达",
+              "复习系列"
+            ]
+          },
+          {
+            "slug": "english/duolingo/04-home-food-and-shopping",
+            "score": 0.9842,
+            "sharedTerms": [
+              "Duolingo",
+              "地道表达",
+              "复习系列"
+            ]
+          }
+        ],
+        "english/duolingo/01-phrasal-verbs-and-actions": [
+          {
+            "slug": "english/duolingo/09-az-index",
+            "score": 0.8357,
+            "sharedTerms": [
+              "Duolingo",
+              "地道表达",
+              "复习系列"
+            ]
+          },
+          {
+            "slug": "english/duolingo/00-overview",
+            "score": 0.7461,
+            "sharedTerms": [
+              "Duolingo",
+              "地道表达",
+              "复习系列"
+            ]
+          },
+          {
+            "slug": "english/duolingo/02-idioms-and-spoken",
+            "score": 0.742,
+            "sharedTerms": [
+              "Duolingo",
+              "地道表达",
+              "复习系列"
+            ]
+          },
+          {
+            "slug": "english/duolingo/03-grammar-and-discourse",
+            "score": 0.5444,
+            "sharedTerms": [
+              "Duolingo",
+              "地道表达",
+              "复习系列"
+            ]
+          }
+        ],
+        "english/duolingo/02-idioms-and-spoken": [
+          {
+            "slug": "english/duolingo/09-az-index",
+            "score": 0.9348,
+            "sharedTerms": [
+              "Duolingo",
+              "地道表达",
+              "复习系列"
+            ]
+          },
+          {
+            "slug": "english/duolingo/03-grammar-and-discourse",
+            "score": 0.9076,
+            "sharedTerms": [
+              "Duolingo",
+              "地道表达",
+              "复习系列"
+            ]
+          },
+          {
+            "slug": "english/duolingo/00-overview",
+            "score": 0.7497,
+            "sharedTerms": [
+              "Duolingo",
+              "地道表达",
+              "复习系列"
+            ]
+          },
+          {
+            "slug": "english/duolingo/01-phrasal-verbs-and-actions",
+            "score": 0.742,
+            "sharedTerms": [
+              "Duolingo",
+              "地道表达",
+              "复习系列"
+            ]
+          }
+        ],
+        "english/duolingo/03-grammar-and-discourse": [
+          {
+            "slug": "english/duolingo/00-overview",
+            "score": 0.9885,
+            "sharedTerms": [
+              "Duolingo",
+              "地道表达",
+              "复习系列"
+            ]
+          },
+          {
+            "slug": "english/duolingo/09-az-index",
+            "score": 0.9766,
+            "sharedTerms": [
+              "Duolingo",
+              "地道表达",
+              "复习系列"
+            ]
+          },
+          {
+            "slug": "english/duolingo/04-home-food-and-shopping",
+            "score": 0.9263,
+            "sharedTerms": [
+              "Duolingo",
+              "地道表达",
+              "复习系列"
+            ]
+          },
+          {
+            "slug": "english/duolingo/07-work-business-and-logic",
+            "score": 0.9243,
+            "sharedTerms": [
+              "Duolingo",
+              "地道表达",
+              "复习系列"
+            ]
+          }
+        ],
+        "english/duolingo/04-home-food-and-shopping": [
+          {
+            "slug": "english/duolingo/00-overview",
+            "score": 0.9842,
+            "sharedTerms": [
+              "Duolingo",
+              "地道表达",
+              "复习系列"
+            ]
+          },
+          {
+            "slug": "english/duolingo/09-az-index",
+            "score": 0.9711,
+            "sharedTerms": [
+              "Duolingo",
+              "地道表达",
+              "复习系列"
+            ]
+          },
+          {
+            "slug": "english/duolingo/03-grammar-and-discourse",
+            "score": 0.9263,
+            "sharedTerms": [
+              "Duolingo",
+              "地道表达",
+              "复习系列"
+            ]
+          },
+          {
+            "slug": "english/duolingo/07-work-business-and-logic",
+            "score": 0.8047,
+            "sharedTerms": [
+              "Duolingo",
+              "地道表达",
+              "复习系列"
+            ]
+          }
+        ],
+        "english/duolingo/05-travel-places-and-outdoors": [
+          {
+            "slug": "english/duolingo/04-home-food-and-shopping",
+            "score": 0.7935,
+            "sharedTerms": [
+              "Duolingo",
+              "地道表达",
+              "复习系列"
+            ]
+          },
+          {
+            "slug": "english/duolingo/06-people-social-and-fitness",
+            "score": 0.6765,
+            "sharedTerms": [
+              "Duolingo",
+              "地道表达",
+              "复习系列"
+            ]
+          },
+          {
+            "slug": "english/duolingo/00-overview",
+            "score": 0.5991,
+            "sharedTerms": [
+              "Duolingo",
+              "地道表达",
+              "复习系列"
+            ]
+          },
+          {
+            "slug": "english/duolingo/08-arts-media-magic-and-space",
+            "score": 0.5419,
+            "sharedTerms": [
+              "Duolingo",
+              "地道表达",
+              "复习系列"
+            ]
+          }
+        ],
+        "english/duolingo/06-people-social-and-fitness": [
+          {
+            "slug": "english/duolingo/00-overview",
+            "score": 0.8043,
+            "sharedTerms": [
+              "Duolingo",
+              "地道表达",
+              "复习系列"
+            ]
+          },
+          {
+            "slug": "english/duolingo/07-work-business-and-logic",
+            "score": 0.7844,
+            "sharedTerms": [
+              "Duolingo",
+              "地道表达",
+              "复习系列"
+            ]
+          },
+          {
+            "slug": "english/duolingo/05-travel-places-and-outdoors",
+            "score": 0.6765,
+            "sharedTerms": [
+              "Duolingo",
+              "地道表达",
+              "复习系列"
+            ]
+          },
+          {
+            "slug": "english/duolingo/09-az-index",
+            "score": 0.4873,
+            "sharedTerms": [
+              "Duolingo",
+              "地道表达",
+              "复习系列"
+            ]
+          }
+        ],
+        "english/duolingo/07-work-business-and-logic": [
+          {
+            "slug": "english/duolingo/00-overview",
+            "score": 0.9838,
+            "sharedTerms": [
+              "Duolingo",
+              "地道表达",
+              "复习系列"
+            ]
+          },
+          {
+            "slug": "english/duolingo/09-az-index",
+            "score": 0.9824,
+            "sharedTerms": [
+              "Duolingo",
+              "地道表达",
+              "复习系列"
+            ]
+          },
+          {
+            "slug": "english/duolingo/08-arts-media-magic-and-space",
+            "score": 0.9558,
+            "sharedTerms": [
+              "Duolingo",
+              "地道表达",
+              "复习系列"
+            ]
+          },
+          {
+            "slug": "english/duolingo/03-grammar-and-discourse",
+            "score": 0.9243,
+            "sharedTerms": [
+              "Duolingo",
+              "地道表达",
+              "复习系列"
+            ]
+          }
+        ],
+        "english/duolingo/08-arts-media-magic-and-space": [
+          {
+            "slug": "english/duolingo/00-overview",
+            "score": 0.9917,
+            "sharedTerms": [
+              "Duolingo",
+              "地道表达",
+              "复习系列"
+            ]
+          },
+          {
+            "slug": "english/duolingo/09-az-index",
+            "score": 0.988,
+            "sharedTerms": [
+              "Duolingo",
+              "地道表达",
+              "复习系列"
+            ]
+          },
+          {
+            "slug": "english/duolingo/07-work-business-and-logic",
+            "score": 0.9558,
+            "sharedTerms": [
+              "Duolingo",
+              "地道表达",
+              "复习系列"
+            ]
+          },
+          {
+            "slug": "english/duolingo/03-grammar-and-discourse",
+            "score": 0.8386,
+            "sharedTerms": [
+              "Duolingo",
+              "地道表达",
+              "复习系列"
+            ]
+          }
+        ],
+        "english/duolingo/09-az-index": [
+          {
+            "slug": "english/duolingo/00-overview",
+            "score": 0.9931,
+            "sharedTerms": [
+              "Duolingo",
+              "地道表达",
+              "复习系列"
+            ]
+          },
+          {
+            "slug": "english/duolingo/08-arts-media-magic-and-space",
+            "score": 0.988,
+            "sharedTerms": [
+              "Duolingo",
+              "地道表达",
+              "复习系列"
+            ]
+          },
+          {
+            "slug": "english/duolingo/07-work-business-and-logic",
+            "score": 0.9824,
+            "sharedTerms": [
+              "Duolingo",
+              "地道表达",
+              "复习系列"
+            ]
+          },
+          {
+            "slug": "english/duolingo/03-grammar-and-discourse",
+            "score": 0.9766,
+            "sharedTerms": [
+              "Duolingo",
+              "地道表达",
+              "复习系列"
+            ]
+          }
+        ],
+        "math/angle-bisector": [
+          {
+            "slug": "math/conic-same-root-equations",
+            "score": 0.9346,
+            "sharedTerms": [
+              "圆锥曲线"
+            ]
+          },
+          {
+            "slug": "math/2022-labour-day/4-30-01",
+            "score": 0.8061,
+            "sharedTerms": []
+          },
+          {
+            "slug": "math/focal-chord-length-formula",
+            "score": 0.7609,
+            "sharedTerms": [
+              "圆锥曲线"
+            ]
+          },
+          {
+            "slug": "math/orthogonal-focal-chord-midpoints",
+            "score": 0.7494,
+            "sharedTerms": [
+              "圆锥曲线",
+              "数学"
+            ]
+          }
+        ],
+        "english/at-the-end-vs-in-the-end": [
+          {
+            "slug": "english/duolingo/03-grammar-and-discourse",
+            "score": 0.5517,
+            "sharedTerms": [
+              "地道表达",
+              "英语"
+            ]
+          },
+          {
+            "slug": "english/duolingo/09-az-index",
+            "score": 0.4729,
+            "sharedTerms": [
+              "地道表达",
+              "英语"
+            ]
+          },
+          {
+            "slug": "english/duolingo/08-arts-media-magic-and-space",
+            "score": 0.4026,
+            "sharedTerms": [
+              "地道表达",
+              "英语"
+            ]
+          },
+          {
+            "slug": "english/english-advanced-vocabulary",
+            "score": 0.3472,
+            "sharedTerms": [
+              "英语"
+            ]
+          }
+        ],
+        "english/active-form-passive-meaning": [
+          {
+            "slug": "english/duolingo/09-az-index",
+            "score": 0.5583,
+            "sharedTerms": [
+              "地道表达",
+              "英语"
+            ]
+          },
+          {
+            "slug": "english/duolingo/03-grammar-and-discourse",
+            "score": 0.5007,
+            "sharedTerms": [
+              "地道表达",
+              "英语"
+            ]
+          },
+          {
+            "slug": "english/it-stands-to-reason",
+            "score": 0.484,
+            "sharedTerms": [
+              "地道表达",
+              "英语",
+              "语言科普"
+            ]
+          },
+          {
+            "slug": "english/duolingo/04-home-food-and-shopping",
+            "score": 0.3097,
+            "sharedTerms": [
+              "地道表达",
+              "英语"
+            ]
+          }
+        ],
+        "english/it-stands-to-reason": [
+          {
+            "slug": "english/duolingo/03-grammar-and-discourse",
+            "score": 0.5886,
+            "sharedTerms": [
+              "地道表达",
+              "英语"
+            ]
+          },
+          {
+            "slug": "english/duolingo/09-az-index",
+            "score": 0.5817,
+            "sharedTerms": [
+              "地道表达",
+              "英语"
+            ]
+          },
+          {
+            "slug": "english/active-form-passive-meaning",
+            "score": 0.484,
+            "sharedTerms": [
+              "地道表达",
+              "英语",
+              "语言科普"
+            ]
+          },
+          {
+            "slug": "english/2026-beijing-midterm-english-ideas",
+            "score": 0.3636,
+            "sharedTerms": [
+              "英语"
+            ]
+          }
+        ],
+        "english/what-makes-hemingway-hemingway": [
+          {
+            "slug": "english/2026-beijing-midterm-english-ideas",
+            "score": 0.3544,
+            "sharedTerms": [
+              "英语",
+              "阅读笔记"
+            ]
+          },
+          {
+            "slug": "chinese/beijing-gaokao-2023-xuhang",
+            "score": 0.3481,
+            "sharedTerms": []
+          },
+          {
+            "slug": "chinese/beijing-gaokao-2022-xuexi-jinshuo",
+            "score": 0.3235,
+            "sharedTerms": []
+          },
+          {
+            "slug": "english/duolingo/08-arts-media-magic-and-space",
+            "score": 0.3004,
+            "sharedTerms": [
+              "英语"
+            ]
+          }
+        ],
+        "chinese/geoffrey-hinton-ai-warning": [
+          {
+            "slug": "chinese/beijing-gaokao-2020-beidou-gongyong",
+            "score": 0.7464,
+            "sharedTerms": [
+              "人工智能",
+              "语文"
+            ]
+          },
+          {
+            "slug": "chinese/beijing-gaokao-2024-lijiu-mixin",
+            "score": 0.6826,
+            "sharedTerms": [
+              "人工智能",
+              "语文"
+            ]
+          },
+          {
+            "slug": "chinese/beijing-gaokao-2022-xuexi-jinshuo",
+            "score": 0.57,
+            "sharedTerms": [
+              "人工智能",
+              "语文"
+            ]
+          },
+          {
+            "slug": "chinese/beijing-gaokao-2023-xuhang",
+            "score": 0.5336,
+            "sharedTerms": [
+              "人工智能",
+              "语文"
+            ]
+          }
+        ],
+        "english/2026-beijing-midterm-english-ideas": [
+          {
+            "slug": "chinese/beijing-gaokao-2020-beidou-gongyong",
+            "score": 0.8557,
+            "sharedTerms": []
+          },
+          {
+            "slug": "chinese/haidian-order-and-diversity",
+            "score": 0.7735,
+            "sharedTerms": []
+          },
+          {
+            "slug": "chinese/haidian-noise-reduction",
+            "score": 0.7364,
+            "sharedTerms": []
+          },
+          {
+            "slug": "chinese/beijing-gaokao-2021-shengfeng-qishi",
+            "score": 0.7344,
+            "sharedTerms": []
+          }
+        ],
+        "math/2026-beijing-senior3-midterm-selected-problems": [
+          {
+            "slug": "math/2025-beijing-midterm-derivative-function-properties",
+            "score": 0.986,
+            "sharedTerms": [
+              "数学"
+            ]
+          },
+          {
+            "slug": "math/2024-2026-beijing-first-mock-logarithmic-functions",
+            "score": 0.9806,
+            "sharedTerms": [
+              "数学"
+            ]
+          },
+          {
+            "slug": "math/2024-2026-beijing-first-mock-basic-properties-of-functions",
+            "score": 0.9776,
+            "sharedTerms": [
+              "数学"
+            ]
+          },
+          {
+            "slug": "math/2026-high-school-opening-exam-question-bundle",
+            "score": 0.9753,
+            "sharedTerms": [
+              "数学",
+              "题目整理",
+              "高三"
+            ]
+          }
+        ],
+        "math/orchestrate-then-execute": [
+          {
+            "slug": "math/conic-same-root-equations",
+            "score": 0.9208,
+            "sharedTerms": [
+              "圆锥曲线",
+              "高考数学"
+            ]
+          },
+          {
+            "slug": "math/focal-chord-length-formula",
+            "score": 0.8556,
+            "sharedTerms": [
+              "圆锥曲线",
+              "高考数学"
+            ]
+          },
+          {
+            "slug": "math/2022-labour-day/4-30-01",
+            "score": 0.8305,
+            "sharedTerms": [
+              "高考数学"
+            ]
+          },
+          {
+            "slug": "math/2027-dxyz-weekly-test-08",
+            "score": 0.7902,
+            "sharedTerms": [
+              "数学"
+            ]
+          }
+        ],
+        "physics/parallel-plate-capacitor": [
+          {
+            "slug": "physics/velocity-matching-and-compound-fields",
+            "score": 0.5362,
+            "sharedTerms": [
+              "物理"
+            ]
+          },
+          {
+            "slug": "physics/equivalent-source",
+            "score": 0.3481,
+            "sharedTerms": [
+              "物理"
+            ]
+          },
+          {
+            "slug": "chemistry/competition/2026-beijing-preliminary",
+            "score": 0.3152,
+            "sharedTerms": []
+          },
+          {
+            "slug": "chemistry/competition/2026-summar-vacation-7-12",
+            "score": 0.2816,
+            "sharedTerms": []
+          }
+        ],
+        "technology/jingshibang-crawler": [
+          {
+            "slug": "math/2022-labour-day/5-01-02",
+            "score": 0.3545,
+            "sharedTerms": []
+          },
+          {
+            "slug": "math/2022-labour-day/5-01-01",
+            "score": 0.3113,
+            "sharedTerms": []
+          },
+          {
+            "slug": "chinese/beijing-gaokao-2023-xuhang",
+            "score": 0.2964,
+            "sharedTerms": []
+          },
+          {
+            "slug": "physics/velocity-matching-and-compound-fields",
+            "score": 0.218,
+            "sharedTerms": []
+          }
+        ],
+        "english/socrates": [
+          {
+            "slug": "chinese/beijing-gaokao-2022-xuexi-jinshuo",
+            "score": 0.3496,
+            "sharedTerms": []
+          },
+          {
+            "slug": "chinese/beijing-gaokao-2021-shengfeng-qishi",
+            "score": 0.3484,
+            "sharedTerms": []
+          },
+          {
+            "slug": "chinese/beijing-gaokao-2020-beidou-gongyong",
+            "score": 0.3479,
+            "sharedTerms": []
+          },
+          {
+            "slug": "chinese/beijing-gaokao-2024-lijiu-mixin",
+            "score": 0.3464,
+            "sharedTerms": []
+          }
+        ],
+        "math/2027-dxyz-weekly-test-08": [
+          {
+            "slug": "math/2027-strong-foundation-plan/solving-triangles",
+            "score": 0.9153,
+            "sharedTerms": [
+              "数学"
+            ]
+          },
+          {
+            "slug": "math/focal-chord-length-formula",
+            "score": 0.8559,
+            "sharedTerms": []
+          },
+          {
+            "slug": "math/2026-beijing-senior3-midterm-selected-problems",
+            "score": 0.854,
+            "sharedTerms": [
+              "数学"
+            ]
+          },
+          {
+            "slug": "math/sin-squared-sum-equals-sin-c",
+            "score": 0.8186,
+            "sharedTerms": [
+              "数学"
+            ]
+          }
+        ],
+        "chinese/beijing-gaokao-2020-beidou-gongyong": [
+          {
+            "slug": "chinese/beijing-gaokao-2024-lijiu-mixin",
+            "score": 0.9887,
+            "sharedTerms": [
+              "人工智能",
+              "深度思辨",
+              "盲测投票"
+            ]
+          },
+          {
+            "slug": "chinese/beijing-gaokao-2022-xuexi-jinshuo",
+            "score": 0.9848,
+            "sharedTerms": [
+              "人工智能",
+              "深度思辨",
+              "盲测投票"
+            ]
+          },
+          {
+            "slug": "chinese/beijing-gaokao-2023-xuhang",
+            "score": 0.9814,
+            "sharedTerms": [
+              "人工智能",
+              "深度思辨",
+              "盲测投票"
+            ]
+          },
+          {
+            "slug": "chinese/beijing-gaokao-2021-shengfeng-qishi",
+            "score": 0.9686,
+            "sharedTerms": [
+              "人工智能",
+              "深度思辨",
+              "盲测投票"
+            ]
+          }
+        ],
+        "chinese/beijing-gaokao-2021-shengfeng-qishi": [
+          {
+            "slug": "chinese/beijing-gaokao-2023-xuhang",
+            "score": 0.9836,
+            "sharedTerms": [
+              "人工智能",
+              "深度思辨",
+              "盲测投票"
+            ]
+          },
+          {
+            "slug": "chinese/beijing-gaokao-2022-xuexi-jinshuo",
+            "score": 0.9835,
+            "sharedTerms": [
+              "人工智能",
+              "深度思辨",
+              "盲测投票"
+            ]
+          },
+          {
+            "slug": "chinese/beijing-gaokao-2024-lijiu-mixin",
+            "score": 0.9761,
+            "sharedTerms": [
+              "人工智能",
+              "深度思辨",
+              "盲测投票"
+            ]
+          },
+          {
+            "slug": "chinese/beijing-gaokao-2020-beidou-gongyong",
+            "score": 0.9686,
+            "sharedTerms": [
+              "人工智能",
+              "深度思辨",
+              "盲测投票"
+            ]
+          }
+        ],
+        "chinese/beijing-gaokao-2022-xuexi-jinshuo": [
+          {
+            "slug": "chinese/beijing-gaokao-2024-lijiu-mixin",
+            "score": 0.9925,
+            "sharedTerms": [
+              "人工智能",
+              "深度思辨",
+              "盲测投票"
+            ]
+          },
+          {
+            "slug": "chinese/beijing-gaokao-2023-xuhang",
+            "score": 0.986,
+            "sharedTerms": [
+              "人工智能",
+              "深度思辨",
+              "盲测投票"
+            ]
+          },
+          {
+            "slug": "chinese/beijing-gaokao-2020-beidou-gongyong",
+            "score": 0.9848,
+            "sharedTerms": [
+              "人工智能",
+              "深度思辨",
+              "盲测投票"
+            ]
+          },
+          {
+            "slug": "chinese/beijing-gaokao-2021-shengfeng-qishi",
+            "score": 0.9835,
+            "sharedTerms": [
+              "人工智能",
+              "深度思辨",
+              "盲测投票"
+            ]
+          }
+        ],
+        "chinese/beijing-gaokao-2023-xuhang": [
+          {
+            "slug": "chinese/beijing-gaokao-2024-lijiu-mixin",
+            "score": 0.9868,
+            "sharedTerms": [
+              "人工智能",
+              "深度思辨",
+              "盲测投票"
+            ]
+          },
+          {
+            "slug": "chinese/beijing-gaokao-2022-xuexi-jinshuo",
+            "score": 0.986,
+            "sharedTerms": [
+              "人工智能",
+              "深度思辨",
+              "盲测投票"
+            ]
+          },
+          {
+            "slug": "chinese/beijing-gaokao-2021-shengfeng-qishi",
+            "score": 0.9836,
+            "sharedTerms": [
+              "人工智能",
+              "深度思辨",
+              "盲测投票"
+            ]
+          },
+          {
+            "slug": "chinese/beijing-gaokao-2020-beidou-gongyong",
+            "score": 0.9814,
+            "sharedTerms": [
+              "人工智能",
+              "深度思辨",
+              "盲测投票"
+            ]
+          }
+        ],
+        "chinese/beijing-gaokao-2024-lijiu-mixin": [
+          {
+            "slug": "chinese/beijing-gaokao-2022-xuexi-jinshuo",
+            "score": 0.9925,
+            "sharedTerms": [
+              "人工智能",
+              "深度思辨",
+              "盲测投票"
+            ]
+          },
+          {
+            "slug": "chinese/beijing-gaokao-2020-beidou-gongyong",
+            "score": 0.9887,
+            "sharedTerms": [
+              "人工智能",
+              "深度思辨",
+              "盲测投票"
+            ]
+          },
+          {
+            "slug": "chinese/beijing-gaokao-2023-xuhang",
+            "score": 0.9868,
+            "sharedTerms": [
+              "人工智能",
+              "深度思辨",
+              "盲测投票"
+            ]
+          },
+          {
+            "slug": "chinese/beijing-gaokao-2021-shengfeng-qishi",
+            "score": 0.9761,
+            "sharedTerms": [
+              "人工智能",
+              "深度思辨",
+              "盲测投票"
+            ]
+          }
+        ],
+        "english/six-dimensions-of-but": [
+          {
+            "slug": "english/whereas-that-said-contrast-connectors",
+            "score": 0.5773,
+            "sharedTerms": [
+              "英语"
+            ]
+          },
+          {
+            "slug": "english/2026-beijing-midterm-english-ideas",
+            "score": 0.5194,
+            "sharedTerms": [
+              "英语"
+            ]
+          },
+          {
+            "slug": "math/2022-labour-day/5-01-02",
+            "score": 0.393,
+            "sharedTerms": []
+          },
+          {
+            "slug": "english/duolingo/06-people-social-and-fitness",
+            "score": 0.2787,
+            "sharedTerms": [
+              "英语"
+            ]
+          }
+        ],
+        "math/conic-same-root-equations": [
+          {
+            "slug": "math/angle-bisector",
+            "score": 0.9346,
+            "sharedTerms": [
+              "圆锥曲线"
+            ]
+          },
+          {
+            "slug": "math/focal-chord-length-formula",
+            "score": 0.9331,
+            "sharedTerms": [
+              "圆锥曲线",
+              "高考数学"
+            ]
+          },
+          {
+            "slug": "math/2022-labour-day/5-01-02",
+            "score": 0.924,
+            "sharedTerms": []
+          },
+          {
+            "slug": "math/orchestrate-then-execute",
+            "score": 0.9208,
+            "sharedTerms": [
+              "圆锥曲线",
+              "高考数学"
+            ]
+          }
+        ],
+        "math/family-of-straight-lines": [
+          {
+            "slug": "math/2022-labour-day/4-30-01",
+            "score": 0.7901,
+            "sharedTerms": [
+              "高考数学"
+            ]
+          },
+          {
+            "slug": "math/conic-same-root-equations",
+            "score": 0.6786,
+            "sharedTerms": [
+              "解析几何",
+              "高考数学"
+            ]
+          },
+          {
+            "slug": "math/2027-dxyz-weekly-test-08",
+            "score": 0.6745,
+            "sharedTerms": [
+              "解析几何"
+            ]
+          },
+          {
+            "slug": "math/sin-squared-sum-equals-sin-c",
+            "score": 0.5507,
+            "sharedTerms": []
+          }
+        ],
+        "chinese/haidian-noise-reduction": [
+          {
+            "slug": "chinese/haidian-midterm-micro-writing-q1",
+            "score": 0.8127,
+            "sharedTerms": []
+          },
+          {
+            "slug": "english/2026-beijing-midterm-english-ideas",
+            "score": 0.7364,
+            "sharedTerms": []
+          },
+          {
+            "slug": "chinese/haidian-order-and-diversity",
+            "score": 0.7104,
+            "sharedTerms": []
+          },
+          {
+            "slug": "english/haidian-love-in-my-family",
+            "score": 0.5548,
+            "sharedTerms": []
+          }
+        ],
+        "english/haidian-love-in-my-family": [
+          {
+            "slug": "chinese/haidian-midterm-micro-writing-q1",
+            "score": 0.7732,
+            "sharedTerms": []
+          },
+          {
+            "slug": "chinese/haidian-order-and-diversity",
+            "score": 0.5774,
+            "sharedTerms": []
+          },
+          {
+            "slug": "chinese/haidian-noise-reduction",
+            "score": 0.5548,
+            "sharedTerms": []
+          },
+          {
+            "slug": "chinese/shipei-essay-revision",
+            "score": 0.4743,
+            "sharedTerms": []
+          }
+        ],
+        "math/001": [
+          {
+            "slug": "math/2027-strong-foundation-plan/advanced-sequences",
+            "score": 0.6129,
+            "sharedTerms": []
+          },
+          {
+            "slug": "math/consecutive-subsequence-sums",
+            "score": 0.5624,
+            "sharedTerms": []
+          },
+          {
+            "slug": "math/2027-strong-foundation-plan/04-functions-and-equations",
+            "score": 0.3608,
+            "sharedTerms": []
+          },
+          {
+            "slug": "math/max-minus-min-sequence",
+            "score": 0.3132,
+            "sharedTerms": []
+          }
+        ],
+        "physics/kinetic-konig-theroem": [
+          {
+            "slug": "physics/velocity-matching-and-compound-fields",
+            "score": 0.3512,
+            "sharedTerms": []
+          },
+          {
+            "slug": "physics/basic-calculus-03",
+            "score": 0.2633,
+            "sharedTerms": []
+          }
+        ],
+        "biology/alcohol-biology-experiment": [
+          {
+            "slug": "chemistry/chemistry-experiment-operations",
+            "score": 0.3541,
+            "sharedTerms": []
+          },
+          {
+            "slug": "math/2025-beijing-midterm-derivative-function-properties",
+            "score": 0.3033,
+            "sharedTerms": []
+          }
+        ],
+        "math/fixed-chord-dot": [
+          {
+            "slug": "math/orthogonal-focal-chord-midpoints",
+            "score": 0.4229,
+            "sharedTerms": []
+          },
+          {
+            "slug": "math/2026-math-olympiad-preliminary-a",
+            "score": 0.3834,
+            "sharedTerms": []
+          },
+          {
+            "slug": "math/2022-labour-day/5-01-02",
+            "score": 0.351,
+            "sharedTerms": []
+          },
+          {
+            "slug": "math/2022-labour-day/4-30-01",
+            "score": 0.34,
+            "sharedTerms": []
+          }
+        ],
+        "english/stop-at-a-corner-feel-beijing": [
+          {
+            "slug": "english/2026-beijing-midterm-english-ideas",
+            "score": 0.4454,
+            "sharedTerms": [
+              "英语"
+            ]
+          },
+          {
+            "slug": "english/zhihui-zhonghua-reply-letter",
+            "score": 0.2881,
+            "sharedTerms": [
+              "书面表达",
+              "英语",
+              "英语写作"
+            ]
+          },
+          {
+            "slug": "chinese/beijing-gaokao-2023-xuhang",
+            "score": 0.2532,
+            "sharedTerms": []
+          },
+          {
+            "slug": "chinese/beijing-gaokao-2021-shengfeng-qishi",
+            "score": 0.2362,
+            "sharedTerms": []
+          }
+        ],
+        "english/zhihui-zhonghua-reply-letter": [
+          {
+            "slug": "english/2026-beijing-midterm-english-ideas",
+            "score": 0.5651,
+            "sharedTerms": [
+              "英语"
+            ]
+          },
+          {
+            "slug": "english/haidian-love-in-my-family",
+            "score": 0.3254,
+            "sharedTerms": [
+              "英语"
+            ]
+          },
+          {
+            "slug": "english/stop-at-a-corner-feel-beijing",
+            "score": 0.2881,
+            "sharedTerms": [
+              "书面表达",
+              "英语",
+              "英语写作"
+            ]
+          },
+          {
+            "slug": "english/english-advanced-vocabulary",
+            "score": 0.274,
+            "sharedTerms": [
+              "英语",
+              "英语写作"
+            ]
+          }
+        ],
+        "chemistry/dxyz-compounds-experiments": [
+          {
+            "slug": "chemistry/chemistry-experiment-operations",
+            "score": 0.4036,
+            "sharedTerms": []
+          },
+          {
+            "slug": "chemistry/gaokao-chem-lab-tips",
+            "score": 0.3434,
+            "sharedTerms": []
+          },
+          {
+            "slug": "math/2022-labour-day/5-01-01",
+            "score": 0.3367,
+            "sharedTerms": []
+          },
+          {
+            "slug": "chemistry/competition/2026-beijing-preliminary",
+            "score": 0.3317,
+            "sharedTerms": []
+          }
+        ],
+        "math/subsequence-sum-collection": [
+          {
+            "slug": "math/consecutive-subsequence-sums",
+            "score": 0.6282,
+            "sharedTerms": []
+          },
+          {
+            "slug": "math/2026-beijing-senior3-midterm-selected-problems",
+            "score": 0.367,
+            "sharedTerms": []
+          },
+          {
+            "slug": "math/2027-strong-foundation-plan/advanced-sequences",
+            "score": 0.3288,
+            "sharedTerms": []
+          },
+          {
+            "slug": "math/2027-hunan-nine-school-september-exam-t19",
+            "score": 0.3086,
+            "sharedTerms": []
+          }
+        ],
+        "math/sin-squared-sum-equals-sin-c": [
+          {
+            "slug": "math/2027-strong-foundation-plan/solving-triangles",
+            "score": 0.9629,
+            "sharedTerms": [
+              "数学",
+              "解三角形"
+            ]
+          },
+          {
+            "slug": "math/2026-high-school-opening-exam-question-bundle",
+            "score": 0.8503,
+            "sharedTerms": [
+              "数学"
+            ]
+          },
+          {
+            "slug": "math/2027-dxyz-weekly-test-08",
+            "score": 0.8186,
+            "sharedTerms": [
+              "数学"
+            ]
+          },
+          {
+            "slug": "math/2022-labour-day/4-30-01",
+            "score": 0.7231,
+            "sharedTerms": []
+          }
+        ],
+        "math/derivative-01": [
+          {
+            "slug": "math/2027-hunan-nine-school-september-exam-t19",
+            "score": 0.8392,
+            "sharedTerms": []
+          },
+          {
+            "slug": "math/2025-beijing-midterm-derivative-function-properties",
+            "score": 0.8361,
+            "sharedTerms": []
+          },
+          {
+            "slug": "math/2024-2026-beijing-first-mock-logarithmic-functions",
+            "score": 0.6837,
+            "sharedTerms": []
+          },
+          {
+            "slug": "math/2024-2026-beijing-first-mock-basic-properties-of-functions",
+            "score": 0.5414,
+            "sharedTerms": []
+          }
+        ],
+        "math/fractional-part-recurrence": [
+          {
+            "slug": "math/2027-strong-foundation-plan/advanced-sequences",
+            "score": 0.358,
+            "sharedTerms": []
+          },
+          {
+            "slug": "math/2026-beijing-senior3-midterm-selected-problems",
+            "score": 0.3571,
+            "sharedTerms": []
+          },
+          {
+            "slug": "math/consecutive-subsequence-sums",
+            "score": 0.3172,
+            "sharedTerms": []
+          },
+          {
+            "slug": "math/max-minus-min-sequence",
+            "score": 0.2765,
+            "sharedTerms": []
+          }
+        ],
+        "technology/twoplayergames-ad-remover": [],
+        "chemistry/gaokao-chem-lab-tips": [
+          {
+            "slug": "chemistry/chemistry-experiment-operations",
+            "score": 0.9742,
+            "sharedTerms": [
+              "化学实验"
+            ]
+          },
+          {
+            "slug": "chemistry/dxyz-compounds-experiments",
+            "score": 0.3434,
+            "sharedTerms": []
+          },
+          {
+            "slug": "chemistry/organic/perkin-reaction",
+            "score": 0.3141,
+            "sharedTerms": []
+          },
+          {
+            "slug": "math/2025-beijing-midterm-derivative-function-properties",
+            "score": 0.3008,
+            "sharedTerms": []
+          }
+        ],
+        "math/2025-gaokao-math-quick-questions": [
+          {
+            "slug": "math/2026-beijing-senior3-midterm-selected-problems",
+            "score": 0.8318,
+            "sharedTerms": [
+              "数学"
+            ]
+          },
+          {
+            "slug": "math/2022-labour-day/4-30-01",
+            "score": 0.8102,
+            "sharedTerms": []
+          },
+          {
+            "slug": "math/2026-high-school-opening-exam-question-bundle",
+            "score": 0.7164,
+            "sharedTerms": [
+              "数学"
+            ]
+          },
+          {
+            "slug": "math/2022-labour-day/5-01-01",
+            "score": 0.6897,
+            "sharedTerms": []
+          }
+        ],
+        "technology/nucleus-documentary": [
+          {
+            "slug": "math/2022-labour-day/5-01-01",
+            "score": 0.3163,
+            "sharedTerms": []
+          },
+          {
+            "slug": "chemistry/chemistry-experiment-operations",
+            "score": 0.2048,
+            "sharedTerms": []
+          }
+        ],
+        "math/2027-hunan-nine-school-september-exam-t19": [
+          {
+            "slug": "math/2027-strong-foundation-plan/04-functions-and-equations",
+            "score": 0.8998,
+            "sharedTerms": []
+          },
+          {
+            "slug": "math/2027-strong-foundation-plan/05-function-iteration",
+            "score": 0.878,
+            "sharedTerms": []
+          },
+          {
+            "slug": "math/2026-high-school-opening-exam-question-bundle",
+            "score": 0.8619,
+            "sharedTerms": [
+              "数学"
+            ]
+          },
+          {
+            "slug": "math/derivative-01",
+            "score": 0.8392,
+            "sharedTerms": []
+          }
+        ],
+        "math/consecutive-subsequence-sums": [
+          {
+            "slug": "math/2027-strong-foundation-plan/advanced-sequences",
+            "score": 0.8516,
+            "sharedTerms": [
+              "数列",
+              "数学"
+            ]
+          },
+          {
+            "slug": "math/2026-beijing-senior3-midterm-selected-problems",
+            "score": 0.8311,
+            "sharedTerms": [
+              "数学"
+            ]
+          },
+          {
+            "slug": "math/2027-strong-foundation-plan/05-function-iteration",
+            "score": 0.6674,
+            "sharedTerms": []
+          },
+          {
+            "slug": "math/2026-math-olympiad-preliminary-a",
+            "score": 0.6346,
+            "sharedTerms": [
+              "数学"
+            ]
+          }
+        ],
+        "math/2026-high-school-opening-exam-question-bundle": [
+          {
+            "slug": "math/2026-beijing-senior3-midterm-selected-problems",
+            "score": 0.9753,
+            "sharedTerms": [
+              "数学",
+              "题目整理",
+              "高三"
+            ]
+          },
+          {
+            "slug": "math/2022-labour-day/5-01-02",
+            "score": 0.9046,
+            "sharedTerms": []
+          },
+          {
+            "slug": "math/2027-hunan-nine-school-september-exam-t19",
+            "score": 0.8619,
+            "sharedTerms": [
+              "数学"
+            ]
+          },
+          {
+            "slug": "math/sin-squared-sum-equals-sin-c",
+            "score": 0.8503,
+            "sharedTerms": [
+              "数学"
+            ]
+          }
+        ],
+        "math/2027-strong-foundation-plan/advanced-sequences": [
+          {
+            "slug": "math/2027-strong-foundation-plan/05-function-iteration",
+            "score": 0.9417,
+            "sharedTerms": [
+              "强基计划"
+            ]
+          },
+          {
+            "slug": "math/2027-strong-foundation-plan/02-AM-GM-inequalities",
+            "score": 0.9406,
+            "sharedTerms": [
+              "强基计划"
+            ]
+          },
+          {
+            "slug": "math/2027-strong-foundation-plan/01-algebraic-manipulation",
+            "score": 0.9349,
+            "sharedTerms": [
+              "强基计划"
+            ]
+          },
+          {
+            "slug": "math/2027-strong-foundation-plan/04-functions-and-equations",
+            "score": 0.9138,
+            "sharedTerms": [
+              "强基计划"
+            ]
+          }
+        ],
+        "math/2026-math-olympiad-preliminary-a": [
+          {
+            "slug": "math/2026-beijing-senior3-midterm-selected-problems",
+            "score": 0.933,
+            "sharedTerms": [
+              "数学"
+            ]
+          },
+          {
+            "slug": "math/2024-2026-beijing-first-mock-logarithmic-functions",
+            "score": 0.8416,
+            "sharedTerms": [
+              "数学"
+            ]
+          },
+          {
+            "slug": "chemistry/competition/2026-beijing-preliminary",
+            "score": 0.8106,
+            "sharedTerms": []
+          },
+          {
+            "slug": "math/2024-2026-beijing-first-mock-basic-properties-of-functions",
+            "score": 0.7498,
+            "sharedTerms": [
+              "数学"
+            ]
+          }
+        ],
+        "math/monge-circle": [
+          {
+            "slug": "math/sin-squared-sum-equals-sin-c",
+            "score": 0.6541,
+            "sharedTerms": []
+          },
+          {
+            "slug": "math/2022-labour-day/4-30-01",
+            "score": 0.6185,
+            "sharedTerms": []
+          },
+          {
+            "slug": "math/2022-labour-day/5-01-02",
+            "score": 0.5746,
+            "sharedTerms": []
+          },
+          {
+            "slug": "math/2026-math-olympiad-preliminary-a",
+            "score": 0.5077,
+            "sharedTerms": []
+          }
+        ],
+        "physics/no-calculus-ellipse-orbit-proof": [
+          {
+            "slug": "math/conic-same-root-equations",
+            "score": 0.7229,
+            "sharedTerms": [
+              "圆锥曲线"
+            ]
+          },
+          {
+            "slug": "physics/basic-calculus-03",
+            "score": 0.6912,
+            "sharedTerms": []
+          },
+          {
+            "slug": "math/orchestrate-then-execute",
+            "score": 0.6084,
+            "sharedTerms": [
+              "圆锥曲线"
+            ]
+          },
+          {
+            "slug": "physics/universal-law-of-graviation",
+            "score": 0.5835,
+            "sharedTerms": []
+          }
+        ],
+        "english/english-advanced-vocabulary": [
+          {
+            "slug": "english/duolingo/09-az-index",
+            "score": 0.4033,
+            "sharedTerms": [
+              "英语"
+            ]
+          },
+          {
+            "slug": "english/duolingo/00-overview",
+            "score": 0.3638,
+            "sharedTerms": [
+              "英语"
+            ]
+          },
+          {
+            "slug": "english/at-the-end-vs-in-the-end",
+            "score": 0.3472,
+            "sharedTerms": [
+              "英语"
+            ]
+          },
+          {
+            "slug": "english/duolingo/03-grammar-and-discourse",
+            "score": 0.3195,
+            "sharedTerms": [
+              "英语"
+            ]
+          }
+        ],
+        "math/2025-beijing-midterm-derivative-function-properties": [
+          {
+            "slug": "math/2026-beijing-senior3-midterm-selected-problems",
+            "score": 0.986,
+            "sharedTerms": [
+              "数学"
+            ]
+          },
+          {
+            "slug": "math/2024-2026-beijing-first-mock-logarithmic-functions",
+            "score": 0.9602,
+            "sharedTerms": [
+              "北京高考",
+              "数学"
+            ]
+          },
+          {
+            "slug": "math/2024-2026-beijing-first-mock-basic-properties-of-functions",
+            "score": 0.9554,
+            "sharedTerms": [
+              "北京高考",
+              "数学"
+            ]
+          },
+          {
+            "slug": "math/cubic-function-properties",
+            "score": 0.8606,
+            "sharedTerms": [
+              "数学"
+            ]
+          }
+        ],
+        "math/2024-2026-beijing-first-mock-basic-properties-of-functions": [
+          {
+            "slug": "math/2024-2026-beijing-first-mock-logarithmic-functions",
+            "score": 0.9899,
+            "sharedTerms": [
+              "一模",
+              "北京高考",
+              "数学"
+            ]
+          },
+          {
+            "slug": "math/2026-beijing-senior3-midterm-selected-problems",
+            "score": 0.9776,
+            "sharedTerms": [
+              "数学"
+            ]
+          },
+          {
+            "slug": "math/2025-beijing-midterm-derivative-function-properties",
+            "score": 0.9554,
+            "sharedTerms": [
+              "北京高考",
+              "数学"
+            ]
+          },
+          {
+            "slug": "chinese/beijing-gaokao-2024-lijiu-mixin",
+            "score": 0.8656,
+            "sharedTerms": []
+          }
+        ],
+        "math/2024-2026-beijing-first-mock-logarithmic-functions": [
+          {
+            "slug": "math/2024-2026-beijing-first-mock-basic-properties-of-functions",
+            "score": 0.9899,
+            "sharedTerms": [
+              "一模",
+              "北京高考",
+              "数学"
+            ]
+          },
+          {
+            "slug": "math/2026-beijing-senior3-midterm-selected-problems",
+            "score": 0.9806,
+            "sharedTerms": [
+              "数学"
+            ]
+          },
+          {
+            "slug": "math/2025-beijing-midterm-derivative-function-properties",
+            "score": 0.9602,
+            "sharedTerms": [
+              "北京高考",
+              "数学"
+            ]
+          },
+          {
+            "slug": "physics/velocity-matching-and-compound-fields",
+            "score": 0.917,
+            "sharedTerms": []
+          }
+        ],
+        "math/2027-strong-foundation-plan/solving-triangles": [
+          {
+            "slug": "math/sin-squared-sum-equals-sin-c",
+            "score": 0.9629,
+            "sharedTerms": [
+              "数学",
+              "解三角形"
+            ]
+          },
+          {
+            "slug": "math/2027-strong-foundation-plan/07-trigonometric-functions",
+            "score": 0.9517,
+            "sharedTerms": [
+              "强基计划"
+            ]
+          },
+          {
+            "slug": "math/2027-strong-foundation-plan/08-trigonometric-functions",
+            "score": 0.9313,
+            "sharedTerms": [
+              "强基计划"
+            ]
+          },
+          {
+            "slug": "math/2027-strong-foundation-plan/01-algebraic-manipulation",
+            "score": 0.9231,
+            "sharedTerms": [
+              "强基计划"
+            ]
+          }
+        ],
+        "math/cubic-function-properties": [
+          {
+            "slug": "math/2025-beijing-midterm-derivative-function-properties",
+            "score": 0.8606,
+            "sharedTerms": [
+              "数学"
+            ]
+          },
+          {
+            "slug": "math/2027-strong-foundation-plan/04-functions-and-equations",
+            "score": 0.8561,
+            "sharedTerms": []
+          },
+          {
+            "slug": "math/2022-labour-day/4-30-01",
+            "score": 0.7271,
+            "sharedTerms": [
+              "高考数学"
+            ]
+          },
+          {
+            "slug": "math/factor-a3-b3-c3-3abc",
+            "score": 0.7135,
+            "sharedTerms": []
+          }
+        ],
+        "math/2026-dxyz/day01-functions": [
+          {
+            "slug": "math/2027-strong-foundation-plan/07-trigonometric-functions",
+            "score": 0.9416,
+            "sharedTerms": [
+              "强基计划",
+              "数学竞赛"
+            ]
+          },
+          {
+            "slug": "math/2027-strong-foundation-plan/04-functions-and-equations",
+            "score": 0.9136,
+            "sharedTerms": [
+              "强基计划",
+              "数学竞赛"
+            ]
+          },
+          {
+            "slug": "math/2027-strong-foundation-plan/08-trigonometric-functions",
+            "score": 0.8961,
+            "sharedTerms": [
+              "强基计划",
+              "数学竞赛"
+            ]
+          },
+          {
+            "slug": "math/2027-strong-foundation-plan/03-constructing-functions",
+            "score": 0.8867,
+            "sharedTerms": [
+              "强基计划",
+              "数学竞赛"
+            ]
+          }
+        ],
+        "math/2027-strong-foundation-plan/complex-numbers": [
+          {
+            "slug": "math/2027-strong-foundation-plan/01-algebraic-manipulation",
+            "score": 0.9504,
+            "sharedTerms": [
+              "强基计划"
+            ]
+          },
+          {
+            "slug": "math/2027-strong-foundation-plan/05-function-iteration",
+            "score": 0.9427,
+            "sharedTerms": [
+              "强基计划"
+            ]
+          },
+          {
+            "slug": "math/2027-strong-foundation-plan/02-AM-GM-inequalities",
+            "score": 0.9422,
+            "sharedTerms": [
+              "强基计划"
+            ]
+          },
+          {
+            "slug": "math/2027-strong-foundation-plan/04-functions-and-equations",
+            "score": 0.9338,
+            "sharedTerms": [
+              "强基计划"
+            ]
+          }
+        ],
+        "technology/安全报告": [
+          {
+            "slug": "technology/self-hosted-email-verification",
+            "score": 0.2447,
+            "sharedTerms": []
+          },
+          {
+            "slug": "english/duolingo/03-grammar-and-discourse",
+            "score": 0.2178,
+            "sharedTerms": []
+          },
+          {
+            "slug": "chinese/haidian-midterm-micro-writing-q1",
+            "score": 0.216,
+            "sharedTerms": []
+          }
+        ],
+        "math/2027-strong-foundation-plan/09-plane-vectors": [
+          {
+            "slug": "math/2027-strong-foundation-plan/01-algebraic-manipulation",
+            "score": 0.9306,
+            "sharedTerms": [
+              "强基计划",
+              "数学竞赛"
+            ]
+          },
+          {
+            "slug": "math/2027-strong-foundation-plan/02-AM-GM-inequalities",
+            "score": 0.8976,
+            "sharedTerms": [
+              "强基计划",
+              "数学竞赛"
+            ]
+          },
+          {
+            "slug": "math/2027-strong-foundation-plan/04-functions-and-equations",
+            "score": 0.8939,
+            "sharedTerms": [
+              "强基计划",
+              "数学竞赛"
+            ]
+          },
+          {
+            "slug": "math/2027-strong-foundation-plan/03-constructing-functions",
+            "score": 0.888,
+            "sharedTerms": [
+              "强基计划",
+              "数学竞赛"
+            ]
+          }
+        ],
+        "math/2027-strong-foundation-plan/05-function-iteration": [
+          {
+            "slug": "math/2027-strong-foundation-plan/04-functions-and-equations",
+            "score": 0.9858,
+            "sharedTerms": [
+              "强基计划",
+              "数学竞赛"
+            ]
+          },
+          {
+            "slug": "math/2027-strong-foundation-plan/01-algebraic-manipulation",
+            "score": 0.9748,
+            "sharedTerms": [
+              "强基计划",
+              "数学竞赛"
+            ]
+          },
+          {
+            "slug": "math/2027-strong-foundation-plan/03-constructing-functions",
+            "score": 0.9677,
+            "sharedTerms": [
+              "强基计划",
+              "数学竞赛"
+            ]
+          },
+          {
+            "slug": "math/2027-strong-foundation-plan/02-AM-GM-inequalities",
+            "score": 0.9669,
+            "sharedTerms": [
+              "强基计划",
+              "数学竞赛"
+            ]
+          }
+        ],
+        "math/2027-strong-foundation-plan/03-constructing-functions": [
+          {
+            "slug": "math/2027-strong-foundation-plan/04-functions-and-equations",
+            "score": 0.9802,
+            "sharedTerms": [
+              "强基计划",
+              "数学竞赛"
+            ]
+          },
+          {
+            "slug": "math/2027-strong-foundation-plan/07-trigonometric-functions",
+            "score": 0.9722,
+            "sharedTerms": [
+              "强基计划",
+              "数学竞赛"
+            ]
+          },
+          {
+            "slug": "math/2027-strong-foundation-plan/01-algebraic-manipulation",
+            "score": 0.971,
+            "sharedTerms": [
+              "强基计划",
+              "数学竞赛"
+            ]
+          },
+          {
+            "slug": "math/2027-strong-foundation-plan/05-function-iteration",
+            "score": 0.9677,
+            "sharedTerms": [
+              "强基计划",
+              "数学竞赛"
+            ]
+          }
+        ],
+        "math/2027-strong-foundation-plan/04-functions-and-equations": [
+          {
+            "slug": "math/2027-strong-foundation-plan/05-function-iteration",
+            "score": 0.9858,
+            "sharedTerms": [
+              "强基计划",
+              "数学竞赛"
+            ]
+          },
+          {
+            "slug": "math/2027-strong-foundation-plan/03-constructing-functions",
+            "score": 0.9802,
+            "sharedTerms": [
+              "强基计划",
+              "数学竞赛"
+            ]
+          },
+          {
+            "slug": "math/2027-strong-foundation-plan/02-AM-GM-inequalities",
+            "score": 0.9546,
+            "sharedTerms": [
+              "强基计划",
+              "数学竞赛"
+            ]
+          },
+          {
+            "slug": "math/2027-strong-foundation-plan/01-algebraic-manipulation",
+            "score": 0.9544,
+            "sharedTerms": [
+              "强基计划",
+              "数学竞赛"
+            ]
+          }
+        ],
+        "technology/openclaw-vps-operations": [
+          {
+            "slug": "chinese/beijing-gaokao-2022-xuexi-jinshuo",
+            "score": 0.3463,
+            "sharedTerms": []
+          },
+          {
+            "slug": "chinese/beijing-gaokao-2023-xuhang",
+            "score": 0.3356,
+            "sharedTerms": []
+          }
+        ],
+        "math/2027-strong-foundation-plan/08-trigonometric-functions": [
+          {
+            "slug": "math/2027-strong-foundation-plan/03-constructing-functions",
+            "score": 0.9576,
+            "sharedTerms": [
+              "强基计划",
+              "数学竞赛"
+            ]
+          },
+          {
+            "slug": "math/2027-strong-foundation-plan/04-functions-and-equations",
+            "score": 0.9512,
+            "sharedTerms": [
+              "强基计划",
+              "数学竞赛"
+            ]
+          },
+          {
+            "slug": "math/2027-strong-foundation-plan/01-algebraic-manipulation",
+            "score": 0.9406,
+            "sharedTerms": [
+              "强基计划",
+              "数学竞赛"
+            ]
+          },
+          {
+            "slug": "math/2027-strong-foundation-plan/05-function-iteration",
+            "score": 0.9328,
+            "sharedTerms": [
+              "强基计划",
+              "数学竞赛"
+            ]
+          }
+        ],
+        "technology/self-hosted-email-verification": [
+          {
+            "slug": "technology/安全报告",
+            "score": 0.2447,
+            "sharedTerms": []
+          }
+        ],
+        "math/2027-strong-foundation-plan/07-trigonometric-functions": [
+          {
+            "slug": "math/2027-strong-foundation-plan/03-constructing-functions",
+            "score": 0.9722,
+            "sharedTerms": [
+              "强基计划",
+              "数学竞赛"
+            ]
+          },
+          {
+            "slug": "math/2027-strong-foundation-plan/solving-triangles",
+            "score": 0.9517,
+            "sharedTerms": [
+              "强基计划"
+            ]
+          },
+          {
+            "slug": "math/2027-strong-foundation-plan/04-functions-and-equations",
+            "score": 0.9441,
+            "sharedTerms": [
+              "强基计划",
+              "数学竞赛"
+            ]
+          },
+          {
+            "slug": "math/2027-strong-foundation-plan/01-algebraic-manipulation",
+            "score": 0.943,
+            "sharedTerms": [
+              "强基计划",
+              "数学竞赛"
+            ]
+          }
+        ],
+        "technology/ocrbit": [],
+        "chemistry/inorganic/manganese": [
+          {
+            "slug": "chemistry/babychem/basic-properties-of-alcohols",
+            "score": 0.3728,
+            "sharedTerms": []
+          },
+          {
+            "slug": "chemistry/competition/2026-summar-vacation-7-12",
+            "score": 0.3509,
+            "sharedTerms": []
+          },
+          {
+            "slug": "chemistry/babychem/overview-of-stereochemistry",
+            "score": 0.3202,
+            "sharedTerms": []
+          },
+          {
+            "slug": "chemistry/chemistry-experiment-operations",
+            "score": 0.3134,
+            "sharedTerms": []
+          }
+        ],
+        "math/2027-strong-foundation-plan/02-AM-GM-inequalities": [
+          {
+            "slug": "math/2027-strong-foundation-plan/05-function-iteration",
+            "score": 0.9669,
+            "sharedTerms": [
+              "强基计划",
+              "数学竞赛"
+            ]
+          },
+          {
+            "slug": "math/2027-strong-foundation-plan/03-constructing-functions",
+            "score": 0.9655,
+            "sharedTerms": [
+              "强基计划",
+              "数学竞赛"
+            ]
+          },
+          {
+            "slug": "math/2027-strong-foundation-plan/01-algebraic-manipulation",
+            "score": 0.9574,
+            "sharedTerms": [
+              "强基计划",
+              "数学竞赛"
+            ]
+          },
+          {
+            "slug": "math/2027-strong-foundation-plan/04-functions-and-equations",
+            "score": 0.9546,
+            "sharedTerms": [
+              "强基计划",
+              "数学竞赛"
+            ]
+          }
+        ],
+        "chemistry/babychem/overview-of-stereochemistry": [
+          {
+            "slug": "chemistry/babychem/basic-properties-of-alcohols",
+            "score": 0.9326,
+            "sharedTerms": [
+              "化学竞赛",
+              "有机化学"
+            ]
+          },
+          {
+            "slug": "chemistry/babychem/alcohol-to-halide-conversion-and-alcohol-elimination",
+            "score": 0.896,
+            "sharedTerms": [
+              "化学竞赛",
+              "有机化学"
+            ]
+          },
+          {
+            "slug": "chemistry/competition/2026-beijing-preliminary",
+            "score": 0.4302,
+            "sharedTerms": [
+              "化学竞赛"
+            ]
+          },
+          {
+            "slug": "math/2022-labour-day/5-01-02",
+            "score": 0.4135,
+            "sharedTerms": []
+          }
+        ],
+        "math/2027-strong-foundation-plan/01-algebraic-manipulation": [
+          {
+            "slug": "math/2027-strong-foundation-plan/05-function-iteration",
+            "score": 0.9748,
+            "sharedTerms": [
+              "强基计划",
+              "数学竞赛"
+            ]
+          },
+          {
+            "slug": "math/2027-strong-foundation-plan/03-constructing-functions",
+            "score": 0.971,
+            "sharedTerms": [
+              "强基计划",
+              "数学竞赛"
+            ]
+          },
+          {
+            "slug": "math/2027-strong-foundation-plan/02-AM-GM-inequalities",
+            "score": 0.9574,
+            "sharedTerms": [
+              "强基计划",
+              "数学竞赛"
+            ]
+          },
+          {
+            "slug": "math/2027-strong-foundation-plan/04-functions-and-equations",
+            "score": 0.9544,
+            "sharedTerms": [
+              "强基计划",
+              "数学竞赛"
+            ]
+          }
+        ],
+        "chemistry/babychem/alcohol-to-halide-conversion-and-alcohol-elimination": [
+          {
+            "slug": "chemistry/babychem/overview-of-stereochemistry",
+            "score": 0.896,
+            "sharedTerms": [
+              "化学竞赛",
+              "有机化学"
+            ]
+          },
+          {
+            "slug": "chemistry/babychem/basic-properties-of-alcohols",
+            "score": 0.8684,
+            "sharedTerms": [
+              "化学竞赛",
+              "有机化学"
+            ]
+          },
+          {
+            "slug": "chemistry/organic/perkin-reaction",
+            "score": 0.5713,
+            "sharedTerms": [
+              "化学竞赛",
+              "有机化学"
+            ]
+          },
+          {
+            "slug": "chemistry/chemistry-experiment-operations",
+            "score": 0.4794,
+            "sharedTerms": []
+          }
+        ],
+        "math/2022-labour-day/5-01-02": [
+          {
+            "slug": "math/2022-labour-day/5-01-01",
+            "score": 0.977,
+            "sharedTerms": [
+              "高联一试"
+            ]
+          },
+          {
+            "slug": "math/2022-labour-day/4-30-01",
+            "score": 0.9684,
+            "sharedTerms": []
+          },
+          {
+            "slug": "math/conic-same-root-equations",
+            "score": 0.924,
+            "sharedTerms": []
+          },
+          {
+            "slug": "math/2026-high-school-opening-exam-question-bundle",
+            "score": 0.9046,
+            "sharedTerms": []
+          }
+        ],
+        "chemistry/babychem/basic-properties-of-alcohols": [
+          {
+            "slug": "chemistry/babychem/overview-of-stereochemistry",
+            "score": 0.9326,
+            "sharedTerms": [
+              "化学竞赛",
+              "有机化学"
+            ]
+          },
+          {
+            "slug": "chemistry/babychem/alcohol-to-halide-conversion-and-alcohol-elimination",
+            "score": 0.8684,
+            "sharedTerms": [
+              "化学竞赛",
+              "有机化学"
+            ]
+          },
+          {
+            "slug": "chemistry/chemistry-experiment-operations",
+            "score": 0.5266,
+            "sharedTerms": []
+          },
+          {
+            "slug": "chemistry/competition/2026-beijing-preliminary",
+            "score": 0.504,
+            "sharedTerms": [
+              "化学竞赛"
+            ]
+          }
+        ],
+        "chemistry/organic/perkin-reaction": [
+          {
+            "slug": "chemistry/babychem/alcohol-to-halide-conversion-and-alcohol-elimination",
+            "score": 0.5713,
+            "sharedTerms": [
+              "化学竞赛",
+              "有机化学"
+            ]
+          },
+          {
+            "slug": "chemistry/babychem/basic-properties-of-alcohols",
+            "score": 0.4191,
+            "sharedTerms": [
+              "化学竞赛",
+              "有机化学"
+            ]
+          },
+          {
+            "slug": "chemistry/babychem/overview-of-stereochemistry",
+            "score": 0.3928,
+            "sharedTerms": [
+              "化学竞赛",
+              "有机化学"
+            ]
+          },
+          {
+            "slug": "math/2022-labour-day/5-01-02",
+            "score": 0.3521,
+            "sharedTerms": []
+          }
+        ],
+        "math/2022-labour-day/5-01-01": [
+          {
+            "slug": "math/2022-labour-day/5-01-02",
+            "score": 0.977,
+            "sharedTerms": [
+              "高联一试"
+            ]
+          },
+          {
+            "slug": "math/2022-labour-day/4-30-01",
+            "score": 0.9626,
+            "sharedTerms": []
+          },
+          {
+            "slug": "math/2027-strong-foundation-plan/complex-numbers",
+            "score": 0.8526,
+            "sharedTerms": []
+          },
+          {
+            "slug": "math/2024-2026-beijing-first-mock-logarithmic-functions",
+            "score": 0.8051,
+            "sharedTerms": []
+          }
+        ],
+        "physics/celestial-movement": [
+          {
+            "slug": "physics/application-of-the-law-of-gravitation",
+            "score": 0.9235,
+            "sharedTerms": [
+              "微积分",
+              "物理竞赛"
+            ]
+          },
+          {
+            "slug": "physics/universal-law-of-graviation",
+            "score": 0.9234,
+            "sharedTerms": [
+              "微积分",
+              "物理竞赛"
+            ]
+          },
+          {
+            "slug": "physics/basic-calculus-04",
+            "score": 0.5995,
+            "sharedTerms": [
+              "微积分",
+              "物理竞赛"
+            ]
+          },
+          {
+            "slug": "physics/basic-calculus-03",
+            "score": 0.5835,
+            "sharedTerms": [
+              "微积分",
+              "物理竞赛"
+            ]
+          }
+        ],
+        "math/2022-labour-day/4-30-01": [
+          {
+            "slug": "math/2022-labour-day/5-01-02",
+            "score": 0.9684,
+            "sharedTerms": []
+          },
+          {
+            "slug": "math/2022-labour-day/5-01-01",
+            "score": 0.9626,
+            "sharedTerms": []
+          },
+          {
+            "slug": "math/orchestrate-then-execute",
+            "score": 0.8305,
+            "sharedTerms": [
+              "高考数学"
+            ]
+          },
+          {
+            "slug": "math/2025-gaokao-math-quick-questions",
+            "score": 0.8102,
+            "sharedTerms": []
+          }
+        ],
+        "physics/application-of-the-law-of-gravitation": [
+          {
+            "slug": "physics/universal-law-of-graviation",
+            "score": 0.9971,
+            "sharedTerms": [
+              "微积分",
+              "物理竞赛"
+            ]
+          },
+          {
+            "slug": "physics/celestial-movement",
+            "score": 0.9235,
+            "sharedTerms": [
+              "微积分",
+              "物理竞赛"
+            ]
+          },
+          {
+            "slug": "physics/basic-calculus-03",
+            "score": 0.4879,
+            "sharedTerms": [
+              "微积分",
+              "物理竞赛"
+            ]
+          },
+          {
+            "slug": "physics/basic-calculus-04",
+            "score": 0.459,
+            "sharedTerms": [
+              "微积分",
+              "物理竞赛"
+            ]
+          }
+        ],
+        "physics/universal-law-of-graviation": [
+          {
+            "slug": "physics/application-of-the-law-of-gravitation",
+            "score": 0.9971,
+            "sharedTerms": [
+              "微积分",
+              "物理竞赛"
+            ]
+          },
+          {
+            "slug": "physics/celestial-movement",
+            "score": 0.9234,
+            "sharedTerms": [
+              "微积分",
+              "物理竞赛"
+            ]
+          },
+          {
+            "slug": "physics/no-calculus-ellipse-orbit-proof",
+            "score": 0.5835,
+            "sharedTerms": []
+          },
+          {
+            "slug": "physics/basic-calculus-03",
+            "score": 0.4454,
+            "sharedTerms": [
+              "微积分",
+              "物理竞赛"
+            ]
+          }
+        ],
+        "math/LYW-math-lessons-review/001": [
+          {
+            "slug": "math/beijing-2025-haidian-final-exam-grade11",
+            "score": 0.611,
+            "sharedTerms": [
+              "draft"
+            ]
+          },
+          {
+            "slug": "math/AM-GM-inequality-01",
+            "score": 0.5412,
+            "sharedTerms": [
+              "draft"
+            ]
+          },
+          {
+            "slug": "math/2022-labour-day/5-01-02",
+            "score": 0.3511,
+            "sharedTerms": []
+          },
+          {
+            "slug": "math/2027-strong-foundation-plan/complex-numbers",
+            "score": 0.346,
+            "sharedTerms": []
+          }
+        ],
+        "math/hypergeometric-distribution": [
+          {
+            "slug": "math/conic-same-root-equations",
+            "score": 0.3369,
+            "sharedTerms": [
+              "高考数学"
+            ]
+          },
+          {
+            "slug": "math/2027-strong-foundation-plan/advanced-sequences",
+            "score": 0.3216,
+            "sharedTerms": []
+          },
+          {
+            "slug": "math/beijing-2025-haidian-final-exam-grade11",
+            "score": 0.2928,
+            "sharedTerms": []
+          },
+          {
+            "slug": "math/consecutive-subsequence-sums",
+            "score": 0.2781,
+            "sharedTerms": []
+          }
+        ],
+        "math/beijing-2025-haidian-final-exam-grade11": [
+          {
+            "slug": "math/2026-beijing-senior3-midterm-selected-problems",
+            "score": 0.8052,
+            "sharedTerms": []
+          },
+          {
+            "slug": "math/LYW-math-lessons-review/001",
+            "score": 0.611,
+            "sharedTerms": [
+              "draft"
+            ]
+          },
+          {
+            "slug": "math/2027-strong-foundation-plan/advanced-sequences",
+            "score": 0.4717,
+            "sharedTerms": []
+          },
+          {
+            "slug": "math/2022-labour-day/5-01-02",
+            "score": 0.373,
+            "sharedTerms": []
+          }
+        ],
+        "physics/basic-calculus-04": [
+          {
+            "slug": "physics/basic-calculus-02",
+            "score": 0.9825,
+            "sharedTerms": [
+              "微积分",
+              "物理竞赛"
+            ]
+          },
+          {
+            "slug": "physics/basic-calculus-03",
+            "score": 0.9582,
+            "sharedTerms": [
+              "微积分",
+              "物理竞赛"
+            ]
+          },
+          {
+            "slug": "physics/basic-calculus-01",
+            "score": 0.9344,
+            "sharedTerms": [
+              "微积分",
+              "物理竞赛"
+            ]
+          },
+          {
+            "slug": "physics/celestial-movement",
+            "score": 0.5995,
+            "sharedTerms": [
+              "微积分",
+              "物理竞赛"
+            ]
+          }
+        ],
+        "physics/basic-calculus-03": [
+          {
+            "slug": "physics/basic-calculus-02",
+            "score": 0.9954,
+            "sharedTerms": [
+              "微积分",
+              "物理竞赛"
+            ]
+          },
+          {
+            "slug": "physics/basic-calculus-01",
+            "score": 0.9608,
+            "sharedTerms": [
+              "微积分",
+              "物理竞赛"
+            ]
+          },
+          {
+            "slug": "physics/basic-calculus-04",
+            "score": 0.9582,
+            "sharedTerms": [
+              "微积分",
+              "物理竞赛"
+            ]
+          },
+          {
+            "slug": "physics/no-calculus-ellipse-orbit-proof",
+            "score": 0.6912,
+            "sharedTerms": []
+          }
+        ],
+        "physics/basic-calculus-02": [
+          {
+            "slug": "physics/basic-calculus-03",
+            "score": 0.9954,
+            "sharedTerms": [
+              "微积分",
+              "物理竞赛"
+            ]
+          },
+          {
+            "slug": "physics/basic-calculus-04",
+            "score": 0.9825,
+            "sharedTerms": [
+              "微积分",
+              "物理竞赛"
+            ]
+          },
+          {
+            "slug": "physics/basic-calculus-01",
+            "score": 0.9091,
+            "sharedTerms": [
+              "微积分",
+              "物理竞赛"
+            ]
+          },
+          {
+            "slug": "physics/celestial-movement",
+            "score": 0.3734,
+            "sharedTerms": [
+              "微积分",
+              "物理竞赛"
+            ]
+          }
+        ],
+        "physics/basic-calculus-01": [
+          {
+            "slug": "physics/basic-calculus-03",
+            "score": 0.9608,
+            "sharedTerms": [
+              "微积分",
+              "物理竞赛"
+            ]
+          },
+          {
+            "slug": "physics/basic-calculus-04",
+            "score": 0.9344,
+            "sharedTerms": [
+              "微积分",
+              "物理竞赛"
+            ]
+          },
+          {
+            "slug": "physics/basic-calculus-02",
+            "score": 0.9091,
+            "sharedTerms": [
+              "微积分",
+              "物理竞赛"
+            ]
+          },
+          {
+            "slug": "math/2027-hunan-nine-school-september-exam-t19",
+            "score": 0.4789,
+            "sharedTerms": []
+          }
+        ],
+        "math/focal-chord-length-formula": [
+          {
+            "slug": "math/conic-same-root-equations",
+            "score": 0.9331,
+            "sharedTerms": [
+              "圆锥曲线",
+              "高考数学"
+            ]
+          },
+          {
+            "slug": "math/2027-dxyz-weekly-test-08",
+            "score": 0.8559,
+            "sharedTerms": []
+          },
+          {
+            "slug": "math/orchestrate-then-execute",
+            "score": 0.8556,
+            "sharedTerms": [
+              "圆锥曲线",
+              "高考数学"
+            ]
+          },
+          {
+            "slug": "math/orthogonal-focal-chord-midpoints",
+            "score": 0.8222,
+            "sharedTerms": [
+              "圆锥曲线"
+            ]
+          }
+        ],
+        "math/AM-GM-inequality-01": [
+          {
+            "slug": "math/2027-strong-foundation-plan/02-AM-GM-inequalities",
+            "score": 0.7862,
+            "sharedTerms": []
+          },
+          {
+            "slug": "math/LYW-math-lessons-review/001",
+            "score": 0.5412,
+            "sharedTerms": [
+              "draft"
+            ]
+          },
+          {
+            "slug": "math/2022-labour-day/5-01-02",
+            "score": 0.3765,
+            "sharedTerms": []
+          },
+          {
+            "slug": "math/2027-strong-foundation-plan/solving-triangles",
+            "score": 0.3536,
+            "sharedTerms": []
+          }
+        ],
+        "android/PJX110-crdroid": [],
+        "math/max-minus-min-sequence": [
+          {
+            "slug": "math/2027-strong-foundation-plan/advanced-sequences",
+            "score": 0.4049,
+            "sharedTerms": [
+              "数列"
+            ]
+          },
+          {
+            "slug": "math/2026-high-school-opening-exam-question-bundle",
+            "score": 0.4014,
+            "sharedTerms": []
+          },
+          {
+            "slug": "math/2025-gaokao-math-quick-questions",
+            "score": 0.3367,
+            "sharedTerms": []
+          },
+          {
+            "slug": "math/001",
+            "score": 0.3132,
+            "sharedTerms": []
+          }
+        ],
+        "math/hermite-hadamard-inequality": [
+          {
+            "slug": "math/2022-labour-day/5-01-02",
+            "score": 0.3481,
+            "sharedTerms": []
+          },
+          {
+            "slug": "math/2027-hunan-nine-school-september-exam-t19",
+            "score": 0.3266,
+            "sharedTerms": []
+          },
+          {
+            "slug": "math/2027-strong-foundation-plan/02-AM-GM-inequalities",
+            "score": 0.3177,
+            "sharedTerms": []
+          },
+          {
+            "slug": "math/2027-strong-foundation-plan/05-function-iteration",
+            "score": 0.3163,
+            "sharedTerms": []
+          }
+        ],
+        "chemistry/competition/2026-beijing-preliminary": [
+          {
+            "slug": "chemistry/competition/2026-summar-vacation-7-12",
+            "score": 0.8181,
+            "sharedTerms": [
+              "化学竞赛"
+            ]
+          },
+          {
+            "slug": "math/2026-math-olympiad-preliminary-a",
+            "score": 0.8106,
+            "sharedTerms": []
+          },
+          {
+            "slug": "chemistry/chemistry-experiment-operations",
+            "score": 0.6435,
+            "sharedTerms": []
+          },
+          {
+            "slug": "math/2024-2026-beijing-first-mock-basic-properties-of-functions",
+            "score": 0.5403,
+            "sharedTerms": []
+          }
+        ],
+        "chemistry/competition/2026-summar-vacation-7-12": [
+          {
+            "slug": "chemistry/competition/2026-beijing-preliminary",
+            "score": 0.8181,
+            "sharedTerms": [
+              "化学竞赛"
+            ]
+          },
+          {
+            "slug": "chemistry/babychem/basic-properties-of-alcohols",
+            "score": 0.4312,
+            "sharedTerms": [
+              "化学竞赛"
+            ]
+          },
+          {
+            "slug": "chemistry/babychem/alcohol-to-halide-conversion-and-alcohol-elimination",
+            "score": 0.3856,
+            "sharedTerms": [
+              "化学竞赛"
+            ]
+          },
+          {
+            "slug": "chemistry/chemistry-experiment-operations",
+            "score": 0.3632,
+            "sharedTerms": []
+          }
+        ],
+        "math/arithmetic-geometric-sequence-lambda": [
+          {
+            "slug": "math/2026-beijing-senior3-midterm-selected-problems",
+            "score": 0.3991,
+            "sharedTerms": []
+          },
+          {
+            "slug": "math/2027-strong-foundation-plan/advanced-sequences",
+            "score": 0.33,
+            "sharedTerms": [
+              "数列"
+            ]
+          },
+          {
+            "slug": "math/2024-2026-beijing-first-mock-logarithmic-functions",
+            "score": 0.3224,
+            "sharedTerms": []
+          },
+          {
+            "slug": "math/consecutive-subsequence-sums",
+            "score": 0.313,
+            "sharedTerms": [
+              "数列"
+            ]
+          }
+        ],
+        "math/sequence-transform-t1-t2": [
+          {
+            "slug": "math/2026-beijing-senior3-midterm-selected-problems",
+            "score": 0.4475,
+            "sharedTerms": []
+          },
+          {
+            "slug": "math/2027-strong-foundation-plan/advanced-sequences",
+            "score": 0.3247,
+            "sharedTerms": [
+              "数列"
+            ]
+          },
+          {
+            "slug": "math/2025-gaokao-math-quick-questions",
+            "score": 0.3073,
+            "sharedTerms": []
+          },
+          {
+            "slug": "math/consecutive-subsequence-sums",
+            "score": 0.2994,
+            "sharedTerms": [
+              "数列"
+            ]
+          }
+        ],
+        "math/factor-a3-b3-c3-3abc": [
+          {
+            "slug": "math/2027-strong-foundation-plan/solving-triangles",
+            "score": 0.9018,
+            "sharedTerms": []
+          },
+          {
+            "slug": "math/2027-strong-foundation-plan/05-function-iteration",
+            "score": 0.8794,
+            "sharedTerms": []
+          },
+          {
+            "slug": "math/2022-labour-day/5-01-02",
+            "score": 0.8712,
+            "sharedTerms": [
+              "高联一试"
+            ]
+          },
+          {
+            "slug": "math/2027-strong-foundation-plan/03-constructing-functions",
+            "score": 0.8622,
+            "sharedTerms": []
+          }
+        ]
+      }
+    },
+    "en": {
+      "nodes": [
+        {
+          "slug": "english/2026-beijing-midterm-english-ideas",
+          "x": 0.2673,
+          "y": 0.2376,
+          "cluster": 0,
+          "clusterLabel": "English · Critical Thinking"
+        },
+        {
+          "slug": "english/socrates",
+          "x": 0.8826,
+          "y": 0.4709,
+          "cluster": 0,
+          "clusterLabel": "English · Critical Thinking"
+        },
+        {
+          "slug": "english/haidian-love-in-my-family",
+          "x": 0.1248,
+          "y": 0.6732,
+          "cluster": 0,
+          "clusterLabel": "English · Critical Thinking"
+        },
+        {
+          "slug": "math/sin-squared-sum-equals-sin-c",
+          "x": 0.8568,
+          "y": 0.6591,
+          "cluster": 2,
+          "clusterLabel": "Mathematics · High School Math League"
+        },
+        {
+          "slug": "technology/twoplayergames-ad-remover",
+          "x": 0.6677,
+          "y": 0.679,
+          "cluster": 5,
+          "clusterLabel": "Technology · Chrome Extension"
+        },
+        {
+          "slug": "chemistry/gaokao-chem-lab-tips",
+          "x": 0.4732,
+          "y": 0.6973,
+          "cluster": 6,
+          "clusterLabel": "Chemistry · Video Production"
+        },
+        {
+          "slug": "technology/nucleus-documentary",
+          "x": 0.1674,
+          "y": 0.2467,
+          "cluster": 6,
+          "clusterLabel": "Chemistry · Video Production"
+        },
+        {
+          "slug": "technology/ocrbit",
+          "x": 0.6121,
+          "y": 0.5101,
+          "cluster": 5,
+          "clusterLabel": "Technology · Chrome Extension"
+        },
+        {
+          "slug": "chemistry/inorganic/manganese",
+          "x": 0.4519,
+          "y": 0.3737,
+          "cluster": 3,
+          "clusterLabel": "Chemistry · Chemistry Olympiad"
+        },
+        {
+          "slug": "math/2027-strong-foundation-plan/02-AM-GM-inequalities",
+          "x": 0.5287,
+          "y": 0.3462,
+          "cluster": 2,
+          "clusterLabel": "Mathematics · High School Math League"
+        },
+        {
+          "slug": "chemistry/babychem/overview-of-stereochemistry",
+          "x": 0.5638,
+          "y": 0.7945,
+          "cluster": 3,
+          "clusterLabel": "Chemistry · Chemistry Olympiad"
+        },
+        {
+          "slug": "math/2027-strong-foundation-plan/01-algebraic-manipulation",
+          "x": 0.6868,
+          "y": 0.4462,
+          "cluster": 2,
+          "clusterLabel": "Mathematics · High School Math League"
+        },
+        {
+          "slug": "chemistry/babychem/alcohol-to-halide-conversion-and-alcohol-elimination",
+          "x": 0.6664,
+          "y": 0.8165,
+          "cluster": 3,
+          "clusterLabel": "Chemistry · Chemistry Olympiad"
+        },
+        {
+          "slug": "math/2022-labour-day/5-01-02",
+          "x": 0.9126,
+          "y": 0.5503,
+          "cluster": 2,
+          "clusterLabel": "Mathematics · High School Math League"
+        },
+        {
+          "slug": "chemistry/babychem/basic-properties-of-alcohols",
+          "x": 0.5733,
+          "y": 0.914,
+          "cluster": 3,
+          "clusterLabel": "Chemistry · Chemistry Olympiad"
+        },
+        {
+          "slug": "chemistry/organic/perkin-reaction",
+          "x": 0.6669,
+          "y": 0.92,
+          "cluster": 3,
+          "clusterLabel": "Chemistry · Chemistry Olympiad"
+        },
+        {
+          "slug": "math/2022-labour-day/5-01-01",
+          "x": 0.8255,
+          "y": 0.5693,
+          "cluster": 2,
+          "clusterLabel": "Mathematics · High School Math League"
+        },
+        {
+          "slug": "physics/celestial-movement",
+          "x": 0.2286,
+          "y": 0.7683,
+          "cluster": 1,
+          "clusterLabel": "Physics · Physics Olympiad"
+        },
+        {
+          "slug": "math/2022-labour-day/4-30-01",
+          "x": 0.92,
+          "y": 0.4142,
+          "cluster": 2,
+          "clusterLabel": "Mathematics · High School Math League"
+        },
+        {
+          "slug": "physics/application-of-the-law-of-gravitation",
+          "x": 0.2795,
+          "y": 0.7011,
+          "cluster": 1,
+          "clusterLabel": "Physics · Physics Olympiad"
+        },
+        {
+          "slug": "physics/universal-law-of-graviation",
+          "x": 0.2916,
+          "y": 0.8258,
+          "cluster": 1,
+          "clusterLabel": "Physics · Physics Olympiad"
+        },
+        {
+          "slug": "math/LYW-math-lessons-review/001",
+          "x": 0.7767,
+          "y": 0.7284,
+          "cluster": 2,
+          "clusterLabel": "Mathematics · High School Math League"
+        },
+        {
+          "slug": "math/hypergeometric-distribution",
+          "x": 0.3923,
+          "y": 0.08,
+          "cluster": 4,
+          "clusterLabel": "Mathematics · High School Mathematics"
+        },
+        {
+          "slug": "math/beijing-2025-haidian-final-exam-grade11",
+          "x": 0.3245,
+          "y": 0.5426,
+          "cluster": 4,
+          "clusterLabel": "Mathematics · High School Mathematics"
+        },
+        {
+          "slug": "physics/basic-calculus-04",
+          "x": 0.172,
+          "y": 0.4758,
+          "cluster": 1,
+          "clusterLabel": "Physics · Physics Olympiad"
+        },
+        {
+          "slug": "physics/basic-calculus-03",
+          "x": 0.2261,
+          "y": 0.5596,
+          "cluster": 1,
+          "clusterLabel": "Physics · Physics Olympiad"
+        },
+        {
+          "slug": "physics/basic-calculus-02",
+          "x": 0.1466,
+          "y": 0.5694,
+          "cluster": 1,
+          "clusterLabel": "Physics · Physics Olympiad"
+        },
+        {
+          "slug": "physics/basic-calculus-01",
+          "x": 0.2243,
+          "y": 0.4052,
+          "cluster": 1,
+          "clusterLabel": "Physics · Physics Olympiad"
+        },
+        {
+          "slug": "math/focal-chord-length-formula",
+          "x": 0.4454,
+          "y": 0.5357,
+          "cluster": 1,
+          "clusterLabel": "Physics · Physics Olympiad"
+        },
+        {
+          "slug": "math/AM-GM-inequality-01",
+          "x": 0.552,
+          "y": 0.2802,
+          "cluster": 2,
+          "clusterLabel": "Mathematics · High School Math League"
+        },
+        {
+          "slug": "android/PJX110-crdroid",
+          "x": 0.08,
+          "y": 0.4478,
+          "cluster": 5,
+          "clusterLabel": "Technology · Chrome Extension"
+        },
+        {
+          "slug": "math/max-minus-min-sequence",
+          "x": 0.3416,
+          "y": 0.4467,
+          "cluster": 4,
+          "clusterLabel": "Mathematics · High School Mathematics"
+        },
+        {
+          "slug": "math/hermite-hadamard-inequality",
+          "x": 0.3603,
+          "y": 0.3244,
+          "cluster": 2,
+          "clusterLabel": "Mathematics · High School Math League"
+        },
+        {
+          "slug": "chemistry/competition/2026-beijing-preliminary",
+          "x": 0.4401,
+          "y": 0.8901,
+          "cluster": 3,
+          "clusterLabel": "Chemistry · Chemistry Olympiad"
+        },
+        {
+          "slug": "chemistry/competition/2026-summar-vacation-7-12",
+          "x": 0.4861,
+          "y": 0.1361,
+          "cluster": 1,
+          "clusterLabel": "Physics · Physics Olympiad"
+        },
+        {
+          "slug": "math/arithmetic-geometric-sequence-lambda",
+          "x": 0.3629,
+          "y": 0.6448,
+          "cluster": 4,
+          "clusterLabel": "Mathematics · High School Mathematics"
+        },
+        {
+          "slug": "math/sequence-transform-t1-t2",
+          "x": 0.1582,
+          "y": 0.3587,
+          "cluster": 4,
+          "clusterLabel": "Mathematics · High School Mathematics"
+        },
+        {
+          "slug": "math/factor-a3-b3-c3-3abc",
+          "x": 0.365,
+          "y": 0.1767,
+          "cluster": 2,
+          "clusterLabel": "Mathematics · High School Math League"
+        }
+      ],
+      "edges": [
+        {
+          "source": "math/2022-labour-day/5-01-01",
+          "target": "math/2022-labour-day/5-01-02",
+          "weight": 0.8504
+        },
+        {
+          "source": "chemistry/babychem/alcohol-to-halide-conversion-and-alcohol-elimination",
+          "target": "chemistry/babychem/basic-properties-of-alcohols",
+          "weight": 0.7184
+        },
+        {
+          "source": "physics/basic-calculus-02",
+          "target": "physics/basic-calculus-03",
+          "weight": 0.6928
+        },
+        {
+          "source": "physics/basic-calculus-03",
+          "target": "physics/basic-calculus-04",
+          "weight": 0.6886
+        },
+        {
+          "source": "physics/basic-calculus-02",
+          "target": "physics/basic-calculus-04",
+          "weight": 0.6557
+        },
+        {
+          "source": "physics/basic-calculus-01",
+          "target": "physics/basic-calculus-04",
+          "weight": 0.652
+        },
+        {
+          "source": "physics/application-of-the-law-of-gravitation",
+          "target": "physics/universal-law-of-graviation",
+          "weight": 0.6265
+        },
+        {
+          "source": "math/2027-strong-foundation-plan/02-AM-GM-inequalities",
+          "target": "math/AM-GM-inequality-01",
+          "weight": 0.6145
+        },
+        {
+          "source": "math/2022-labour-day/4-30-01",
+          "target": "math/2022-labour-day/5-01-01",
+          "weight": 0.6139
+        },
+        {
+          "source": "physics/basic-calculus-01",
+          "target": "physics/basic-calculus-03",
+          "weight": 0.5843
+        },
+        {
+          "source": "physics/basic-calculus-01",
+          "target": "physics/basic-calculus-02",
+          "weight": 0.5644
+        },
+        {
+          "source": "math/2022-labour-day/4-30-01",
+          "target": "math/2022-labour-day/5-01-02",
+          "weight": 0.5315
+        },
+        {
+          "source": "chemistry/babychem/basic-properties-of-alcohols",
+          "target": "chemistry/babychem/overview-of-stereochemistry",
+          "weight": 0.5062
+        },
+        {
+          "source": "physics/celestial-movement",
+          "target": "physics/universal-law-of-graviation",
+          "weight": 0.4436
+        },
+        {
+          "source": "physics/application-of-the-law-of-gravitation",
+          "target": "physics/celestial-movement",
+          "weight": 0.4322
+        },
+        {
+          "source": "math/2027-strong-foundation-plan/01-algebraic-manipulation",
+          "target": "math/2027-strong-foundation-plan/02-AM-GM-inequalities",
+          "weight": 0.4131
+        }
+      ],
+      "clusters": [
+        {
+          "id": 0,
+          "label": "English · Critical Thinking",
+          "x": 0.4249,
+          "y": 0.4606,
+          "count": 3
+        },
+        {
+          "id": 1,
+          "label": "Physics · Physics Olympiad",
+          "x": 0.2778,
+          "y": 0.553,
+          "count": 9
+        },
+        {
+          "id": 2,
+          "label": "Mathematics · High School Math League",
+          "x": 0.6784,
+          "y": 0.4495,
+          "count": 10
+        },
+        {
+          "id": 3,
+          "label": "Chemistry · Chemistry Olympiad",
+          "x": 0.5604,
+          "y": 0.7848,
+          "count": 6
+        },
+        {
+          "id": 4,
+          "label": "Mathematics · High School Mathematics",
+          "x": 0.3159,
+          "y": 0.4146,
+          "count": 5
+        },
+        {
+          "id": 5,
+          "label": "Technology · Chrome Extension",
+          "x": 0.4533,
+          "y": 0.5457,
+          "count": 3
+        },
+        {
+          "id": 6,
+          "label": "Chemistry · Video Production",
+          "x": 0.3203,
+          "y": 0.472,
+          "count": 2
+        }
+      ],
+      "related": {
+        "english/2026-beijing-midterm-english-ideas": [],
+        "english/socrates": [],
+        "english/haidian-love-in-my-family": [],
+        "math/sin-squared-sum-equals-sin-c": [
+          {
+            "slug": "math/2022-labour-day/5-01-01",
+            "score": 0.2626,
+            "sharedTerms": []
+          }
+        ],
+        "technology/twoplayergames-ad-remover": [],
+        "chemistry/gaokao-chem-lab-tips": [],
+        "technology/nucleus-documentary": [],
+        "technology/ocrbit": [],
+        "chemistry/inorganic/manganese": [],
+        "math/2027-strong-foundation-plan/02-AM-GM-inequalities": [
+          {
+            "slug": "math/AM-GM-inequality-01",
+            "score": 0.6145,
+            "sharedTerms": []
+          },
+          {
+            "slug": "math/2027-strong-foundation-plan/01-algebraic-manipulation",
+            "score": 0.4131,
+            "sharedTerms": [
+              "Mathematics Olympiad",
+              "Strong Foundation Program"
+            ]
+          }
+        ],
+        "chemistry/babychem/overview-of-stereochemistry": [
+          {
+            "slug": "chemistry/babychem/basic-properties-of-alcohols",
+            "score": 0.5062,
+            "sharedTerms": [
+              "Chemistry Olympiad",
+              "Organic Chemistry"
+            ]
+          },
+          {
+            "slug": "chemistry/babychem/alcohol-to-halide-conversion-and-alcohol-elimination",
+            "score": 0.2169,
+            "sharedTerms": [
+              "Chemistry Olympiad",
+              "Organic Chemistry"
+            ]
+          }
+        ],
+        "math/2027-strong-foundation-plan/01-algebraic-manipulation": [
+          {
+            "slug": "math/2027-strong-foundation-plan/02-AM-GM-inequalities",
+            "score": 0.4131,
+            "sharedTerms": [
+              "Mathematics Olympiad",
+              "Strong Foundation Program"
+            ]
+          }
+        ],
+        "chemistry/babychem/alcohol-to-halide-conversion-and-alcohol-elimination": [
+          {
+            "slug": "chemistry/babychem/basic-properties-of-alcohols",
+            "score": 0.7184,
+            "sharedTerms": [
+              "Chemistry Olympiad",
+              "Organic Chemistry"
+            ]
+          },
+          {
+            "slug": "chemistry/babychem/overview-of-stereochemistry",
+            "score": 0.2169,
+            "sharedTerms": [
+              "Chemistry Olympiad",
+              "Organic Chemistry"
+            ]
+          }
+        ],
+        "math/2022-labour-day/5-01-02": [
+          {
+            "slug": "math/2022-labour-day/5-01-01",
+            "score": 0.8504,
+            "sharedTerms": [
+              "High School Math League"
+            ]
+          },
+          {
+            "slug": "math/2022-labour-day/4-30-01",
+            "score": 0.5315,
+            "sharedTerms": []
+          }
+        ],
+        "chemistry/babychem/basic-properties-of-alcohols": [
+          {
+            "slug": "chemistry/babychem/alcohol-to-halide-conversion-and-alcohol-elimination",
+            "score": 0.7184,
+            "sharedTerms": [
+              "Chemistry Olympiad",
+              "Organic Chemistry"
+            ]
+          },
+          {
+            "slug": "chemistry/babychem/overview-of-stereochemistry",
+            "score": 0.5062,
+            "sharedTerms": [
+              "Chemistry Olympiad",
+              "Organic Chemistry"
+            ]
+          }
+        ],
+        "chemistry/organic/perkin-reaction": [],
+        "math/2022-labour-day/5-01-01": [
+          {
+            "slug": "math/2022-labour-day/5-01-02",
+            "score": 0.8504,
+            "sharedTerms": [
+              "High School Math League"
+            ]
+          },
+          {
+            "slug": "math/2022-labour-day/4-30-01",
+            "score": 0.6139,
+            "sharedTerms": []
+          },
+          {
+            "slug": "math/sin-squared-sum-equals-sin-c",
+            "score": 0.2626,
+            "sharedTerms": []
+          }
+        ],
+        "physics/celestial-movement": [
+          {
+            "slug": "physics/universal-law-of-graviation",
+            "score": 0.4436,
+            "sharedTerms": [
+              "Calculus",
+              "Physics Olympiad"
+            ]
+          },
+          {
+            "slug": "physics/application-of-the-law-of-gravitation",
+            "score": 0.4322,
+            "sharedTerms": [
+              "Calculus",
+              "Physics Olympiad"
+            ]
+          }
+        ],
+        "math/2022-labour-day/4-30-01": [
+          {
+            "slug": "math/2022-labour-day/5-01-01",
+            "score": 0.6139,
+            "sharedTerms": []
+          },
+          {
+            "slug": "math/2022-labour-day/5-01-02",
+            "score": 0.5315,
+            "sharedTerms": []
+          }
+        ],
+        "physics/application-of-the-law-of-gravitation": [
+          {
+            "slug": "physics/universal-law-of-graviation",
+            "score": 0.6265,
+            "sharedTerms": [
+              "Calculus",
+              "Physics Olympiad"
+            ]
+          },
+          {
+            "slug": "physics/celestial-movement",
+            "score": 0.4322,
+            "sharedTerms": [
+              "Calculus",
+              "Physics Olympiad"
+            ]
+          },
+          {
+            "slug": "physics/basic-calculus-03",
+            "score": 0.2605,
+            "sharedTerms": [
+              "Calculus",
+              "Physics Olympiad"
+            ]
+          },
+          {
+            "slug": "physics/basic-calculus-04",
+            "score": 0.2204,
+            "sharedTerms": [
+              "Calculus",
+              "Physics Olympiad"
+            ]
+          }
+        ],
+        "physics/universal-law-of-graviation": [
+          {
+            "slug": "physics/application-of-the-law-of-gravitation",
+            "score": 0.6265,
+            "sharedTerms": [
+              "Calculus",
+              "Physics Olympiad"
+            ]
+          },
+          {
+            "slug": "physics/celestial-movement",
+            "score": 0.4436,
+            "sharedTerms": [
+              "Calculus",
+              "Physics Olympiad"
+            ]
+          }
+        ],
+        "math/LYW-math-lessons-review/001": [],
+        "math/hypergeometric-distribution": [],
+        "math/beijing-2025-haidian-final-exam-grade11": [
+          {
+            "slug": "math/max-minus-min-sequence",
+            "score": 0.2147,
+            "sharedTerms": []
+          }
+        ],
+        "physics/basic-calculus-04": [
+          {
+            "slug": "physics/basic-calculus-03",
+            "score": 0.6886,
+            "sharedTerms": [
+              "Calculus",
+              "Physics Olympiad"
+            ]
+          },
+          {
+            "slug": "physics/basic-calculus-02",
+            "score": 0.6557,
+            "sharedTerms": [
+              "Calculus",
+              "Physics Olympiad"
+            ]
+          },
+          {
+            "slug": "physics/basic-calculus-01",
+            "score": 0.652,
+            "sharedTerms": [
+              "Calculus",
+              "Physics Olympiad"
+            ]
+          },
+          {
+            "slug": "physics/application-of-the-law-of-gravitation",
+            "score": 0.2204,
+            "sharedTerms": [
+              "Calculus",
+              "Physics Olympiad"
+            ]
+          }
+        ],
+        "physics/basic-calculus-03": [
+          {
+            "slug": "physics/basic-calculus-02",
+            "score": 0.6928,
+            "sharedTerms": [
+              "Calculus",
+              "Physics Olympiad"
+            ]
+          },
+          {
+            "slug": "physics/basic-calculus-04",
+            "score": 0.6886,
+            "sharedTerms": [
+              "Calculus",
+              "Physics Olympiad"
+            ]
+          },
+          {
+            "slug": "physics/basic-calculus-01",
+            "score": 0.5843,
+            "sharedTerms": [
+              "Calculus",
+              "Physics Olympiad"
+            ]
+          },
+          {
+            "slug": "physics/application-of-the-law-of-gravitation",
+            "score": 0.2605,
+            "sharedTerms": [
+              "Calculus",
+              "Physics Olympiad"
+            ]
+          }
+        ],
+        "physics/basic-calculus-02": [
+          {
+            "slug": "physics/basic-calculus-03",
+            "score": 0.6928,
+            "sharedTerms": [
+              "Calculus",
+              "Physics Olympiad"
+            ]
+          },
+          {
+            "slug": "physics/basic-calculus-04",
+            "score": 0.6557,
+            "sharedTerms": [
+              "Calculus",
+              "Physics Olympiad"
+            ]
+          },
+          {
+            "slug": "physics/basic-calculus-01",
+            "score": 0.5644,
+            "sharedTerms": [
+              "Calculus",
+              "Physics Olympiad"
+            ]
+          }
+        ],
+        "physics/basic-calculus-01": [
+          {
+            "slug": "physics/basic-calculus-04",
+            "score": 0.652,
+            "sharedTerms": [
+              "Calculus",
+              "Physics Olympiad"
+            ]
+          },
+          {
+            "slug": "physics/basic-calculus-03",
+            "score": 0.5843,
+            "sharedTerms": [
+              "Calculus",
+              "Physics Olympiad"
+            ]
+          },
+          {
+            "slug": "physics/basic-calculus-02",
+            "score": 0.5644,
+            "sharedTerms": [
+              "Calculus",
+              "Physics Olympiad"
+            ]
+          }
+        ],
+        "math/focal-chord-length-formula": [],
+        "math/AM-GM-inequality-01": [
+          {
+            "slug": "math/2027-strong-foundation-plan/02-AM-GM-inequalities",
+            "score": 0.6145,
+            "sharedTerms": []
+          }
+        ],
+        "android/PJX110-crdroid": [],
+        "math/max-minus-min-sequence": [
+          {
+            "slug": "math/beijing-2025-haidian-final-exam-grade11",
+            "score": 0.2147,
+            "sharedTerms": []
+          }
+        ],
+        "math/hermite-hadamard-inequality": [],
+        "chemistry/competition/2026-beijing-preliminary": [],
+        "chemistry/competition/2026-summar-vacation-7-12": [],
+        "math/arithmetic-geometric-sequence-lambda": [],
+        "math/sequence-transform-t1-t2": [],
+        "math/factor-a3-b3-c3-3abc": []
+      }
+    }
+  },
+  "corpusFingerprint": "f9d8de512fc2a8c6"
+}

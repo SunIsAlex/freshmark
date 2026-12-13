@@ -7,3 +7,5 @@ tmp/
 video_frames/
 video_frames_slide9/
 video_info.json
+ml/corpus.json
+__pycache__/
