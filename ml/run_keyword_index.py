@@ -222,14 +222,30 @@ def find_mention_context(text, term, locale, window=150):
         return text[start:end]
 
 
-def doc_passage(doc, max_chars=700):
+def doc_passage(doc, max_chars=700, focus_term=None):
+    text = doc.get("text", "")
+    body_head = text[:max_chars]
+    focus_snippet = ""
+    if focus_term:
+        locale = doc.get("locale", "zh")
+        if locale == "zh" and re.search(r"[\u4e00-\u9fff]", focus_term):
+            idx = text.find(focus_term)
+        else:
+            m = re.search(rf"(?<![A-Za-z0-9]){re.escape(focus_term)}(?![A-Za-z0-9])", text, re.IGNORECASE)
+            idx = m.start() if m else -1
+        if idx >= max(240, max_chars - 120):
+            body_head = text[: min(320, max_chars)]
+            start = max(0, idx - 180)
+            end = min(len(text), idx + len(focus_term) + 220)
+            focus_snippet = f"[Mention of {focus_term}]: {text[start:end]}"
     parts = [
         f"Title: {doc.get('title', '')}",
         f"Date: {doc.get('date', '')}",
         f"Subject: {' / '.join(doc.get('categories', []))}",
         f"Tags: {', '.join(doc.get('tags', []))}" if doc.get("tags") else "",
         f"Summary: {doc.get('summary', '')[:240]}",
-        doc.get("text", "")[:max_chars],
+        body_head,
+        focus_snippet,
     ]
     return "\n".join(p for p in parts if p)
 
@@ -385,7 +401,7 @@ def main():
                 else f"Foundational theoretical explanation and derivation of {term}"
             )
             for d_idx in sorted(candidate_targets):
-                authority_pairs.append((q, doc_passages[d_idx]))
+                authority_pairs.append((q, doc_passage(docs[d_idx], 600, focus_term=term)))
                 authority_meta.append((term, d_idx))
 
         authority_scores = defaultdict(list)
@@ -462,7 +478,7 @@ def main():
             t_key = docs[t_idx].get("translationKey")
             t_date = docs[t_idx]["date"]
             t_role = doc_roles[t_idx]
-            t_passage = doc_passages[t_idx]
+            t_passage = doc_passage(docs[t_idx], 600, focus_term=term)
 
             for src_idx, snippet in mention_map[term]:
                 if src_idx == t_idx:

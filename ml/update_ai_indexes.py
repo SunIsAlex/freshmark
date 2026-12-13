@@ -136,8 +136,13 @@ def main():
         try:
             g_cur = json.loads(graph_out.read_text(encoding="utf-8"))
             k_cur = json.loads(keyword_out.read_text(encoding="utf-8"))
-            if g_cur.get("corpusFingerprint") == fingerprint and k_cur.get("corpusFingerprint") == fingerprint:
-                print(f"[AI Index] Up to date (fingerprint={fingerprint}), skipping recomputation.", flush=True)
+            if (
+                g_cur.get("corpusFingerprint") == fingerprint
+                and k_cur.get("corpusFingerprint") == fingerprint
+                and g_cur.get("indexVersion") == 2
+                and k_cur.get("indexVersion") == 2
+            ):
+                print(f"[AI Index] Up to date (v2, fingerprint={fingerprint}), skipping recomputation.", flush=True)
                 return
         except Exception:
             pass
@@ -500,7 +505,7 @@ def main():
                 else f"Foundational theoretical explanation and derivation of {term}"
             )
             for d_idx in sorted(candidate_targets):
-                authority_pairs.append((q, kw_passages[d_idx]))
+                authority_pairs.append((q, kw_mod.doc_passage(docs[d_idx], 600, focus_term=term)))
                 authority_meta.append((term, d_idx))
 
         authority_scores = defaultdict(list)
@@ -560,7 +565,7 @@ def main():
             t_key = docs[t_idx].get("translationKey")
             t_date = docs[t_idx]["date"]
             t_role = doc_roles[t_idx]
-            t_passage = kw_passages[t_idx]
+            t_passage = kw_mod.doc_passage(docs[t_idx], 600, focus_term=term)
             for src_idx, snippet in mention_map[term]:
                 if src_idx == t_idx:
                     continue
@@ -662,6 +667,7 @@ def main():
         json.dumps(
             {
                 "version": 1,
+                "indexVersion": 2,
                 "corpusFingerprint": fingerprint,
                 "model": f"BGE-M3 + BGE-Reranker-v2-M3 + UMAP ({hw_label})",
                 "method": "bge-m3-rerank-umap",
@@ -679,6 +685,7 @@ def main():
         json.dumps(
             {
                 "version": 1,
+                "indexVersion": 2,
                 "corpusFingerprint": fingerprint,
                 "model": f"BGE-M3 + BGE-Reranker-v2-M3 Prerequisite Keyword Indexer ({hw_label})",
                 "method": "bge-m3-rerank-prerequisite-keywords",

@@ -7,6 +7,7 @@ import { exportCorpus } from "./export-ml-corpus.mjs";
 const root = fileURLToPath(new URL("../", import.meta.url));
 const graphPath = path.join(root, "data", "knowledge-graph.json");
 const keywordPath = path.join(root, "data", "keyword-index.json");
+const INDEX_VERSION = 2;
 
 export function computeCorpusFingerprint(corpus) {
   const hash = createHash("sha256");
@@ -47,6 +48,7 @@ if (isMain) {
       const data = await readJsonSafe(filePath);
       if (!data) continue;
       data.corpusFingerprint = fingerprint;
+      data.indexVersion = INDEX_VERSION;
       await fs.writeFile(filePath, `${JSON.stringify(data, null, 2)}\n`, "utf8");
       console.log(`Stamped ${path.relative(root, filePath)} with corpusFingerprint=${fingerprint}`);
     }
@@ -57,7 +59,9 @@ if (isMain) {
   const keywords = await readJsonSafe(keywordPath);
   const upToDate = Boolean(
     graph?.corpusFingerprint === fingerprint
-    && keywords?.corpusFingerprint === fingerprint,
+    && keywords?.corpusFingerprint === fingerprint
+    && graph?.indexVersion === INDEX_VERSION
+    && keywords?.indexVersion === INDEX_VERSION,
   );
 
   if (args.has("--github-output") && process.env.GITHUB_OUTPUT) {
