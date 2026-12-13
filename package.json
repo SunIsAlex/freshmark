@@ -13,6 +13,7 @@
     "ml:export": "node scripts/export-ml-corpus.mjs",
     "ml:check": "node scripts/check-ml-index.mjs",
     "ml:stamp": "node scripts/check-ml-index.mjs --stamp",
+    "ml:colab": "bash scripts/run-colab-ai-index.sh",
     "ml:baseline": "node scripts/build-knowledge-graph-baseline.mjs",
     "new": "node scripts/new.mjs",
     "editor": "node scripts/editor.mjs",

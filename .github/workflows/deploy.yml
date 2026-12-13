@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       force_ai_index:
-        description: 'Force recompute AI knowledge graph & keyword index'
+        description: 'Force recompute AI knowledge graph & keyword index on Colab GPU'
         required: false
         default: false
         type: boolean
@@ -45,53 +45,58 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Check AI index freshness
-        id: ai_check
+      - name: Compute corpus fingerprint
+        id: corpus_fp
         run: node scripts/check-ml-index.mjs --github-output
 
-      - name: Setup Python for incremental AI indexing
-        if: steps.ai_check.outputs.needs_update == 'true' || inputs.force_ai_index == true
+      - name: Cache AI indexes for this corpus
+        uses: actions/cache@v4
+        with:
+          path: |
+            data/knowledge-graph.json
+            data/keyword-index.json
+            .freshmark-cache/ml
+          key: ai-index-${{ runner.os }}-${{ steps.corpus_fp.outputs.fingerprint }}
+          restore-keys: |
+            ai-index-${{ runner.os }}-
+
+      - name: Check AI index freshness after cache restore
+        id: ai_check
+        env:
+          COLAB_KEYRING_CFG: ${{ secrets.COLAB_KEYRING_CFG }}
+        run: |
+          node scripts/check-ml-index.mjs --github-output
+          if [ -n "$COLAB_KEYRING_CFG" ]; then
+            echo "has_colab_secret=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_colab_secret=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Setup Python for Colab CLI
+        if: (steps.ai_check.outputs.needs_update == 'true' || inputs.force_ai_index == true) && steps.ai_check.outputs.has_colab_secret == 'true'
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
           cache: 'pip'
           cache-dependency-path: ml/requirements-ci.txt
 
-      - name: Cache HuggingFace models
-        if: steps.ai_check.outputs.needs_update == 'true' || inputs.force_ai_index == true
-        uses: actions/cache@v4
-        with:
-          path: ~/.cache/huggingface
-          key: hf-models-bge-m3-reranker-v2-m3
-
-      - name: Cache incremental AI embeddings & logits
-        if: steps.ai_check.outputs.needs_update == 'true' || inputs.force_ai_index == true
-        uses: actions/cache@v4
-        with:
-          path: .freshmark-cache/ml
-          key: ml-cache-${{ runner.os }}-${{ steps.ai_check.outputs.fingerprint }}
-          restore-keys: |
-            ml-cache-${{ runner.os }}-
-
-      - name: Install Python ML dependencies (CPU-only PyTorch)
-        if: steps.ai_check.outputs.needs_update == 'true' || inputs.force_ai_index == true
+      - name: Install lightweight Colab CLI
+        if: (steps.ai_check.outputs.needs_update == 'true' || inputs.force_ai_index == true) && steps.ai_check.outputs.has_colab_secret == 'true'
         run: pip install -r ml/requirements-ci.txt
 
-      - name: Update AI knowledge graph & keyword index
-        if: steps.ai_check.outputs.needs_update == 'true' || inputs.force_ai_index == true
+      - name: Update AI indexes on Colab GPU
+        if: (steps.ai_check.outputs.needs_update == 'true' || inputs.force_ai_index == true) && steps.ai_check.outputs.has_colab_secret == 'true'
         continue-on-error: true
-        timeout-minutes: 25
+        timeout-minutes: 12
         env:
-          HF_HUB_DISABLE_PROGRESS_BARS: '1'
-          TOKENIZERS_PARALLELISM: 'false'
+          COLAB_KEYRING_CFG: ${{ secrets.COLAB_KEYRING_CFG }}
+          PYTHON_KEYRING_BACKEND: keyrings.alt.file.PlaintextKeyring
         run: |
-          npm run ml:export
-          python3 ml/update_ai_indexes.py \
-            --corpus ml/corpus.json \
-            --graph-out data/knowledge-graph.json \
-            --keyword-out data/keyword-index.json \
-            --cache-dir .freshmark-cache/ml \
-            ${{ inputs.force_ai_index == true && '--force' || '' }}
+          mkdir -p "$HOME/.local/share/python_keyring"
+          printf '%s\n' "$COLAB_KEYRING_CFG" > "$HOME/.local/share/python_keyring/keyring_pass.cfg"
+          chmod 600 "$HOME/.local/share/python_keyring/keyring_pass.cfg"
+          trap 'rm -f "$HOME/.local/share/python_keyring/keyring_pass.cfg"' EXIT
+          bash scripts/run-colab-ai-index.sh ${{ inputs.force_ai_index == true && '--force' || '' }}
 
       - name: Build site
         env:
