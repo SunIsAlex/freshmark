@@ -56,8 +56,9 @@ jobs:
             data/knowledge-graph.json
             data/keyword-index.json
             .freshmark-cache/ml
-          key: ai-index-v2-${{ runner.os }}-${{ steps.corpus_fp.outputs.fingerprint }}
+          key: ai-index-v3-${{ runner.os }}-${{ steps.corpus_fp.outputs.fingerprint }}
           restore-keys: |
+            ai-index-v3-${{ runner.os }}-
             ai-index-v2-${{ runner.os }}-
             ai-index-${{ runner.os }}-
 

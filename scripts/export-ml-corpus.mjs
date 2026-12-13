@@ -1,9 +1,49 @@
 import { promises as fs } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import MarkdownIt from "markdown-it";
 import { defaultLocale, locales } from "../lib/i18n.mjs";
 import { parseFrontmatter, searchTextFromMarkdown, summaryFromBody } from "../lib/markdown.mjs";
 import { subjectLabel } from "../lib/subjects.mjs";
+
+const linkableMd = new MarkdownIt({ html: true, linkify: false, typographer: false });
+
+export function linkableTextFromMarkdown(markdown) {
+  const cleaned = String(markdown || "")
+    .replace(/```[\s\S]*?```/g, " ")
+    .replace(/~~~[\s\S]*?~~~/g, " ")
+    .replace(/:::poll[\s\S]*?:::/g, " ")
+    .replace(/\$\$[\s\S]*?\$\$/g, " ")
+    .replace(/\\\[[\s\S]*?\\\]/g, " ")
+    .replace(/\\\([\s\S]*?\\\)/g, " ")
+    .replace(/(^|[^\\])\$[^$\n]+?\$/g, "$1 ")
+    .replace(/^\s*:::reveal[^\n]*$/gm, " ")
+    .replace(/^\s*:::\s*$/gm, " ");
+  const parts = [];
+  let skipDepth = 0;
+  const visit = (tokens = []) => {
+    for (const token of tokens) {
+      if (token.type === "heading_open" || token.type === "link_open") {
+        skipDepth += 1;
+        continue;
+      }
+      if (token.type === "heading_close" || token.type === "link_close") {
+        skipDepth = Math.max(0, skipDepth - 1);
+        continue;
+      }
+      if (skipDepth > 0) continue;
+      if (token.type === "inline") {
+        visit(token.children);
+      } else if (token.type === "text") {
+        if (token.content) parts.push(token.content);
+      } else if (token.type === "softbreak" || token.type === "hardbreak") {
+        parts.push(" ");
+      }
+    }
+  };
+  visit(linkableMd.parse(cleaned, {}));
+  return parts.join(" ").replace(/\s+/g, " ").trim();
+}
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const contentDir = path.join(root, "content", "posts");
@@ -43,6 +83,7 @@ export async function exportCorpus({ includeDrafts = process.env.FRESHMARK_DRAFT
     const summary = data.summary || data.description || summaryFromBody(body);
     const cleanSummary = searchTextFromMarkdown(summary);
     const cleanBody = searchTextFromMarkdown(body);
+    const linkableBody = linkableTextFromMarkdown(body);
 
     docs.push({
       id: `${locale}:${slug}`,
@@ -58,6 +99,7 @@ export async function exportCorpus({ includeDrafts = process.env.FRESHMARK_DRAFT
       tags,
       summary: cleanSummary,
       text: cleanBody,
+      linkableText: linkableBody,
       embeddingText: [
         String(data.title),
         categories.join(" "),

@@ -7,7 +7,7 @@ import { exportCorpus } from "./export-ml-corpus.mjs";
 const root = fileURLToPath(new URL("../", import.meta.url));
 const graphPath = path.join(root, "data", "knowledge-graph.json");
 const keywordPath = path.join(root, "data", "keyword-index.json");
-const INDEX_VERSION = 2;
+const INDEX_VERSION = 3;
 
 export function computeCorpusFingerprint(corpus) {
   const hash = createHash("sha256");

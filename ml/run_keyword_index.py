@@ -44,7 +44,7 @@ ZH_STOPWORDS = {
     "世界", "时间", "空间", "能量", "质量", "速度", "方向", "执行", "特征", "画面",
     "感悟", "思想", "人生", "历史", "文化", "艺术", "情感", "社会", "日常",
     "运动", "代数", "强基计划", "核心动作", "适配", "远望整齐", "出行旅游", "职场商务",
-    "核心语法句型", "基础有机化学",
+    "核心语法句型", "基础有机化学", "匀速圆", "下列说法",
     "AI", "ai", "Duolingo", "Biology", "English Reading", "Paper Reading",
 }
 
@@ -73,8 +73,9 @@ SEQUEL_TITLE_PATTERNS = [
 ]
 
 ZH_CONCEPT_SUFFIX_RE = re.compile(
-    r"([\u4e00-\u9fff]{1,6}(?:定理|公式|不等式|定律|方程|反应|分布|效应|原理|法则|模型|现象|法|圆|术|电源|电容器|弦|系))"
+    r"([\u4e00-\u9fff]{1,6}(?:定理|公式|不等式|定律|方程|反应|分布|效应|原理|法则|模型|现象|法|圆周运动|圆|术|电源|电容器|弦|系))"
 )
+ZH_CLAUSE_SPLIT_RE = re.compile(r"(?:涉及|以及|包括|其中|[的与和及在把被将是为从于其这那所或但而若则即由因如当])+")
 LATIN_CONCEPT_RE = re.compile(
     r"\b([A-Z][A-Za-z0-9-]*(?:-[A-Z][A-Za-z0-9-]*)+|[A-Z][a-z]+(?:\s+[A-Z][a-z]+){0,2}\s+(?:inequality|theorem|formula|reaction|distribution|circle|law|effect|method))\b",
     re.IGNORECASE,
@@ -136,7 +137,9 @@ def is_valid_term(term, locale):
                 return False
             if re.match(r"^(?:的|与|和|从|把|用|在|对|关于|基于|一种|如何|为什么|怎么|浅谈|再谈|谈|说|论|解|求|做)", term):
                 return False
-            if re.search(r"(?:的|了|吗|呢|问题|难题|精选|要点|操作|技巧|大全|汇总|合集|总结|简介|概述|笔记|讲解|分析|应用\d*)$", term):
+            if re.search(r"(?:的|了|吗|呢|中|内|上|下|里|后|前|时|处|者|所|和|与|及|或|问题|难题|精选|要点|操作|技巧|大全|汇总|合集|总结|简介|概述|笔记|讲解|分析|应用\d*)$", term):
+                return False
+            if re.search(r"(?:涉及|以及|包括|在.+中|[的与和及])", term):
                 return False
             return True
         if len(term) < 4 or len(term) > 28 or term.lower() in EN_STOPWORDS:
@@ -178,21 +181,23 @@ def extract_candidates_for_doc(doc):
 
     if locale == "zh":
         for src_text, bonus in [(title, 1.25), (summary, 0.85)]:
-            for m in ZH_CONCEPT_SUFFIX_RE.finditer(src_text):
-                phrase = m.group(1)
-                add(phrase, bonus)
-                for prefix in ("高中物理", "高中数学", "高中化学", "高三物理", "高三数学", "圆锥曲线", "椭圆", "抛物线", "双曲线", "动能", "一阶", "二阶", "基础"):
-                    if phrase.startswith(prefix) and len(phrase) - len(prefix) >= 2:
-                        add(phrase[len(prefix) :], bonus * 0.96)
+            for clause in ZH_CLAUSE_SPLIT_RE.split(src_text):
+                for m in ZH_CONCEPT_SUFFIX_RE.finditer(clause):
+                    phrase = m.group(1)
+                    add(phrase, bonus)
+                    for prefix in ("高中物理", "高中数学", "高中化学", "高三物理", "高三数学", "圆锥曲线", "椭圆", "抛物线", "双曲线", "动能", "一阶", "二阶", "基础"):
+                        if phrase.startswith(prefix) and len(phrase) - len(prefix) >= 2:
+                            add(phrase[len(prefix) :], bonus * 0.96)
         for m in re.finditer(r"([A-Z][A-Za-z-]{2,24}\s*(?:反应|缩合|不等式|定理|公式|分布|循环|效应))", f"{title}\n{summary}"):
             add(m.group(1), 1.2)
         for m in re.finditer(r"\b([A-Z][A-Za-z0-9]{3,}|[a-z]+[A-Z][A-Za-z0-9]+)\b", title):
             add(m.group(1), 1.1)
         body_counts = defaultdict(int)
-        for m in ZH_CONCEPT_SUFFIX_RE.finditer(text[:5000]):
-            phrase = m.group(1)
-            if is_valid_term(phrase, "zh"):
-                body_counts[phrase] += 1
+        for clause in ZH_CLAUSE_SPLIT_RE.split(text[:5000]):
+            for m in ZH_CONCEPT_SUFFIX_RE.finditer(clause):
+                phrase = m.group(1)
+                if is_valid_term(phrase, "zh"):
+                    body_counts[phrase] += 1
         for phrase, cnt in body_counts.items():
             if cnt >= 3:
                 add(phrase, 0.7)
@@ -374,7 +379,8 @@ def main():
                 continue
             mentions = []
             for d_idx in idxs:
-                ctx = find_mention_context(docs[d_idx].get("text", ""), term, locale)
+                mention_text = docs[d_idx].get("linkableText") or docs[d_idx].get("text", "")
+                ctx = find_mention_context(mention_text, term, locale)
                 if ctx:
                     mentions.append((d_idx, ctx))
             if len(mentions) < 2:
@@ -534,17 +540,23 @@ def main():
         links_by_post = {}
         mention_counts = defaultdict(int)
         for src_idx, items in verified_by_src.items():
-            items.sort(key=lambda x: (x["score"] + min(0.15, len(x["term"]) * 0.015)), reverse=True)
+            items.sort(
+                key=lambda x: (
+                    x["score"] + (min(0.06, len(x["term"]) * 0.012) if len(x["term"]) <= 6 else -0.02 * (len(x["term"]) - 6))
+                ),
+                reverse=True,
+            )
             chosen = []
-            used_targets = set()
+            used_targets = defaultdict(int)
             used_terms = []
             for item in items:
-                if item["targetSlug"] in used_targets:
+                max_per_target = 2 if item["score"] >= 0.75 else 1
+                if used_targets[item["targetSlug"]] >= max_per_target:
                     continue
                 t_low = item["term"].lower()
                 if any(t_low in prev or prev in t_low for prev in used_terms):
                     continue
-                used_targets.add(item["targetSlug"])
+                used_targets[item["targetSlug"]] += 1
                 used_terms.append(t_low)
                 chosen.append(
                     {

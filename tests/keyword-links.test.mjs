@@ -3,6 +3,7 @@ import path from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
 import { applyKeywordLinks, loadKeywordIndex } from "../lib/keyword-links.mjs";
+import { linkableTextFromMarkdown } from "../scripts/export-ml-corpus.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 
@@ -84,6 +85,49 @@ test("applyKeywordLinks respects English word boundaries and preserves original 
   });
 
   assert.match(output, /<a class="keyword-link" href="\/en\/posts\/math\/monge\/" title="Related note: The Monge Circle"[^>]*>monge circle<\/a>/);
+});
+
+test("linkableTextFromMarkdown strips links, headings, code, and math while keeping prose keywords", () => {
+  const md = [
+    "> 前置阅读：[[高中电磁学] 粒子在正交复合场中的运动](https://freshmark.sunisalex.org/posts/physics/particle-in-crossed-fields/)",
+    "",
+    "## 一、配速法与正交复合场（摆线模型）",
+    "",
+    "聚焦**配速法**和复合场，$v = E/B$，代码 `配速法` 不算正文。",
+  ].join("\n");
+  const text = linkableTextFromMarkdown(md);
+  assert.doesNotMatch(text, /粒子在正交复合场中/);
+  assert.doesNotMatch(text, /摆线模型/);
+  assert.match(text, /配速法/);
+  assert.match(text, /复合场/);
+});
+
+test("applyKeywordLinks allows two distinct high-confidence terms pointing to the same theory post", () => {
+  const keywordIndex = {
+    version: 1,
+    locales: {
+      zh: {
+        linksByPost: {
+          "physics/practice": [
+            { term: "复合场", targetSlug: "physics/theory", targetTitle: "正交复合场", subject: "physics", score: 0.96 },
+            { term: "配速法", targetSlug: "physics/theory", targetTitle: "正交复合场", subject: "physics", score: 0.95 },
+          ],
+        },
+      },
+    },
+  };
+  const post = { locale: "zh", slug: "physics/practice", translationKey: "p" };
+  const target = { locale: "zh", slug: "physics/theory", translationKey: "t", title: "正交复合场", sourceFile: "physics/theory/index.md" };
+  const map = new Map([[post.slug, post], [target.slug, target]]);
+  const output = applyKeywordLinks("<p>本题利用配速法分解正交复合场中的速度。</p>", {
+    keywordIndex,
+    post,
+    localePostMap: map,
+    localeHref: (_, p) => p,
+    titlePrefix: "站内专题：",
+  });
+  assert.match(output, /data-keyword-term="配速法"[^>]*>配速法<\/a>/);
+  assert.match(output, /data-keyword-term="复合场"[^>]*>复合场<\/a>/);
 });
 
 test("static build links 配速法 from the 8-problem practice sheet to the theory article (not reversed)", async () => {

@@ -139,10 +139,10 @@ def main():
             if (
                 g_cur.get("corpusFingerprint") == fingerprint
                 and k_cur.get("corpusFingerprint") == fingerprint
-                and g_cur.get("indexVersion") == 2
-                and k_cur.get("indexVersion") == 2
+                and g_cur.get("indexVersion") == 3
+                and k_cur.get("indexVersion") == 3
             ):
-                print(f"[AI Index] Up to date (v2, fingerprint={fingerprint}), skipping recomputation.", flush=True)
+                print(f"[AI Index] Up to date (v3, fingerprint={fingerprint}), skipping recomputation.", flush=True)
                 return
         except Exception:
             pass
@@ -485,7 +485,8 @@ def main():
                 continue
             mentions = []
             for d_idx in idxs:
-                ctx = kw_mod.find_mention_context(docs[d_idx].get("text", ""), term, locale)
+                mention_text = docs[d_idx].get("linkableText") or docs[d_idx].get("text", "")
+                ctx = kw_mod.find_mention_context(mention_text, term, locale)
                 if ctx:
                     mentions.append((d_idx, ctx))
             if len(mentions) < 2 or len(mentions) > max(12, int(len(idxs) * 0.25)):
@@ -608,17 +609,23 @@ def main():
         links_by_post = {}
         mention_counts = defaultdict(int)
         for src_idx, items in verified_by_src.items():
-            items.sort(key=lambda x: (x["score"] + min(0.15, len(x["term"]) * 0.015)), reverse=True)
+            items.sort(
+                key=lambda x: (
+                    x["score"] + (min(0.06, len(x["term"]) * 0.012) if len(x["term"]) <= 6 else -0.02 * (len(x["term"]) - 6))
+                ),
+                reverse=True,
+            )
             chosen = []
-            used_targets = set()
+            used_targets = defaultdict(int)
             used_terms = []
             for item in items:
-                if item["targetSlug"] in used_targets:
+                max_per_target = 2 if item["score"] >= 0.75 else 1
+                if used_targets[item["targetSlug"]] >= max_per_target:
                     continue
                 t_low = item["term"].lower()
                 if any(t_low in prev or prev in t_low for prev in used_terms):
                     continue
-                used_targets.add(item["targetSlug"])
+                used_targets[item["targetSlug"]] += 1
                 used_terms.append(t_low)
                 chosen.append(
                     {
@@ -667,7 +674,7 @@ def main():
         json.dumps(
             {
                 "version": 1,
-                "indexVersion": 2,
+                "indexVersion": 3,
                 "corpusFingerprint": fingerprint,
                 "model": f"BGE-M3 + BGE-Reranker-v2-M3 + UMAP ({hw_label})",
                 "method": "bge-m3-rerank-umap",
@@ -685,7 +692,7 @@ def main():
         json.dumps(
             {
                 "version": 1,
-                "indexVersion": 2,
+                "indexVersion": 3,
                 "corpusFingerprint": fingerprint,
                 "model": f"BGE-M3 + BGE-Reranker-v2-M3 Prerequisite Keyword Indexer ({hw_label})",
                 "method": "bge-m3-rerank-prerequisite-keywords",
