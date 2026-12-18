@@ -103,7 +103,7 @@ jobs:
       - name: Build site
         env:
           FRESHMARK_BASE_URL: https://freshmark.sunisalex.org
-          FRESHMARK_NETLIFY_FUNCTIONS: 'true'
+          FRESHMARK_API: 'true'
           FRESHMARK_COMMENTS: 'true'
           FRESHMARK_COMMENTS_AUTH: 'true'
         run: npm run build

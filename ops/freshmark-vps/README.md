@@ -32,7 +32,7 @@ NODE_ENV=production
 FRESHMARK_API_HOST=127.0.0.1
 FRESHMARK_API_PORT=8790
 FRESHMARK_DATA_DIR=/var/lib/freshmark-api
-FRESHMARK_NETLIFY_FUNCTIONS=true
+FRESHMARK_API=true
 FRESHMARK_COMMENTS=true
 FRESHMARK_COMMENTS_AUTH=true
 FRESHMARK_MAILER_ENDPOINT=https://mail.sunisalex.org/api/mail/comment-code
@@ -44,7 +44,7 @@ Build the static site with:
 
 ```bash
 FRESHMARK_BASE_URL=https://freshmark.sunisalex.org \
-FRESHMARK_NETLIFY_FUNCTIONS=true \
+FRESHMARK_API=true \
 FRESHMARK_COMMENTS=true \
 FRESHMARK_COMMENTS_AUTH=true \
 npm run build
@@ -80,7 +80,7 @@ Create the build-only environment file:
 install -m 0600 /dev/null /etc/freshmark-build.env
 printf '%s\n' \
   'FRESHMARK_BASE_URL=https://freshmark.sunisalex.org' \
-  'FRESHMARK_NETLIFY_FUNCTIONS=true' \
+  'FRESHMARK_API=true' \
   'FRESHMARK_COMMENTS=true' \
   'FRESHMARK_COMMENTS_AUTH=true' \
   >/etc/freshmark-build.env

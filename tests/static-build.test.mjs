@@ -11,7 +11,7 @@ import {
   commentsAuthEnabled,
   commentsEnabled,
   commentsModerated,
-  netlifyFunctionsEnabled,
+  apiEnabled,
   resolveBaseUrl,
 } from "../lib/site-config.mjs";
 
@@ -32,12 +32,12 @@ test("base URL prefers the environment and falls back to site config", () => {
   );
 });
 
-test("Netlify Functions support is enabled only by an explicit environment value", () => {
-  assert.equal(netlifyFunctionsEnabled({}), false);
-  assert.equal(netlifyFunctionsEnabled({ FRESHMARK_NETLIFY_FUNCTIONS: "" }), false);
-  assert.equal(netlifyFunctionsEnabled({ FRESHMARK_NETLIFY_FUNCTIONS: "false" }), false);
+test("API views support is enabled only by an explicit environment value", () => {
+  assert.equal(apiEnabled({}), false);
+  assert.equal(apiEnabled({ FRESHMARK_API: "" }), false);
+  assert.equal(apiEnabled({ FRESHMARK_API: "false" }), false);
   for (const value of ["1", "true", "TRUE", "yes", "on"]) {
-    assert.equal(netlifyFunctionsEnabled({ FRESHMARK_NETLIFY_FUNCTIONS: value }), true);
+    assert.equal(apiEnabled({ FRESHMARK_API: value }), true);
   }
 });
 

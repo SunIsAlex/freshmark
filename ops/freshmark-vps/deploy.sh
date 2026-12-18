@@ -297,10 +297,10 @@ chmod 0755 "$stage"
 git -C "$repository" archive "$revision" | tar -x -C "$stage"
 
 : "${FRESHMARK_BASE_URL:=https://freshmark.sunisalex.org}"
-: "${FRESHMARK_NETLIFY_FUNCTIONS:=true}"
+: "${FRESHMARK_API:=true}"
 : "${FRESHMARK_COMMENTS:=true}"
 : "${FRESHMARK_COMMENTS_AUTH:=true}"
-export FRESHMARK_BASE_URL FRESHMARK_NETLIFY_FUNCTIONS FRESHMARK_COMMENTS FRESHMARK_COMMENTS_AUTH
+export FRESHMARK_BASE_URL FRESHMARK_API FRESHMARK_COMMENTS FRESHMARK_COMMENTS_AUTH
 export FRESHMARK_IMAGE_CACHE_DIR="$image_cache"
 export NPM_CONFIG_CACHE="$npm_cache_dir"
 export NPM_CONFIG_UPDATE_NOTIFIER=false

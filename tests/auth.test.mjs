@@ -16,12 +16,12 @@ import {
   validateLoginInput,
   validateRegistrationInput,
   verifyRegistrationRecord,
-} from "../netlify/lib/auth.mjs";
-import { config as registerConfig } from "../netlify/functions/auth-register.mjs";
-import { config as verifyConfig } from "../netlify/functions/auth-register-verify.mjs";
-import { config as loginConfig } from "../netlify/functions/auth-login.mjs";
-import { config as sessionConfig } from "../netlify/functions/auth-session.mjs";
-import { config as logoutConfig } from "../netlify/functions/auth-logout.mjs";
+} from "../server/lib/auth.mjs";
+import { config as registerConfig } from "../server/handlers/auth-register.mjs";
+import { config as verifyConfig } from "../server/handlers/auth-register-verify.mjs";
+import { config as loginConfig } from "../server/handlers/auth-login.mjs";
+import { config as sessionConfig } from "../server/handlers/auth-session.mjs";
+import { config as logoutConfig } from "../server/handlers/auth-logout.mjs";
 
 function memoryStore() {
   const records = new Map();

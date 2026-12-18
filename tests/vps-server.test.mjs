@@ -51,7 +51,7 @@ test("mailer rejects oversized UTF-8 streams before the client finishes sending"
 test("VPS API returns 413 for oversized streamed bodies and stays healthy", { timeout: 10000 }, async (context) => {
   const directory = await mkdtemp(path.join(tmpdir(), "freshmark-api-test-"));
   const child = spawn(process.execPath, [fileURLToPath(new URL("../server/server.mjs", import.meta.url))], {
-    env: { ...process.env, FRESHMARK_API_HOST: "127.0.0.1", FRESHMARK_API_PORT: "0", FRESHMARK_DATA_DIR: directory, FRESHMARK_NETLIFY_FUNCTIONS: "true" },
+    env: { ...process.env, FRESHMARK_API_HOST: "127.0.0.1", FRESHMARK_API_PORT: "0", FRESHMARK_DATA_DIR: directory, FRESHMARK_API: "true" },
     stdio: ["ignore", "pipe", "pipe"],
   });
   context.after(async () => {

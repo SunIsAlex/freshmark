@@ -1,17 +1,17 @@
 import { createServer } from "node:http";
 import { mkdir } from "node:fs/promises";
 import { createFileStoreFactory } from "./file-store.mjs";
-import { setStoreFactory } from "../netlify/lib/store.mjs";
-import views from "../netlify/functions/views.mjs";
-import comments from "../netlify/functions/comments.mjs";
-import submitComment from "../netlify/functions/comment.mjs";
-import commentAdmin from "../netlify/functions/comment-admin.mjs";
-import register from "../netlify/functions/auth-register.mjs";
-import verifyRegistration from "../netlify/functions/auth-register-verify.mjs";
-import login from "../netlify/functions/auth-login.mjs";
-import logout from "../netlify/functions/auth-logout.mjs";
-import session from "../netlify/functions/auth-session.mjs";
-import poll from "../netlify/functions/poll.mjs";
+import { setStoreFactory } from "./lib/store.mjs";
+import views from "./handlers/views.mjs";
+import comments from "./handlers/comments.mjs";
+import submitComment from "./handlers/comment.mjs";
+import commentAdmin from "./handlers/comment-admin.mjs";
+import register from "./handlers/auth-register.mjs";
+import verifyRegistration from "./handlers/auth-register-verify.mjs";
+import login from "./handlers/auth-login.mjs";
+import logout from "./handlers/auth-logout.mjs";
+import session from "./handlers/auth-session.mjs";
+import poll from "./handlers/poll.mjs";
 
 const host = process.env.FRESHMARK_API_HOST || "127.0.0.1";
 const port = Number(process.env.FRESHMARK_API_PORT || 8790);
@@ -24,7 +24,6 @@ setStoreFactory(createFileStoreFactory(dataDirectory));
 
 const routes = new Map([
   ["/api/views", views],
-  ["/.netlify/functions/views", views],
   ["/api/comments", comments],
   ["/api/comments/submit", submitComment],
   ["/api/comments/admin", commentAdmin],
@@ -34,7 +33,6 @@ const routes = new Map([
   ["/api/auth/logout", logout],
   ["/api/auth/session", session],
   ["/api/poll", poll],
-  ["/.netlify/functions/poll", poll],
 ]);
 
 const json = (response, status, body) => {

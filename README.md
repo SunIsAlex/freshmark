@@ -30,7 +30,7 @@ Operational files and the required environment variables are documented in
 
 ```bash
 FRESHMARK_DATA_DIR=.freshmark-data \
-FRESHMARK_NETLIFY_FUNCTIONS=true \
+FRESHMARK_API=true \
 FRESHMARK_COMMENTS=true \
 FRESHMARK_COMMENTS_AUTH=true \
 npm run start:vps
@@ -264,12 +264,12 @@ FRESHMARK_BASE_URL=https://preview.example.com npm run build
 
 ### Optional view counts
 
-Set `FRESHMARK_NETLIFY_FUNCTIONS=true` when building the site and running the
+Set `FRESHMARK_API=true` when building the site and running the
 VPS API (`server/server.mjs`). The build will show a site-wide view count in the
 footer and a per-article view count in article metadata:
 
 ```bash
-FRESHMARK_NETLIFY_FUNCTIONS=true npm run build
+FRESHMARK_API=true npm run build
 ```
 
 On the `vps` branch, counts are stored persistently in the atomic file-backed
@@ -367,8 +367,8 @@ lib/frontmatter.mjs  Frontmatter reading and minimal-diff writing
 lib/editor-store.mjs Editor file operations inside content/posts
 lib/editor-git.mjs   Git status, commit and push for the editor
 templates/           Reusable Markdown templates
-netlify/functions/   Optional serverless backends
-netlify/lib/         Shared Functions data helpers
+server/handlers/     VPS API route handlers
+server/lib/          Shared API helpers (auth, comments, mailer, store)
 netlify.toml          Netlify build and Functions configuration
 public/              Portable generated website
 ```

@@ -16,7 +16,7 @@ import { subjectLabel } from "../lib/subjects.mjs";
 import {
   commentsAuthEnabled as resolveCommentsAuthEnabled,
   commentsEnabled as resolveCommentsEnabled,
-  netlifyFunctionsEnabled,
+  apiEnabled,
   pollsEnabled as resolvePollsEnabled,
   resolveBaseUrl,
 } from "../lib/site-config.mjs";
@@ -48,7 +48,7 @@ let buildWorkers;
 const currentYear = new Date().getUTCFullYear();
 const basePath = `/${String(config.basePath || "").replace(/^\/+|\/+$/g, "")}`.replace(/^\/$/, "");
 const baseUrl = resolveBaseUrl(config.baseUrl);
-const viewsEnabled = netlifyFunctionsEnabled();
+const viewsEnabled = apiEnabled();
 const viewsEndpoint = "/api/views";
 const commentsEnabled = resolveCommentsEnabled();
 const commentsAuthEnabled = resolveCommentsAuthEnabled();

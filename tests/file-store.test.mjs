@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import test from "node:test";
 import { createFileStoreFactory } from "../server/file-store.mjs";
-import { incrementCounter } from "../netlify/functions/views.mjs";
+import { incrementCounter } from "../server/handlers/views.mjs";
 
 test("VPS file store persists values and honors conditional writes", async (context) => {
   const root = await mkdtemp(path.join(tmpdir(), "freshmark-store-"));

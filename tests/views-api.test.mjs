@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import viewsHandler, { incrementCounter, normalizeViewPath } from "../netlify/functions/views.mjs";
+import viewsHandler, { incrementCounter, normalizeViewPath } from "../server/handlers/views.mjs";
 
 test("view paths accept local paths and discard query strings", () => {
   assert.equal(normalizeViewPath("/posts/example/?q=test"), "/posts/example/");
@@ -53,8 +53,8 @@ test("view counter creates a missing key conditionally", async () => {
 });
 
 test("views endpoint rejects cross-origin POST requests", async () => {
-  const previous = process.env.FRESHMARK_NETLIFY_FUNCTIONS;
-  process.env.FRESHMARK_NETLIFY_FUNCTIONS = "true";
+  const previous = process.env.FRESHMARK_API;
+  process.env.FRESHMARK_API = "true";
   try {
     const response = await viewsHandler(new Request("https://example.com/api/views", {
       method: "POST",
@@ -63,7 +63,7 @@ test("views endpoint rejects cross-origin POST requests", async () => {
     }));
     assert.equal(response.status, 403);
   } finally {
-    if (previous === undefined) delete process.env.FRESHMARK_NETLIFY_FUNCTIONS;
-    else process.env.FRESHMARK_NETLIFY_FUNCTIONS = previous;
+    if (previous === undefined) delete process.env.FRESHMARK_API;
+    else process.env.FRESHMARK_API = previous;
   }
 });

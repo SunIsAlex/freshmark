@@ -11,14 +11,14 @@ import {
   publicComment,
   updateCommentThread,
   validateCommentInput,
-} from "../netlify/lib/comments.mjs";
-import commentHandler, { config as submitConfig } from "../netlify/functions/comment.mjs";
-import commentsHandler, { config as listConfig } from "../netlify/functions/comments.mjs";
-import adminHandler from "../netlify/functions/comment-admin.mjs";
-import registerHandler from "../netlify/functions/auth-register.mjs";
-import { setStoreFactory } from "../netlify/lib/store.mjs";
-import { sendRegistrationVerification } from "../netlify/lib/mailer.mjs";
-import { renderCommentMarkdown } from "../netlify/lib/comment-markdown.mjs";
+} from "../server/lib/comments.mjs";
+import commentHandler, { config as submitConfig } from "../server/handlers/comment.mjs";
+import commentsHandler, { config as listConfig } from "../server/handlers/comments.mjs";
+import adminHandler from "../server/handlers/comment-admin.mjs";
+import registerHandler from "../server/handlers/auth-register.mjs";
+import { setStoreFactory } from "../server/lib/store.mjs";
+import { sendRegistrationVerification } from "../server/lib/mailer.mjs";
+import { renderCommentMarkdown } from "../server/lib/comment-markdown.mjs";
 
 test("comment paths are restricted to article routes", () => {
   assert.equal(normalizeArticlePath("/posts/example/"), "/posts/example/");
