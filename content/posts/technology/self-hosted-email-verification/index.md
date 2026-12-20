@@ -20,20 +20,13 @@ draft: false
 
 购买现成的事务邮件服务当然最省事，但我手边已经有一台 VPS，也想借这个机会弄清一封邮件究竟怎样从自己的程序走到 Gmail。最后得到的系统很小：
 
-```text
-浏览器
-  │  异步注册请求
-  ▼
-Netlify Function
-  ├─ 生成验证码
-  ├─ 保存验证码和密码的 scrypt 哈希
-  └─ HTTPS + Bearer Token
-                │
-                ▼
-VPS 上的 Node 邮件桥接（127.0.0.1:8788）
-  │  固定模板写入 sendmail
-  ▼
-Postfix ── OpenDKIM 签名 ── TLS ── 收件服务器
+```mermaid
+flowchart TD
+    B["浏览器"] -->|"异步注册请求"| F["后端验证服务<br/>• 生成验证码<br/>• 保存验证码和密码的 scrypt 哈希"]
+    F -->|"HTTPS + Bearer Token"| M["VPS 上的 Node 邮件桥接（127.0.0.1:8788）"]
+    M -->|"固定模板写入 sendmail"| P["Postfix"]
+    P -->|"OpenDKIM 签名"| T["TLS 加密投递"]
+    T --> R["收件服务器"]
 ```
 
 这不是一套通用邮箱服务。它不接收邮件、不提供 IMAP、不允许任意发件人和任意正文，只完成一项工作：把注册验证码交给本机 Postfix 队列。缩小目标之后，配置和攻击面都会清楚很多。

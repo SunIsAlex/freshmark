@@ -20,23 +20,13 @@ draft: false
 
 我希望得到的不是一个可以任意执行命令的“聊天机器人”，而是一个更窄的运维入口：
 
-```text
-微信消息
-  │
-  ▼
-OpenClaw 微信通道
-  │  识别用户、建立会话
-  ▼
-DeepSeek 模型
-  │  理解“查看状态”或“部署 Freshmark”
-  ▼
-OpenClaw 工具策略与执行审批
-  │
-  ▼
-固定的只读状态命令 / 原子部署脚本
-  │
-  ▼
-systemd、Nginx 与两个网站
+```mermaid
+flowchart TD
+    M["微信消息"] --> C["OpenClaw 微信通道"]
+    C -->|"识别用户、建立会话"| D["DeepSeek 模型"]
+    D -->|"理解“查看状态”或“部署 Freshmark”"| P["OpenClaw 工具策略与执行审批"]
+    P --> S["固定的只读状态命令 / 原子部署脚本"]
+    S --> H["systemd、Nginx 与两个网站"]
 ```
 
 最终，这套系统能够在微信中回答服务器状态，列出 CPU 和内存占用最高的进程，也能理解部署和回滚请求。与此同时，模型没有获得任意 root shell：状态查询可以自动执行，部署和回滚必须经过人工批准，脚本之外的 root 操作则会被拒绝。
@@ -236,12 +226,12 @@ openclaw pairing approve openclaw-weixin <配对码>
 
 `sudoers` 只允许 OpenClaw 用户执行这一条分发器，而不是授予通用的 root shell。换句话说，权限关系是：
 
-```text
-openclaw 用户
-  └─ 可以 sudo 调用固定分发器
-       ├─ system + status
-       ├─ freshmark + status/deploy/rollback
-       └─ tranquil-reader + status/deploy/rollback
+```mermaid
+flowchart LR
+    U["openclaw 用户"] -->|"sudo 调用"| D["固定分发器"]
+    D --> S1["system + status"]
+    D --> S2["freshmark + status / deploy / rollback"]
+    D --> S3["tranquil-reader + status / deploy / rollback"]
 ```
 
 OpenClaw 的执行审批再提供一层交互边界：
@@ -366,12 +356,13 @@ top_memory_process_2=pid:255795,name:node,memory_percent:4.6,rss_mib:48.0
 
 Freshmark 和 Tranquil Reader 都使用“发布目录 + 当前软链接”的结构：
 
-```text
-/var/www/freshmark/
-  ├─ releases/
-  │   ├─ 20260729T152651Z-35b2d023dd78/
-  │   └─ ...
-  └─ current -> releases/20260729T152651Z-35b2d023dd78/
+```mermaid
+flowchart LR
+    R["/var/www/freshmark/"] --> REL["releases/"]
+    REL --> V1["20260729T152651Z-35b2d023dd78/"]
+    REL --> V2["..."]
+    R --> CUR["current（软链接）"]
+    CUR -.->|"原子切换指向"| V1
 ```
 
 部署过程依次完成：
@@ -417,20 +408,12 @@ NPM_CONFIG_UPDATE_NOTIFIER=false
 
 其次，root 分发器不再直接把构建留在 Gateway 进程树中，而是启动一个临时 unit：
 
-```text
-微信审批
-  │
-  ▼
-OpenClaw Gateway（MemoryMax=512M）
-  │  sudo：仅允许固定服务与动作
-  ▼
-root 分发器
-  │  systemd-run --wait --pipe --collect
-  ▼
-openclaw-freshmark-deploy.service
-  │  独立 cgroup；PrivateTmp / ProtectHome / ProtectSystem
-  ▼
-Freshmark 原子部署脚本
+```mermaid
+flowchart TD
+    A["微信审批"] --> G["OpenClaw Gateway（MemoryMax=512M）"]
+    G -->|"sudo：仅允许固定服务与动作"| D["root 分发器"]
+    D -->|"systemd-run --wait --pipe --collect"| U["openclaw-freshmark-deploy.service"]
+    U -->|"独立 cgroup；PrivateTmp / ProtectHome / ProtectSystem"| S["Freshmark 原子部署脚本"]
 ```
 
 `--wait` 让 OpenClaw 等待真实退出码，`--pipe` 把构建输出交还给审批会话，`--collect` 则在任务结束后回收临时 unit。构建获得独立的 cgroup，同时仍然受到部署脚本、`sudoers` 和固定分发器的约束；它没有变成任意 root shell。

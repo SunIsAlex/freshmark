@@ -72,18 +72,15 @@ Believing he could find someone wiser and thus present Apollo with a counter-exa
 * **The Poets:** Capable of penning exquisite tragedy and lyric verse, they could not rationally explain the meaning of their own creations. Their verses sprang from divinely inspired enthusiasm (*enthousiasmos*), not philosophical comprehension.
 * **The Artisans and Craftsmen:** Genuinely skilled in their specialized trades (metallurgy, shipbuilding, carpentry), they committed the fatal error of believing that because they mastered a technical craft, they also possessed superior insight into the supreme questions of virtue, governance, and human destiny.
 
-```
-+-----------------------------------------------------------+
-|                    THE THREE GROUPS                       |
-+-----------------------------------------------------------+
-| 1. Politicians  -> Boast of statecraft, lack definitions  |
-| 2. Poets        -> Possess artistic frenzy, lack reasons  |
-| 3. Craftsmen    -> Master practical craft, overreach      |
-+-----------------------------------------------------------+
-                             ↓
-              The Socratic Realization:
-        True human wisdom is of little or no worth;
-   "He among you is wisest who recognizes his own ignorance."
+```mermaid
+flowchart TD
+    subgraph G["The Three Groups"]
+        direction LR
+        P1["1. Politicians<br/>Boast of statecraft, lack definitions"]
+        P2["2. Poets<br/>Possess artistic frenzy, lack reasons"]
+        P3["3. Craftsmen<br/>Master practical craft, overreach"]
+    end
+    G --> R["The Socratic Realization<br/>True human wisdom is of little or no worth;<br/>“He among you is wisest who recognizes his own ignorance.”"]
 ```
 
 Socrates grasped the god’s ironic riddle: **Human wisdom is frail and infinitesimal before the divine.** The Pythia had cited him merely as an exemplar, as if to say: *He among you, mortals, is wisest who, like Socrates, knows that his wisdom is in truth worth nothing.*
@@ -96,19 +93,12 @@ This realization is the bedrock of **Socratic Ignorance** (*docta ignorantia*): 
 
 Socrates did not lecture from a podium; he engaged people in the open air. His conversational practice operates across two complementary phases: the purgative refutation (*elenchus*) and the constructive delivery (*maieutics*).
 
-```
-   [ Unexamined Opinion / False Certainty (Doxa) ]
-                         ↓
-             【 THE ELENCHUS (ἔλεγχος) 】
-       Targeted cross-examination exposes contradictions
-                         ↓
-               [ APORIA (ἀπορία) ]
-         The productive sting of humble perplexity
-                         ↓
-            【 MAIEUTICS (μαιευτική) 】
-         Co-inquiry, clarifying definitions, birth
-                         ↓
-      [ Genuine Virtue, Self-Knowledge & Episteme ]
+```mermaid
+flowchart TD
+    A["Unexamined Opinion / False Certainty (Doxa)"] --> B["THE ELENCHUS (ἔλεγχος)<br/>Targeted cross-examination exposes contradictions"]
+    B --> C["APORIA (ἀπορία)<br/>The productive sting of humble perplexity"]
+    C --> D["MAIEUTICS (μαιευτική)<br/>Co-inquiry, clarifying definitions, birth"]
+    D --> E["Genuine Virtue, Self-Knowledge & Episteme"]
 ```
 
 ### The Elenchus (ἔλεγχος): Puncturing Intellectual Vanity
@@ -203,23 +193,11 @@ $$ \text{ὁ δὲ ἀνεξέταστος βίος οὐ βιωτὸς ἀνθ�
 > **"The unexamined life is not worth living."**  
 > — Plato, *Apology* (38a)
 
-```
-        VOTING OUTCOMES OF THE TRIAL (399 BCE)
-+------------------------------------------------------+
-| FIRST VOTE: Verdict of Guilt                         |
-|   Guilty:   280 votes (56%)                          |
-|   Acquit:   221 votes (44%)                          |
-|   Margin:   Only 30 votes would have acquitted him   |
-+------------------------------------------------------+
-                         ↓
-| SENTENCING: The Counter-Penalty (Antitimesis)        |
-|   Socrates proposed free dining at the Prytaneum     |
-+------------------------------------------------------+
-                         ↓
-| FINAL VOTE: Death Penalty                            |
-|   Death:    360 votes (72%)                          |
-|   Fined:    141 votes (28%)                          |
-+------------------------------------------------------+
+```mermaid
+flowchart TD
+    V1["FIRST VOTE: Verdict of Guilt (399 BCE)<br/>Guilty: 280 votes (56%) · Acquit: 221 votes (44%)<br/>Only 30 votes would have acquitted him"]
+    V1 --> V2["SENTENCING: The Counter-Penalty (Antitimesis)<br/>Socrates proposed free dining at the Prytaneum"]
+    V2 --> V3["FINAL VOTE: Death Penalty<br/>Death: 360 votes (72%) · Fined: 141 votes (28%)"]
 ```
 
 In the initial verdict, the jury found him guilty by a narrow margin: **280 to 221**. Had thirty votes shifted, Socrates would have walked free.

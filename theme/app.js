@@ -110,6 +110,12 @@ import { searchableLatexText } from "../lib/search-text.mjs";
   const getPollModule = retryableOnce(() => import("./poll.js"));
   const getShareModule = retryableOnce(() => import("./share.js"));
   const getKnowledgeMapModule = retryableOnce(() => import("./knowledge-map.js"));
+  const getMermaidModule = retryableOnce(() => import("./mermaid.js"));
+
+  function prepareMermaid(scope = document) {
+    if (!scope.querySelector("[data-mermaid]")) return;
+    getMermaidModule().then((module) => module.renderMermaidDiagrams(scope)).catch(() => {});
+  }
 
   function prepareKnowledgeMap(scope = document) {
     cleanupKnowledgeMap?.();
@@ -1071,6 +1077,7 @@ import { searchableLatexText } from "../lib/search-text.mjs";
         document.fonts?.ready.then(() => updateInlineMathOverflow(nextMain));
         prepareAnswerReveals(nextMain);
         preparePolls(nextMain);
+        prepareMermaid(nextMain);
         prepareKnowledgeMap(nextMain);
         prepareGallery(nextMain);
         preloadPhotoSwipe(nextMain);
@@ -1212,6 +1219,7 @@ import { searchableLatexText } from "../lib/search-text.mjs";
     document.fonts?.ready.then(() => updateInlineMathOverflow());
     prepareAnswerReveals();
     preparePolls();
+    prepareMermaid();
     prepareKnowledgeMap();
     prepareGallery();
     const initialSearchMatch = highlightSearchTerm(initialUrl);

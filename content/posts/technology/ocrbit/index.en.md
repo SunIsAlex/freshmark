@@ -19,22 +19,12 @@ draft: false
 
 [OCRBit](https://github.com/SunIsAlex/OCRBit) is a screenshot OCR tool for Windows. Its workflow looks familiar: press a shortcut, select part of the screen, copy the recognized text, and optionally translate, summarize, or explain it. Its implementation is less conventional. It uses neither Electron nor a resident desktop GUI. Instead, it divides the application into three layers:
 
-```text
-Win32 / Python
-  ├─ Register the global hotkey
-  ├─ Capture the monitor under the pointer
-  ├─ Crop screenshots and manage temporary data
-  └─ Host a local HTTP service
-              │
-              ▼
-React / system browser
-  ├─ Select a region inside a Kiosk window
-  ├─ Render Markdown, tables, and KaTeX
-  └─ Consume streamed SSE output
-              │
-              ▼
-SiliconFlow API
-  └─ Qwen3.5-397B-A17B multimodal OCR and text processing
+```mermaid
+flowchart TD
+    A["Win32 / Python<br/>• Register the global hotkey<br/>• Capture the monitor under the pointer<br/>• Crop screenshots and manage temporary data<br/>• Host a local HTTP service"]
+    B["React / system browser<br/>• Select a region inside a Kiosk window<br/>• Render Markdown, tables, and KaTeX<br/>• Consume streamed SSE output"]
+    C["SiliconFlow API<br/>• Qwen3.5-397B-A17B multimodal OCR and text processing"]
+    A --> B --> C
 ```
 
 This design is not only about reducing the installer size. It reuses capabilities already supplied by Windows and the browser: Python handles system calls and secrets, the browser handles interaction and typography, and a remote multimodal model interprets the image. This article examines OCRBit `v1.0.0` at its [first public commit](https://github.com/SunIsAlex/OCRBit/tree/e3a218fcaa1839c727b7bf2d825cbeffd3ac3997).
@@ -151,11 +141,10 @@ Reaction-arrow semantics receive even more specific treatment. The prompt distin
 
 The OCR result can become the input to a second text-only request for translation, summarization, explanation, or code analysis. This phase accepts up to 200,000 characters and retains the rules for Markdown, code, tables, and formulae:
 
-```text
-image ──multimodal OCR──> structured Markdown
-                              │
-                              └──text processing──> translate / summarize /
-                                                    explain / analyze code
+```mermaid
+flowchart LR
+    I["Image"] -->|"multimodal OCR"| M["Structured Markdown"]
+    M -->|"text processing"| T["Translate / Summarize /<br/>Explain / Analyze code"]
 ```
 
 ## Streaming the model output with SSE

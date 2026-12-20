@@ -51,9 +51,9 @@ Back in 16th- and 17th-century English, the verb phrase **stand to** carried the
 
 So when a conclusion **stands to reason**, picture two rulers placed side by side:
 
-```text
-Your claim        :  ───────────────────────
-Common-sense logic:  ───────────────────────  (They line up edge-to-edge!)
+```mermaid
+flowchart LR
+    A["Your claim"] <==>|"Lines up edge-to-edge"| B["Common-sense logic"]
 ```
 
 If a claim aligns squarely with logic—if it can *stand* right next to common sense without looking crooked—then **it stands to reason**.

@@ -19,22 +19,12 @@ draft: false
 
 [OCRBit](https://github.com/SunIsAlex/OCRBit) 是一个面向 Windows 的截图 OCR 工具。它的功能看起来和常见截图翻译软件相似：按下快捷键、框选屏幕区域、得到可复制的文字，再对结果进行翻译、总结或解释。但它没有使用 Electron，也没有维护一个常驻的桌面 GUI，而是把系统能力、业务逻辑和界面拆成了三层：
 
-```text
-Win32 / Python
-  ├─ 注册全局快捷键
-  ├─ 捕获鼠标所在显示器
-  ├─ 裁切截图并管理临时数据
-  └─ 托管本地 HTTP 服务
-              │
-              ▼
-React / 系统浏览器
-  ├─ 在 Kiosk 窗口中完成框选
-  ├─ 渲染 Markdown、表格与 KaTeX
-  └─ 消费 SSE 流式结果
-              │
-              ▼
-SiliconFlow API
-  └─ Qwen3.5-397B-A17B 多模态识别与文本处理
+```mermaid
+flowchart TD
+    A["Win32 / Python<br/>• 注册全局快捷键<br/>• 捕获鼠标所在显示器<br/>• 裁切截图并管理临时数据<br/>• 托管本地 HTTP 服务"]
+    B["React / 系统浏览器<br/>• 在 Kiosk 窗口中完成框选<br/>• 渲染 Markdown、表格与 KaTeX<br/>• 消费 SSE 流式结果"]
+    C["SiliconFlow API<br/>• Qwen3.5-397B-A17B 多模态识别与文本处理"]
+    A --> B --> C
 ```
 
 这套设计的重点不是单纯“减小安装包”，而是复用 Windows 和浏览器已经具备的能力：Python 负责系统调用和密钥，浏览器负责交互与排版，远端多模态模型负责理解图像。本文基于 OCRBit `v1.0.0` 的[首个公开提交](https://github.com/SunIsAlex/OCRBit/tree/e3a218fcaa1839c727b7bf2d825cbeffd3ac3997)分析其实现。
@@ -156,10 +146,10 @@ $\mathrm{MnC_2O_4}$
 
 OCR 结果还能作为下一轮纯文本请求的输入，用于翻译、总结、解释或代码分析。二次处理最多接收 200,000 个字符，并继续要求保留 Markdown、代码、表格和公式。换句话说，系统把工作流拆成了两个阶段：
 
-```text
-图像 ──多模态识别──> 结构化 Markdown
-                          │
-                          └──文本模型处理──> 翻译 / 总结 / 解释 / 代码分析
+```mermaid
+flowchart LR
+    I["图像"] -->|"多模态识别"| M["结构化 Markdown"]
+    M -->|"文本模型处理"| T["翻译 / 总结 / 解释 / 代码分析"]
 ```
 
 ## SSE 如何把模型输出送回页面

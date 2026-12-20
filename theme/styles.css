@@ -349,6 +349,10 @@ html[lang^="en"] .freshmark-poll.is-voted .poll-option.is-correct-answer::after 
 .map-neighbor-btn:hover{border-color:var(--ink);background:var(--rule)}
 .map-neighbor-title{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .map-neighbor-score{flex:none;font:12px var(--font-mono);color:var(--accent)}
+.mermaid-diagram{margin:1.75rem 0;padding:20px 16px;border:1px solid var(--line);border-radius:14px;background:var(--paper-raised);overflow-x:auto;-webkit-overflow-scrolling:touch}
+.mermaid-diagram svg{display:block;max-width:100%;height:auto;margin:0 auto}
+.mermaid-diagram .mermaid-fallback{margin:0;padding:0;border:0;background:transparent;font:13px/1.6 var(--font-mono);color:var(--ink-soft);white-space:pre;overflow-x:auto}
+.mermaid-diagram[data-mermaid-rendered] .mermaid-fallback{display:none}
 @media (max-width:1100px){
   .related-notes{width:calc(100% - 64px)}
   .map-layout{grid-template-columns:1fr}
