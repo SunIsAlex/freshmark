@@ -78,6 +78,8 @@ test("buildLocaleMapPayload emits bounded coordinates and valid edges", () => {
   assert.equal(payload.edges.length, 1);
   assert.equal(payload.nodes[1].x, 1);
   assert.equal(payload.nodes[1].y, 0);
+  assert.ok(payload.nodes.every((node) => Number.isFinite(node.z) && node.z >= 0 && node.z <= 1));
+  assert.ok(payload.clusters.every((cluster) => Number.isFinite(cluster.z) && cluster.z >= 0 && cluster.z <= 1));
   assert.equal(payload.nodes[0].related[0].slug, "math/b");
 });
 
@@ -91,6 +93,8 @@ test("static build outputs localized knowledge map pages, json, and related note
   ]);
   assert.match(zhMapHtml, /data-knowledge-map/);
   assert.match(enMapHtml, /data-knowledge-map/);
+  assert.match(zhMapHtml, /data-map-orbit/);
+  assert.match(zhMapHtml, /data-map-peek/);
   assert.match(sitemap, /\/map\//);
   assert.match(sitemap, /\/en\/map\//);
 
