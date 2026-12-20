@@ -51,7 +51,7 @@ Magnesium bisglycinate, a **chelated** compound combining magnesium with glycine
 
 双甘氨酸镁是一种将镁与甘氨酸结合而成的**螯合**化合物，此前尚未专门针对其对睡眠的影响开展研究。
 
-![双甘氨酸镁螯合物结构图解](term-chelated-magnesium-bisglycinate.svg)
+![双甘氨酸镁螯合物结构图解](term-chelated-magnesium-bisglycinate.png)
 
 *图 2. 术语图解：螯合物（Chelated compound）——两个甘氨酸配体像“两只蟹钳”通过配位键形成双五元螯合环包裹中心 Mg²⁺。*
 
