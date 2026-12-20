@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 370" width="880" height="370" role="img" aria-labelledby="title desc">
+  <title id="title">Chelated Compound: Magnesium Bisglycinate Structure</title>
+  <desc id="desc">Coordination chemistry diagram of magnesium bisglycinate showing a central Mg2+ ion chelated by two bidentate glycine ligands forming two five-membered chelate rings.</desc>
+  <style>
+    .bg { fill: #ffffff; stroke: #cbd5e1; }
+    .canvas { fill: #fffdf8; stroke: #e2e8f0; }
+    .summary { fill: #f1f5f9; stroke: #cbd5e1; }
+    .ring-hl { fill: rgba(37, 99, 235, 0.08); stroke: none; }
+    .mg-bg { fill: #dbeafe; stroke: #2563eb; }
+    .bond { stroke: #1e293b; fill: none; stroke-linecap: round; }
+    .coord { stroke: #dc2626; fill: none; stroke-linecap: round; }
+    .title { fill: #0f172a; font-family: "Helvetica Neue", "Noto Sans SC", Arial, sans-serif; font-size: 18px; font-weight: 700; }
+    .subtitle { fill: #475569; font-family: "Helvetica Neue", "Noto Sans SC", Arial, sans-serif; font-size: 12.5px; }
+    .atom { fill: #0f172a; font-family: "Helvetica Neue", Arial, sans-serif; font-size: 16px; font-weight: 700; }
+    .atom-blue { fill: #1d4ed8; font-family: "Helvetica Neue", Arial, sans-serif; font-size: 16px; font-weight: 700; }
+    .atom-red { fill: #b91c1c; font-family: "Helvetica Neue", Arial, sans-serif; font-size: 16px; font-weight: 700; }
+    .small { fill: #475569; font-family: "Helvetica Neue", "Noto Sans SC", Arial, sans-serif; font-size: 12px; }
+    .red-sm { fill: #dc2626; font-family: "Helvetica Neue", "Noto Sans SC", Arial, sans-serif; font-size: 12px; font-weight: 600; }
+    .blue-sm { fill: #1d4ed8; font-family: "Helvetica Neue", "Noto Sans SC", Arial, sans-serif; font-size: 12px; font-weight: 600; }
+
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #0f172a; stroke: #334155; }
+      .canvas { fill: #1e293b; stroke: #334155; }
+      .summary { fill: #1e293b; stroke: #334155; }
+      .ring-hl { fill: rgba(96, 165, 250, 0.12); }
+      .mg-bg { fill: #172554; stroke: #60a5fa; }
+      .bond { stroke: #e2e8f0; }
+      .coord { stroke: #f87171; }
+      .title { fill: #f1f5f9; }
+      .subtitle { fill: #94a3b8; }
+      .atom { fill: #f8fafc; }
+      .atom-blue { fill: #93c5fd; }
+      .atom-red { fill: #fca5a5; }
+      .small { fill: #cbd5e1; }
+      .red-sm { fill: #fca5a5; }
+      .blue-sm { fill: #93c5fd; }
+    }
+  </style>
+  <defs>
+    <marker id="coord-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0 1.2 L9 5 L0 8.8 Z" fill="#dc2626"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="12" y="12" width="856" height="346" rx="16" stroke-width="1.5"/>
+  <text class="title" x="34" y="44">术语图解：Chelated Compound（螯合物）— 双甘氨酸镁（Magnesium Bisglycinate）</text>
+  <text class="subtitle" x="34" y="66">源自希腊语 chele（蟹螯）：两个甘氨酸配体（bis- = 2）分别用氨基 N 与羧基 O 像“两只蟹钳”夹住中心 Mg²⁺</text>
+
+  <!-- Main chemistry canvas -->
+  <rect class="canvas" x="34" y="82" width="812" height="214" rx="12" stroke-width="1"/>
+
+  <!-- Left 5-membered chelate ring highlight -->
+  <polygon class="ring-hl" points="440,188 338,136 250,158 250,218 338,240"/>
+  <!-- Right 5-membered chelate ring highlight -->
+  <polygon class="ring-hl" points="440,188 542,136 630,158 630,218 542,240"/>
+
+  <!-- LEFT GLYCINE LIGAND -->
+  <!-- CH2 (250, 158) - C=O (250, 218) -->
+  <line class="bond" x1="250" y1="164" x2="250" y2="214" stroke-width="2.4"/>
+  <!-- H2N (338, 136) - CH2 (250, 158) -->
+  <line class="bond" x1="316" y1="142" x2="250" y2="158" stroke-width="2.4"/>
+  <!-- C=O (250, 218) - O- (338, 240) -->
+  <line class="bond" x1="250" y1="218" x2="324" y2="236" stroke-width="2.4"/>
+  <!-- C=O double bond pointing down-left -->
+  <line class="bond" x1="246" y1="218" x2="210" y2="246" stroke-width="2.4"/>
+  <line class="bond" x1="252" y1="224" x2="216" y2="252" stroke-width="2.4"/>
+  <text class="atom-red" x="196" y="262" text-anchor="middle">O</text>
+
+  <!-- Left atoms -->
+  <text class="atom-blue" x="338" y="141" text-anchor="middle">H₂N</text>
+  <text class="atom-red" x="340" y="245" text-anchor="middle">O⁻</text>
+  <text class="small" x="224" y="156" text-anchor="end">H₂C</text>
+
+  <!-- Left coordinate bonds to Mg2+ -->
+  <line class="coord" x1="358" y1="146" x2="412" y2="174" stroke-width="2.4" stroke-dasharray="5 3" marker-end="url(#coord-arr)"/>
+  <line class="coord" x1="354" y1="232" x2="412" y2="202" stroke-width="2.4" stroke-dasharray="5 3" marker-end="url(#coord-arr)"/>
+
+  <!-- RIGHT GLYCINE LIGAND (mirror) -->
+  <!-- CH2 (630, 158) - C=O (630, 218) -->
+  <line class="bond" x1="630" y1="164" x2="630" y2="214" stroke-width="2.4"/>
+  <!-- NH2 (542, 136) - CH2 (630, 158) -->
+  <line class="bond" x1="564" y1="142" x2="630" y2="158" stroke-width="2.4"/>
+  <!-- C=O (630, 218) - O- (542, 240) -->
+  <line class="bond" x1="630" y1="218" x2="556" y2="236" stroke-width="2.4"/>
+  <!-- C=O double bond pointing down-right -->
+  <line class="bond" x1="634" y1="218" x2="670" y2="246" stroke-width="2.4"/>
+  <line class="bond" x1="628" y1="224" x2="664" y2="252" stroke-width="2.4"/>
+  <text class="atom-red" x="684" y="262" text-anchor="middle">O</text>
+
+  <!-- Right atoms -->
+  <text class="atom-blue" x="542" y="141" text-anchor="middle">NH₂</text>
+  <text class="atom-red" x="540" y="245" text-anchor="middle">⁻O</text>
+  <text class="small" x="656" y="156">CH₂</text>
+
+  <!-- Right coordinate bonds to Mg2+ -->
+  <line class="coord" x1="522" y1="146" x2="468" y2="174" stroke-width="2.4" stroke-dasharray="5 3" marker-end="url(#coord-arr)"/>
+  <line class="coord" x1="526" y1="232" x2="468" y2="202" stroke-width="2.4" stroke-dasharray="5 3" marker-end="url(#coord-arr)"/>
+
+  <!-- Central Mg2+ -->
+  <circle class="mg-bg" cx="440" cy="188" r="28" stroke-width="2.4"/>
+  <text class="atom-blue" x="440" y="194" text-anchor="middle" font-size="18">Mg²⁺</text>
+
+  <!-- Labels inside canvas -->
+  <text class="blue-sm" x="132" y="186" text-anchor="middle">甘氨酸配体 1</text>
+  <text class="small" x="132" y="204" text-anchor="middle">五元螯合环</text>
+
+  <text class="blue-sm" x="748" y="186" text-anchor="middle">甘氨酸配体 2</text>
+  <text class="small" x="748" y="204" text-anchor="middle">五元螯合环</text>
+
+  <text class="red-sm" x="440" y="114" text-anchor="middle">配位键（孤对电子提供给 Mg²⁺）</text>
+  <text class="small" x="440" y="280" text-anchor="middle">1 分子双甘氨酸镁 = 1 个 Mg²⁺ + 2 个甘氨酸（约 250 mg 元素镁 ⇔ 1.54 g 甘氨酸）</text>
+
+  <!-- Bottom summary -->
+  <rect class="summary" x="34" y="308" width="812" height="38" rx="10" stroke-width="1"/>
+  <text class="small" x="440" y="331" text-anchor="middle">螯合作用将 Mg²⁺ 稳定包裹在双五元环中，既可减少游离镁在肠道引起的渗透性腹泻，又同步带入助眠氨基酸——甘氨酸。</text>
+</svg>
