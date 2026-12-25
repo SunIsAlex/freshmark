@@ -244,8 +244,19 @@ So "Cultural Heritage Day" will be a welcome **10** to educate a wide public on 
 
 “文化遗产日”是一个**专门设立的、值得积极把握的公共教育契机**，而不是“碰运气”或“随机事件”；再加上 `welcome` 修饰和说明文/议论文的正式语体，`opportunity` 比 `chance` 准确得多。
 
+**歌词例证：*Somethin' Stupid*（Frank & Nancy Sinatra）**
+
+> *And if we go someplace to dance,*  
+> *I know that **there's a chance***  
+> *You won't be leaving with me.*  
+> （如果我们去哪个地方跳舞，我知道**有可能**你不会跟我一起离开。）
+
+这句歌词把 `chance` 和 `opportunity` 的边界演得很透：
+- 这里说的是一件**不确定、甚至有点不想它发生的可能性（风险）**，所以只能用 **`there's a chance`**；
+- 如果强行换成 `opportunity`，句子就会变成一种荒诞的“你有个不用跟我走的好时机”，既不符合语法搭配，也完全扭曲了语气。
+
 **快速记忆：**
-- 谈**概率、运气、偶然**（或可能发生坏事，如 *a chance of rain / failure*）→ 用 **`chance`**
+- 谈**概率、运气、偶然**（尤其是可能发生的坏事，如 *a chance of rain / failure*、*there's a chance you won't be leaving with me*）→ 用 **`chance`**
 - 谈**平台、契机、值得抓住的正向时机** → 用 **`opportunity`**
 
 ---
