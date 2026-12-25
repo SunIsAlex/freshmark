@@ -1,7 +1,7 @@
 ---
 title: "语境 11 物质与非物质文化遗产｜练习题全题干与答案解析（P92–P93, P96–P97）"
 date: "2026-12-25"
-summary: "完整整理《主题二 人与社会 · 语境 11 物质与非物质文化遗产》四页练习（P92–P93 模块 1 话题词块，P96–P97 模块 4 完形与语法填空、模块 5 词义猜测阅读理解）的全部题干、参考答案与逐题解析，并汇总手写稿中的易错订正。"
+summary: "完整整理《主题二 人与社会 · 语境 11 物质与非物质文化遗产》四页练习（P92–P93 模块 1 话题词块，P96–P97 模块 4 完形与语法填空、模块 5 词义猜测阅读理解）的全部题干、参考答案与逐题解析，并附 chance vs. opportunity 辨析。"
 lang: "zh"
 tags:
   - "英语"
@@ -18,18 +18,6 @@ draft: false
 ---
 
 本文完整收录**主题二 人与社会 · 语境 11 物质与非物质文化遗产**（人教必修二 U1；外研选必四 U5）四页练习（**P92、P93、P96、P97**）的全部题干、标准答案与解析。
-
-## 手写订正速览
-
-| 页码 / 板块 | 题号 | 手写 / 状态 | 参考答案 | 订正要点 |
-| --- | --- | --- | --- | --- |
-| P92 Group 1 写作词汇 | 5 | `don't change` | **die hard** | 语义相近，但习语为 *Old habits die hard.* |
-| P92 Group 1 阅读词汇 | 4 | `G` | **O** | `give you a false picture` 对应“给你错误的印象”；`G` 对应第 15 题 |
-| P93 Group 2 写作词汇 | 2 | 仅填首空 | **explore; science; technology** | 补全 `science and technology` |
-| P93 Group 2 写作词汇 | 7 | 留白 | **awesome view** | 冠词 `an` 后需元音音素开头的形容词（亦可用 `amazing`） |
-| P93 Group 2 写作词汇 | 12 | `arrangement` | **arrangements** | `make arrangements to do sth.` 常用复数形式 |
-| P96 模块 4 完形填空 | 10 | `B. matter` | **C. opportunity** | `a welcome opportunity to do sth.` 表示“难得的契机” |
-| P96 模块 4 语法填空 C | 9 | `have found` | **have been found** | 主语 `cultural relics` 与 `find` 为被动关系，不可漏掉 `been` |
 
 ---
 
@@ -80,7 +68,7 @@ draft: false
 1. (**N**) put one's signature on a marriage certificate — 在结婚证书上签字
 2. (**E**) address a married woman properly — 恰当地称呼已婚女士
 3. (**M**) the folk culture of the Chinese nation — 中华民族的民间文化
-4. (**O**) give you a false picture — 给你错误的印象 *（订正：非 G）*
+4. (**O**) give you a false picture — 给你错误的印象
 5. (**L**) an official naming ceremony — 官方命名仪式
 6. (**D**) be less familiar with certain table manners — 对某些餐桌礼仪不太熟悉
 7. (**K**) celebrate one's birthday with a great meal — 用一顿丰富的大餐庆祝生日
@@ -237,7 +225,28 @@ So "Cultural Heritage Day" will be a welcome **10** to educate a wide public on 
 7. **A. as well as**：列举 `schools, government offices` 与 `the general public` 的并列关系，意为“以及”。
 8. **D. followed**：`be followed by...` 意为“接着是……”，此处用过去分词作后置定语，表示信息丰富的报告之后紧跟着更长的问答与讨论环节。
 9. **C. belongs**：`belong to` 意为“属于”，指人们常以为保护文化遗产的责任只属于政府。
-10. **C. opportunity** *（订正：非 B. matter）*：`a welcome opportunity to do sth.` 为常用搭配，指“一个值得欢迎的（向广大公众宣传世界遗产保护的）契机 / 良机”。
+10. **C. opportunity**：`a welcome opportunity to do sth.` 为常用搭配，指“一个值得欢迎的（向广大公众宣传世界遗产保护的）契机 / 良机”。
+
+#### 拓展辨析：`chance` vs. `opportunity`
+
+完形填空第 10 题中 `opportunity` 与 `chance` 同时出现在选项里，两者中文都常译作“机会”，但在语义侧重、语体色彩和搭配上差异很明显：
+
+| 维度 | `chance` | `opportunity` |
+| --- | --- | --- |
+| **核心含义** | 侧重**偶然性、随机性、可能性**（luck / probability） | 侧重**有利条件、难得时机**（favorable situation） |
+| **语体色彩** | 日常、口语化，中性偏随性 | 正式、书面化，积极偏褒义 |
+| **可控性** | 往往是碰运气、可遇不可求，甚至可指坏事发生的概率 | 通常是可主动把握、加以利用的积极契机 |
+| **常见搭配** | `by chance`（偶然）、`take a chance`（碰运气 / 冒险）、`a slim / 50% chance`（微小的 / 50% 的可能性）、`stand a chance`（有胜算） | `seize / grab / take an opportunity`（抓住机会）、`a golden / rare / welcome opportunity`（黄金 / 难得 / 值得欢迎的契机）、`career / educational opportunity`（职业 / 教育机会） |
+
+**回到本题语境：**
+
+> So "Cultural Heritage Day" will be a welcome **opportunity** to educate a wide public on world heritage protection.
+
+“文化遗产日”是一个**专门设立的、值得积极把握的公共教育契机**，而不是“碰运气”或“随机事件”；再加上 `welcome` 修饰和说明文/议论文的正式语体，`opportunity` 比 `chance` 准确得多。
+
+**快速记忆：**
+- 谈**概率、运气、偶然**（或可能发生坏事，如 *a chance of rain / failure*）→ 用 **`chance`**
+- 谈**平台、契机、值得抓住的正向时机** → 用 **`opportunity`**
 
 ---
 
@@ -267,7 +276,7 @@ China has a large number of global cultural heritage (遗产) sites **4.** \_\_\
 The Sanxingdui Ruins site in Sichuan province, **8.** \_\_\_\_\_\_\_\_ (consider) as one of the greatest findings of mankind in the 20th century, has continued to amaze the world. Since May, 2001, more than 500 cultural relics **9.** \_\_\_\_\_\_\_\_ (find) at the site, including bronze ware (青铜器), gold and bronze masks and so on. Among them, a gold mask is catching the world's attention. It's 37.2 cm wide, 16.5 cm high and **10.** \_\_\_\_\_\_\_\_ (weigh) about 100 grams, which is strong proof of the existence of ancient Shu state.
 
 - **8. considered**：过去分词作后置定语，修饰 `The Sanxingdui Ruins site`，表示“被认为是……”。
-- **9. have been found** *（订正：非 have found）*：时间状语 `Since May, 2001` 提示用现在完成时；主语 `more than 500 cultural relics` 为复数且与 `find` 为被动关系。
+- **9. have been found**：时间状语 `Since May, 2001` 提示用现在完成时；主语 `more than 500 cultural relics` 为复数且与 `find` 为被动关系。
 - **10. weighs**：与前文的 `is` 并列作谓语，主语 `It` 为第三人称单数，一般现在时陈述客观属性。
 
 ---
