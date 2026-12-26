@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 340" width="880" height="340" role="img" aria-labelledby="title desc">
+  <title id="title">Cofactor Mechanism: Apoenzyme + Mg²⁺ Cofactor → Active Holoenzyme</title>
+  <desc id="desc">Diagram showing an inactive apoenzyme combining with a magnesium ion cofactor to form a catalytically active holoenzyme capable of binding substrate, plus the distinction between inorganic metal cofactors and organic coenzymes.</desc>
+  <style>
+    .bg { fill: #ffffff; stroke: #cbd5e1; }
+    .panel { fill: #f8fafc; stroke: #e2e8f0; }
+    .summary { fill: #f1f5f9; stroke: #cbd5e1; }
+    .enz-inactive { fill: #e2e8f0; stroke: #64748b; }
+    .enz-active { fill: #dbeafe; stroke: #2563eb; }
+    .cofactor { fill: #f59e0b; stroke: #d97706; }
+    .substrate { fill: #10b981; stroke: #047857; }
+    .title { fill: #0f172a; font-family: "Helvetica Neue", "Noto Sans SC", Arial, sans-serif; font-size: 18px; font-weight: 700; }
+    .subtitle { fill: #475569; font-family: "Helvetica Neue", "Noto Sans SC", Arial, sans-serif; font-size: 12.5px; }
+    .label { fill: #0f172a; font-family: "Helvetica Neue", "Noto Sans SC", Arial, sans-serif; font-size: 13.5px; font-weight: 700; }
+    .small { fill: #475569; font-family: "Helvetica Neue", "Noto Sans SC", Arial, sans-serif; font-size: 12px; }
+    .white-txt { fill: #ffffff; font-family: "Helvetica Neue", Arial, sans-serif; font-size: 13px; font-weight: 700; }
+    .op { fill: #334155; font-family: "Helvetica Neue", Arial, sans-serif; font-size: 26px; font-weight: 700; }
+    .arrow { stroke: #2563eb; fill: none; }
+
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #0f172a; stroke: #334155; }
+      .panel { fill: #1e293b; stroke: #334155; }
+      .summary { fill: #1e293b; stroke: #334155; }
+      .enz-inactive { fill: #334155; stroke: #94a3b8; }
+      .enz-active { fill: #172554; stroke: #60a5fa; }
+      .title { fill: #f1f5f9; }
+      .subtitle { fill: #94a3b8; }
+      .label { fill: #f8fafc; }
+      .small { fill: #cbd5e1; }
+      .op { fill: #cbd5e1; }
+      .arrow { stroke: #60a5fa; }
+    }
+  </style>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0 1 L9 5 L0 9 Z" fill="#2563eb"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="12" y="12" width="856" height="316" rx="16" stroke-width="1.5"/>
+  <text class="title" x="34" y="44">术语图解：Cofactor（辅因子）如何激活酶？</text>
+  <text class="subtitle" x="34" y="66">单纯的蛋白部分（脱辅基酶）活性中心不完整；结合 Mg²⁺ 等辅因子后形成全酶，才能结合底物催化反应</text>
+
+  <!-- Step 1: Apoenzyme -->
+  <rect class="panel" x="34" y="84" width="214" height="172" rx="12" stroke-width="1"/>
+  <path class="enz-inactive" d="M74 128 C74 106, 206 106, 206 128 L206 184 C206 206, 74 206, 74 184 L74 168 L114 168 L114 148 L74 148 Z" stroke-width="2"/>
+  <text class="label" x="148" y="162" text-anchor="middle">Apoenzyme</text>
+  <text class="small" x="141" y="226" text-anchor="middle">脱辅基酶（无活性）</text>
+  <text class="small" x="141" y="244" text-anchor="middle">活性位点缺口不完整</text>
+
+  <text class="op" x="266" y="176" text-anchor="middle">+</text>
+
+  <!-- Step 2: Cofactor Mg2+ -->
+  <rect class="panel" x="284" y="84" width="136" height="172" rx="12" stroke-width="1"/>
+  <circle class="cofactor" cx="352" cy="158" r="26" stroke-width="2"/>
+  <text class="white-txt" x="352" y="163" text-anchor="middle">Mg²⁺</text>
+  <text class="label" x="352" y="222" text-anchor="middle">Cofactor</text>
+  <text class="small" x="352" y="242" text-anchor="middle">无机金属辅因子</text>
+
+  <line class="arrow" x1="430" y1="168" x2="466" y2="168" stroke-width="2.6" marker-end="url(#arr)"/>
+
+  <!-- Step 3: Holoenzyme + Substrate -->
+  <rect class="panel" x="476" y="84" width="370" height="172" rx="12" stroke-width="1"/>
+  <!-- Active Enzyme -->
+  <path class="enz-active" d="M548 128 C548 106, 704 106, 704 128 L704 184 C704 206, 548 206, 548 184 L548 172 L588 172 L588 144 L548 144 Z" stroke-width="2"/>
+  <!-- Mg2+ seated in pocket -->
+  <circle class="cofactor" cx="566" cy="158" r="14" stroke-width="1.6"/>
+  <text class="white-txt" x="566" y="162" text-anchor="middle" font-size="10">Mg²⁺</text>
+  <!-- Substrate fitting in -->
+  <polygon class="substrate" points="502,140 546,144 546,172 502,176" stroke-width="1.8"/>
+  <text class="white-txt" x="523" y="162" text-anchor="middle" font-size="11">ATP</text>
+  <text class="label" x="646" y="162" text-anchor="middle">Holoenzyme</text>
+
+  <!-- Right callout inside panel 3 -->
+  <text class="label" x="774" y="144" text-anchor="middle">活性全酶</text>
+  <text class="small" x="774" y="166" text-anchor="middle">Mg²⁺ 稳定 ATP</text>
+  <text class="small" x="774" y="184" text-anchor="middle">磷酸基团负电荷</text>
+  <text class="small" x="661" y="226" text-anchor="middle">完整活性中心结合底物（如 Mg-ATP 复合物）</text>
+  <text class="small" x="661" y="244" text-anchor="middle">人体内超过 300 种酶促反应依赖 Mg²⁺ 作为辅因子</text>
+
+  <!-- Bottom comparison -->
+  <rect class="summary" x="34" y="270" width="812" height="44" rx="10" stroke-width="1"/>
+  <text class="small" x="440" y="297" text-anchor="middle">概念区分：Cofactor（辅因子）= 无机金属离子（如 Mg²⁺、Zn²⁺、Fe²⁺） + 有机小分子 Coenzyme（辅酶，如 NAD⁺、FAD、辅酶 A）</text>
+</svg>

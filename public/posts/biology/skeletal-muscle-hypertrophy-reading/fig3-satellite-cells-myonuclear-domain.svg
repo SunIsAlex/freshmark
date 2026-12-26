@@ -1,0 +1,145 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 470" width="920" height="470" role="img" aria-labelledby="title desc">
+  <title id="title">Figure 3. Satellite Cells (SCs), the Myogenic Program, and Myonuclear Domain Theory</title>
+  <desc id="desc">Four-stage schematic illustrating resting myofibers, loading-induced satellite cell activation, differentiation and fusion leading to myonuclear accretion, and fiber hypertrophy with epigenetic muscle memory.</desc>
+  <style>
+    .card { fill: #ffffff; stroke: #cbd5e1; }
+    .stage { fill: #f8fafc; stroke: #cbd5e1; }
+    .fiber { fill: #fee2e2; stroke: #ef4444; }
+    .basal { stroke: #64748b; fill: none; }
+    .domain { fill: none; stroke: #94a3b8; }
+    .nuc-old { fill: #2563eb; stroke: #1d4ed8; }
+    .nuc-new { fill: #059669; stroke: #047857; }
+    .sc-cell { fill: #f59e0b; stroke: #d97706; }
+    .ecm-cell { fill: #e0e7ff; stroke: #6366f1; }
+    .summary-bg { fill: #f1f5f9; stroke: #cbd5e1; }
+    .title { fill: #0f172a; font-family: "Noto Sans SC", "Segoe UI", Arial, sans-serif; font-size: 19px; font-weight: 700; }
+    .subtitle { fill: #475569; font-family: "Noto Sans SC", "Segoe UI", Arial, sans-serif; font-size: 13px; }
+    .stage-title { fill: #0f172a; font-family: "Noto Sans SC", "Segoe UI", Arial, sans-serif; font-size: 14px; font-weight: 700; }
+    .small { fill: #475569; font-family: "Noto Sans SC", "Segoe UI", Arial, sans-serif; font-size: 11.5px; }
+    .arrow { stroke: #2563eb; fill: none; }
+    .green-arrow { stroke: #059669; fill: none; }
+    .purple-tag { fill: #f3e8ff; stroke: #a855f7; }
+    .purple-txt { fill: #7e22ce; font-family: "Noto Sans SC", "Segoe UI", Arial, sans-serif; font-size: 11.5px; font-weight: 600; }
+    .green-txt { fill: #047857; font-family: "Noto Sans SC", "Segoe UI", Arial, sans-serif; font-size: 11.5px; font-weight: 600; }
+    .amber-txt { fill: #b45309; font-family: "Noto Sans SC", "Segoe UI", Arial, sans-serif; font-size: 11.5px; font-weight: 600; }
+
+    @media (prefers-color-scheme: dark) {
+      .card { fill: #0f172a; stroke: #334155; }
+      .stage { fill: #1e293b; stroke: #334155; }
+      .fiber { fill: #450a0a; stroke: #f87171; }
+      .basal { stroke: #94a3b8; }
+      .domain { stroke: #cbd5e1; }
+      .nuc-old { fill: #3b82f6; stroke: #93c5fd; }
+      .nuc-new { fill: #10b981; stroke: #6ee7b7; }
+      .sc-cell { fill: #fbbf24; stroke: #f59e0b; }
+      .ecm-cell { fill: #312e81; stroke: #818cf8; }
+      .summary-bg { fill: #1e293b; stroke: #334155; }
+      .title { fill: #f1f5f9; }
+      .subtitle { fill: #94a3b8; }
+      .stage-title { fill: #f8fafc; }
+      .small { fill: #cbd5e1; }
+      .arrow { stroke: #60a5fa; }
+      .green-arrow { stroke: #34d399; }
+      .purple-tag { fill: #3b0764; stroke: #c084fc; }
+      .purple-txt { fill: #d8b4fe; }
+      .green-txt { fill: #6ee7b7; }
+      .amber-txt { fill: #fcd34d; }
+    }
+  </style>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1 L9 5 L0 9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="garr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1 L9 5 L0 9 z" fill="#059669"/>
+    </marker>
+  </defs>
+
+  <!-- Outer card -->
+  <rect class="card" x="12" y="12" width="896" height="446" rx="16" stroke-width="1.5"/>
+  <text class="title" x="36" y="45">Figure 3. Satellite Cells (SCs), the Myogenic Program, and Myonuclear Domain Theory</text>
+  <text class="subtitle" x="36" y="68">Post-mitotic myofibers recruit new nuclei from SCs when fiber growth approaches transcriptional capacity ceilings.</text>
+
+  <!-- STAGE 1 -->
+  <rect class="stage" x="36" y="88" width="406" height="146" rx="12" stroke-width="1"/>
+  <text class="stage-title" x="54" y="114">1. Resting Post-Mitotic Myofiber</text>
+  <!-- Basal lamina -->
+  <rect class="basal" x="62" y="132" width="354" height="54" rx="22" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <!-- Sarcolemma / fiber -->
+  <rect class="fiber" x="70" y="140" width="338" height="38" rx="16" stroke-width="1.8"/>
+  <!-- Myonuclear domains -->
+  <ellipse class="domain" cx="164" cy="159" rx="54" ry="15" stroke-width="1.2" stroke-dasharray="3 3"/>
+  <ellipse class="domain" cx="304" cy="159" rx="54" ry="15" stroke-width="1.2" stroke-dasharray="3 3"/>
+  <!-- Resident myonuclei -->
+  <ellipse class="nuc-old" cx="164" cy="159" rx="11" ry="6" stroke-width="1.2"/>
+  <ellipse class="nuc-old" cx="304" cy="159" rx="11" ry="6" stroke-width="1.2"/>
+  <!-- Quiescent SCs between basal lamina & sarcolemma -->
+  <ellipse class="sc-cell" cx="234" cy="136" rx="10" ry="5" stroke-width="1.2"/>
+  <text class="amber-txt" x="234" y="126" text-anchor="middle">Quiescent SC</text>
+  <text class="small" x="239" y="206" text-anchor="middle">Each myonucleus governs a finite myonuclear domain</text>
+  <text class="small" x="239" y="222" text-anchor="middle">(SCs reside between basal lamina and sarcolemma)</text>
+
+  <!-- Arrow 1 -> 2 -->
+  <line class="arrow" x1="444" y1="161" x2="472" y2="161" stroke-width="2.4" marker-end="url(#arr)"/>
+
+  <!-- STAGE 2 -->
+  <rect class="stage" x="478" y="88" width="406" height="146" rx="12" stroke-width="1"/>
+  <text class="stage-title" x="496" y="114">2. Mechanical Loading &amp; SC Activation</text>
+  <rect class="basal" x="504" y="130" width="354" height="62" rx="24" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <rect class="fiber" x="512" y="138" width="338" height="46" rx="18" stroke-width="1.8"/>
+  <!-- Stretched domains -->
+  <ellipse class="domain" cx="606" cy="161" rx="68" ry="18" stroke-width="1.2" stroke-dasharray="3 3"/>
+  <ellipse class="domain" cx="754" cy="161" rx="68" ry="18" stroke-width="1.2" stroke-dasharray="3 3"/>
+  <ellipse class="nuc-old" cx="606" cy="161" rx="11" ry="6" stroke-width="1.2"/>
+  <ellipse class="nuc-old" cx="754" cy="161" rx="11" ry="6" stroke-width="1.2"/>
+  <!-- Proliferating SCs -->
+  <ellipse class="sc-cell" cx="668" cy="134" rx="10" ry="5.5" stroke-width="1.2"/>
+  <ellipse class="sc-cell" cx="694" cy="134" rx="10" ry="5.5" stroke-width="1.2"/>
+  <text class="amber-txt" x="681" y="124" text-anchor="middle">SC Proliferation</text>
+  <text class="small" x="681" y="208" text-anchor="middle">RET increases fiber volume toward transcriptional ceiling;</text>
+  <text class="small" x="681" y="224" text-anchor="middle">mechanical stretch / damage activates quiescent SCs</text>
+
+  <!-- Arrow 2 -> 3 (down/left) -->
+  <path class="arrow" d="M681 234 V241 H239 V248" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- STAGE 3 -->
+  <rect class="stage" x="36" y="252" width="406" height="142" rx="12" stroke-width="1"/>
+  <text class="stage-title" x="54" y="276">3. Differentiation, Fusion &amp; ECM Cross-Talk</text>
+  <rect class="basal" x="62" y="300" width="320" height="58" rx="22" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <rect class="fiber" x="70" y="308" width="304" height="42" rx="16" stroke-width="1.8"/>
+  <ellipse class="nuc-old" cx="142" cy="329" rx="11" ry="6" stroke-width="1.2"/>
+  <ellipse class="nuc-old" cx="302" cy="329" rx="11" ry="6" stroke-width="1.2"/>
+  <!-- Donated nucleus fusing in -->
+  <ellipse class="nuc-new" cx="222" cy="320" rx="11" ry="6" stroke-width="1.5"/>
+  <line class="green-arrow" x1="222" y1="298" x2="222" y2="311" stroke-width="2" marker-end="url(#garr)"/>
+  <text class="green-txt" x="222" y="294" text-anchor="middle">Myonuclear Accretion</text>
+  <!-- ECM interaction -->
+  <circle class="ecm-cell" cx="410" cy="329" r="10" stroke-width="1.3"/>
+  <line class="arrow" x1="382" y1="329" x2="397" y2="329" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text class="small" x="410" y="313" text-anchor="middle">ECM</text>
+  <text class="small" x="239" y="373" text-anchor="middle">SCs fuse to donate nuclei (myogenic program)</text>
+  <text class="small" x="239" y="388" text-anchor="middle">and interact with cells regulating ECM deposition</text>
+
+  <!-- Arrow 3 -> 4 -->
+  <line class="arrow" x1="444" y1="323" x2="472" y2="323" stroke-width="2.4" marker-end="url(#arr)"/>
+
+  <!-- STAGE 4 -->
+  <rect class="stage" x="478" y="252" width="406" height="142" rx="12" stroke-width="1"/>
+  <text class="stage-title" x="496" y="278">4. Hypertrophied Fiber &amp; Epigenetic Memory</text>
+  <rect class="basal" x="504" y="290" width="354" height="68" rx="26" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <rect class="fiber" x="512" y="296" width="338" height="56" rx="22" stroke-width="2"/>
+  <!-- 3 restored domains -->
+  <ellipse class="domain" cx="582" cy="324" rx="46" ry="18" stroke-width="1.2" stroke-dasharray="3 3"/>
+  <ellipse class="domain" cx="681" cy="324" rx="46" ry="18" stroke-width="1.2" stroke-dasharray="3 3"/>
+  <ellipse class="domain" cx="780" cy="324" rx="46" ry="18" stroke-width="1.2" stroke-dasharray="3 3"/>
+  <ellipse class="nuc-old" cx="582" cy="324" rx="11" ry="6" stroke-width="1.2"/>
+  <ellipse class="nuc-new" cx="681" cy="324" rx="11" ry="6" stroke-width="1.5"/>
+  <ellipse class="nuc-old" cx="780" cy="324" rx="11" ry="6" stroke-width="1.2"/>
+  <!-- Epigenetic memory pill -->
+  <rect class="purple-tag" x="546" y="366" width="270" height="22" rx="6" stroke-width="1"/>
+  <text class="purple-txt" x="681" y="381" text-anchor="middle">↑ fCSA + Hypomethylation (Muscle "Memory")</text>
+
+  <!-- Bottom takeaway -->
+  <rect class="summary-bg" x="36" y="406" width="848" height="36" rx="8" stroke-width="1"/>
+  <text class="small" x="460" y="429" text-anchor="middle">Note: Existing resident myonuclei can also expand transcriptional capacity during early growth; sustained hypertrophy integrates both mechanisms.</text>
+</svg>

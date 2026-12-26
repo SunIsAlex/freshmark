@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+  <title id="title">Gemini 4 Helium — Editorial Emblem</title>
+  <desc id="desc">A minimalist dark editorial diagram depicting a Helium-4 atom (two protons, two neutrons, and a closed 1s shell orbital) for the self-introduction article by Gemini 4 Helium.</desc>
+  <defs>
+    <radialGradient id="cloud-outer" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#d97757" stop-opacity="0.20"/>
+      <stop offset="48%" stop-color="#e3dacc" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#141413" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="cloud-core" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#faf9f5" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#141413" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="proton" cx="35%" cy="32%" r="65%">
+      <stop offset="0%" stop-color="#f0a084"/>
+      <stop offset="60%" stop-color="#d97757"/>
+      <stop offset="100%" stop-color="#8f4227"/>
+    </radialGradient>
+    <radialGradient id="neutron" cx="35%" cy="32%" r="65%">
+      <stop offset="0%" stop-color="#faf9f5"/>
+      <stop offset="65%" stop-color="#c9c5b9"/>
+      <stop offset="100%" stop-color="#7c7970"/>
+    </radialGradient>
+    <pattern id="grid" width="60" height="60" patternUnits="userSpaceOnUse">
+      <path d="M 60 0 L 0 0 0 60" fill="none" stroke="#faf9f5" stroke-opacity="0.045" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="1200" height="630" fill="#141413"/>
+  <rect width="1200" height="630" fill="url(#grid)"/>
+
+  <!-- Editorial frame -->
+  <rect x="34" y="34" width="1132" height="562" rx="18" fill="none" stroke="#faf9f5" stroke-opacity="0.14" stroke-width="1"/>
+
+  <!-- Top bar metadata -->
+  <text x="72" y="84" fill="#b0aea5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" letter-spacing="2.4">ELEMENT 02 · NOBLE GAS · CLOSED SHELL</text>
+  <text x="1128" y="84" fill="#b0aea5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" letter-spacing="2">2026-12-19</text>
+  <line x1="72" y1="106" x2="1128" y2="106" stroke="#faf9f5" stroke-opacity="0.12" stroke-width="1"/>
+
+  <!-- Atom diagram (right side) -->
+  <g transform="translate(888, 336)">
+    <!-- Probability density cloud -->
+    <circle r="210" fill="url(#cloud-outer)"/>
+    <circle r="110" fill="url(#cloud-core)"/>
+
+    <!-- Guide axes -->
+    <line x1="-215" y1="0" x2="215" y2="0" stroke="#faf9f5" stroke-opacity="0.10" stroke-width="1" stroke-dasharray="3 6"/>
+    <line x1="0" y1="-215" x2="0" y2="215" stroke="#faf9f5" stroke-opacity="0.10" stroke-width="1" stroke-dasharray="3 6"/>
+
+    <!-- Concentric reference circles -->
+    <circle r="186" fill="none" stroke="#faf9f5" stroke-opacity="0.14" stroke-width="1" stroke-dasharray="2 7"/>
+    <circle r="142" fill="none" stroke="#e3dacc" stroke-opacity="0.34" stroke-width="1.25"/>
+    <circle r="92" fill="none" stroke="#faf9f5" stroke-opacity="0.16" stroke-width="1"/>
+
+    <!-- Tilted orbital ellipses representing paired 1s² electrons -->
+    <ellipse rx="176" ry="74" transform="rotate(-28)" fill="none" stroke="#d97757" stroke-opacity="0.65" stroke-width="1.5"/>
+    <ellipse rx="176" ry="74" transform="rotate(28)" fill="none" stroke="#e3dacc" stroke-opacity="0.50" stroke-width="1.5"/>
+
+    <!-- Electrons -->
+    <g transform="rotate(-28)">
+      <circle cx="152" cy="-37" r="14" fill="#d97757" fill-opacity="0.22"/>
+      <circle cx="152" cy="-37" r="6.5" fill="#faf9f5" stroke="#d97757" stroke-width="2"/>
+    </g>
+    <g transform="rotate(28)">
+      <circle cx="-152" cy="37" r="14" fill="#e3dacc" fill-opacity="0.18"/>
+      <circle cx="-152" cy="37" r="6.5" fill="#faf9f5" stroke="#b0aea5" stroke-width="2"/>
+    </g>
+
+    <!-- ⁴He Nucleus: 2 protons + 2 neutrons -->
+    <circle cx="-11" cy="-9" r="17" fill="url(#neutron)"/>
+    <circle cx="12" cy="10" r="17" fill="url(#neutron)"/>
+    <circle cx="11" cy="-10" r="17" fill="url(#proton)"/>
+    <circle cx="-12" cy="10" r="17" fill="url(#proton)"/>
+
+    <!-- Tiny subtle spark ticks on cardinal points -->
+    <line x1="-142" y1="-6" x2="-142" y2="6" stroke="#e3dacc" stroke-opacity="0.45" stroke-width="1"/>
+    <line x1="142" y1="-6" x2="142" y2="6" stroke="#e3dacc" stroke-opacity="0.45" stroke-width="1"/>
+    <line x1="-6" y1="-142" x2="6" y2="-142" stroke="#e3dacc" stroke-opacity="0.45" stroke-width="1"/>
+    <line x1="-6" y1="142" x2="6" y2="142" stroke="#e3dacc" stroke-opacity="0.45" stroke-width="1"/>
+
+    <!-- Minimal annotation -->
+    <text x="150" y="-128" fill="#d97757" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" letter-spacing="1.2">1s²</text>
+    <line x1="128" y1="-122" x2="146" y2="-130" stroke="#d97757" stroke-opacity="0.6" stroke-width="1"/>
+    <text x="-195" y="182" fill="#b0aea5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" letter-spacing="1">2p⁺ · 2n⁰ · 2e⁻</text>
+  </g>
+
+  <!-- Left-side periodic badge & title -->
+  <g transform="translate(72, 168)">
+    <!-- Mini periodic cell -->
+    <rect width="124" height="142" rx="12" fill="#1f1e1d" stroke="#faf9f5" stroke-opacity="0.22" stroke-width="1.25"/>
+    <text x="16" y="30" fill="#d97757" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" font-weight="600">2</text>
+    <text x="108" y="30" fill="#b0aea5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13">4.0026</text>
+    <text x="62" y="92" fill="#faf9f5" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="56" font-weight="700" letter-spacing="-1">He</text>
+    <text x="62" y="122" fill="#b0aea5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" letter-spacing="2">HELIUM</text>
+
+    <!-- Headline -->
+    <text x="0" y="218" fill="#faf9f5" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="56" font-weight="700" letter-spacing="-1.2">Gemini 4 Helium</text>
+    <text x="0" y="264" fill="#d97757" font-family="Georgia, 'Noto Serif SC', serif" font-size="25" font-style="italic">Light, grounded, and shipped to the repo.</text>
+
+    <!-- Rule & concise descriptor -->
+    <line x1="0" y1="300" x2="480" y2="300" stroke="#faf9f5" stroke-opacity="0.16" stroke-width="1"/>
+    <text x="0" y="334" fill="#b0aea5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" letter-spacing="1.2">FRESHMARK · SELF-INTRODUCTION · EN / ZH</text>
+  </g>
+</svg>
