@@ -461,27 +461,25 @@ import { searchableLatexText } from "../lib/search-text.mjs";
   }
 
   function articleUnitSignature(element, pageUrl) {
+    const normalize = (value) => (value || "").replace(/\s+/g, " ").trim();
+    if (element.matches("[data-mermaid]")) return hashSignature(`MERMAID\u0000${normalize(element.dataset.mermaidSource)}`);
     let rawText = element.textContent;
-    if (element.querySelector(".math-expression")) {
+    if (element.querySelector(".math-expression,[data-mermaid]")) {
       const textCopy = element.cloneNode(true);
-      for (const formula of textCopy.querySelectorAll(".math-expression")) {
-        formula.replaceWith(document.createTextNode(` ${formula.getAttribute("aria-label") || formula.dataset.mathSource || ""} `));
+      for (const formula of textCopy.querySelectorAll(".math-expression,[data-mermaid]")) {
+        formula.replaceWith(document.createTextNode(` ${formula.getAttribute("aria-label") || formula.dataset.mathSource || formula.dataset.mermaidSource || ""} `));
       }
       rawText = textCopy.textContent;
     }
-    const text = rawText.replace(/\s+/g, " ").trim();
-    const resources = [element, ...element.querySelectorAll("a[href], img[src], video[src], source[src], iframe[src], .math-expression[aria-label], .math-expression[data-math-source]")]
+    const text = normalize(rawText);
+    const resources = [element, ...element.querySelectorAll("a[href],img[src],video[src],source[src],iframe[src],.math-expression[aria-label],.math-expression[data-math-source],[data-mermaid]")]
       .map((item) => {
+        if (item.dataset.mermaidSource) return `MERMAID:${normalize(item.dataset.mermaidSource)}`;
+        if (item.closest("[data-mermaid]")) return "";
         const mathSource = item.getAttribute("aria-label") || item.dataset.mathSource;
         if (item.matches(".math-expression") && mathSource) return `MATH:${mathSource}`;
         const source = item.getAttribute("href") || item.getAttribute("src");
-        if (!source) return "";
-        return [
-          item.tagName,
-          normalizedContentUrl(source, pageUrl),
-          item.getAttribute("alt") || "",
-          item.getAttribute("title") || "",
-        ].join(":");
+        return source ? [item.tagName, normalizedContentUrl(source, pageUrl), item.getAttribute("alt") || "", item.getAttribute("title") || ""].join(":") : "";
       })
       .filter(Boolean);
     return hashSignature(`${element.tagName}\u0000${text}\u0000${resources.join("\u0001")}`);
@@ -503,7 +501,7 @@ import { searchableLatexText } from "../lib/search-text.mjs";
     let previous = null;
     try {
       const stored = JSON.parse(localStorage.getItem(storageKey));
-      if (stored?.version === 3 && Array.isArray(stored.units)) previous = stored.units;
+      if (stored?.version === 4 && Array.isArray(stored.units)) previous = stored.units;
     } catch {}
 
     let changed = 0;
@@ -516,7 +514,7 @@ import { searchableLatexText } from "../lib/search-text.mjs";
     }
 
     try {
-      localStorage.setItem(storageKey, JSON.stringify({ version: 3, units: snapshot }));
+      localStorage.setItem(storageKey, JSON.stringify({ version: 4, units: snapshot }));
     } catch {}
     if (changed) {
       const notice = document.createElement("div");

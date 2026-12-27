@@ -66,3 +66,13 @@ test("static build emits mermaid diagrams and lazy mermaid chunk", async () => {
   const chunks = await readdir(path.join(root, "public", "assets", "chunks"));
   assert.ok(chunks.some((file) => /^mermaid-[A-Z0-9]+\.js$/i.test(file)), "Expected lazy mermaid chunk in public/assets/chunks");
 });
+
+test("content diff hashes canonical data-mermaid-source instead of volatile rendered SVG text", async () => {
+  const app = await readFile(path.join(root, "theme", "app.js"), "utf8");
+  assert.match(app, /if \(element\.matches\("\[data-mermaid\]"\)\)/);
+  assert.match(app, /element\.dataset\.mermaidSource/);
+  assert.match(app, /formula\.dataset\.mermaidSource/);
+  assert.match(app, /MERMAID:\$/);
+  assert.match(app, /stored\?\.version === 4/);
+  assert.match(app, /version: 4, units: snapshot/);
+});
