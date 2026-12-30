@@ -880,9 +880,9 @@ test("service worker versions and persists generated resources", async () => {
   assert.doesNotMatch(worker, /\?v=/);
   assert.match(worker, /"navigate"===/);
   assert.match(worker, /navigationResponse/);
-  assert.match(build, /const navigationResponse=\(request,event\)=>\{const cached=caches\.match\(request\);const network=fetch\(request\)/);
-  assert.match(build, /event\.waitUntil\(cacheUpdate\)/);
-  assert.doesNotMatch(build, /const navigationResponse=.*fetch\(request\)\.then\(\(response\)=>cacheResponse\(request,response\)\)/);
+  assert.match(build, /const navigationResponse=async\(request\)=>\{try\{return await cacheResponse\(request,await fetch\(request,\{cache:"no-cache"\}\)\)\}/);
+  assert.match(build, /const networkFirst=async\(request\)=>\{try\{return await cacheResponse\(request,await fetch\(request,\{cache:"no-cache"\}\)\)\}/);
+  assert.doesNotMatch(build, /const navigationResponse=\(request,event\)=>\{const cached=caches\.match\(request\)/);
 });
 
 test("published posts retain raw Markdown and provide compact KaTeX SPA fragments", async () => {
