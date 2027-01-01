@@ -74,7 +74,7 @@ const BEATS = [
     subs: [
       [0.00, 0.20, "先看高考真题在这里埋下的三处核心字词考点："],
       [0.20, 0.46, "朱砂印词「籍」：本是名词账册，后接代词「之」，名词作动词，译为「登记造册」。"],
-      [0.46, 0.72, "石青虚词「以」：「以百玩之具」是介词「把」；「以轻舟追遗之」则是介词「用、凭」。"],
+      [0.46, 0.72, "石青虚词「以」：「以百玩之具」与「以轻舟追遗之」均为介词「用、拿」，真题中属同一用法。"],
       [0.72, 1.00, "高频陷阱「是近名也」：错项译成「得到好名声」，实则是「接近沽名钓誉」！"],
     ],
   },
@@ -155,8 +155,8 @@ const BEATS = [
     subs: [
       [0.00, 0.24, "进入真题实战！第(1)题：A籍=登记造册、B典=掌管、D仍=又/并且，全部正确。"],
       [0.24, 0.54, "唯有C项「预以为贺」错译成「参与」，应为「预先、提前」，果断锁定选 C！"],
-      [0.54, 0.78, "第(2)题虚词辨析：B组「所」均为所字结构，C组「何」均为「什么」，用法相同。"],
-      [0.78, 1.00, "A组「以」分别是把/用，D组「之」分别是主谓取独/补语「得」，两者用法不同！"],
+      [0.54, 0.76, "第(2)题虚词选不同：A组「以」均为介词「用、拿」，B组「所」、C组「何」均相同。"],
+      [0.76, 1.00, "唯有D组「彬之总师」是主谓取独助词，「上临哭之恸」的「之」是人称代词「他」，果断选 D！"],
     ],
   },
   {
@@ -1131,8 +1131,8 @@ const STAGE_HTML = `
       <div class="xs-st-body">
         <div class="xs-wood">
           <p class="xs-quote xs-quote-md">
-            彬始生周岁，父母<span class="xs-xu">以<sup>介:把</sup></span>百玩之具罗于席，左手持<span class="xs-zhuan">干戈<sup>兵器</sup></span>，右手持<span class="xs-zhuan">俎豆<sup>礼器</sup></span>，斯须取一印。<br/>
-            使吴越，致命<span class="xs-shi">讫<sup>完毕</sup></span>即还，<span class="xs-zhuan">私觌<sup>dí·私见</sup></span>之礼一无所受。吴越人<span class="xs-xu">以<sup>介:用</sup></span>轻舟追<span class="xs-shi">遗<sup>wèi·赠</sup></span>之，至于数四。彬曰：“吾终拒之，<span class="xs-xu">是近名也<sup>接近追名</sup></span>。”遂受而<span class="xs-shi">籍<sup>名→动:登记</sup></span>之衣柜，悉上送官。
+            彬始生周岁，父母<span class="xs-xu">以<sup>介:用/拿</sup></span>百玩之具罗于席，左手持<span class="xs-zhuan">干戈<sup>兵器</sup></span>，右手持<span class="xs-zhuan">俎豆<sup>礼器</sup></span>，斯须取一印。<br/>
+            使吴越，致命<span class="xs-shi">讫<sup>完毕</sup></span>即还，<span class="xs-zhuan">私觌<sup>dí·私见</sup></span>之礼一无所受。吴越人<span class="xs-xu">以<sup>介:用/拿</sup></span>轻舟追<span class="xs-shi">遗<sup>wèi·赠</sup></span>之，至于数四。彬曰：“吾终拒之，<span class="xs-xu">是近名也<sup>接近追名</sup></span>。”遂受而<span class="xs-shi">籍<sup>名→动:登记</sup></span>之衣柜，悉上送官。
           </p>
           <div class="xs-stack">
             <div class="xs-chip zhuan xs-rev" data-st="1" data-at="0.14"><strong>私觌（dí）</strong>：私下相见的赠礼。公事办毕即返，分毫不取。</div>
@@ -1160,9 +1160,9 @@ const STAGE_HTML = `
         <div class="xs-lex-card xs-rev" data-st="2" data-at="0.38" style="border-top:5px solid #185770;">
           <div class="xs-eyebrow" style="color:#185770;">【石青虚词括 · 真题(2)A】</div>
           <div class="xs-big-char" style="color:#185770;">以 <small style="background:#DDEEEF;">介词辨析</small></div>
-          <div class="xs-chip xu">① <strong>以</strong>百玩之具罗于席 → <strong>把、拿</strong>（对象）</div>
-          <div class="xs-chip xu">② <strong>以</strong>轻舟追遗之 → <strong>用、凭</strong>（工具）</div>
-          <p class="xs-lex-desc" style="margin-top:auto;">接物品译<strong>把</strong>，接舟车译<strong>用</strong> → 两句用法<strong>不同</strong>！</p>
+          <div class="xs-chip xu">① <strong>以</strong>百玩之具罗于席 → <strong>用、拿</strong>（摆放物品）</div>
+          <div class="xs-chip xu">② <strong>以</strong>轻舟追遗之 → <strong>用、拿</strong>（驾舟追赠）</div>
+          <p class="xs-lex-desc" style="margin-top:auto;">两句均作介词<strong>「用、拿」</strong>，真题(2)A 用法<strong>相同 ✓</strong>！</p>
         </div>
         <div class="xs-lex-card xs-rev" data-st="2" data-at="0.64" style="border-top:5px solid #1F684A;">
           <div class="xs-eyebrow" style="color:#8E2949;">【排雷笺 · 真题(3)B 答案】</div>
@@ -1264,7 +1264,7 @@ const STAGE_HTML = `
       <div class="xs-st-body">
         <div class="xs-wood">
           <p class="xs-quote">
-            咸平二年，被疾。上<span class="xs-shi">趣驾临问<sup>急乘辇探视</sup></span>，<span class="xs-shi">手为和药<sup>亲手调药</sup></span>，<span class="xs-xu">仍<sup>又·并且</sup></span>赐白金万两。六月薨，年六十九。上临<span class="xs-xu">哭之恸<sup>哭得极悲痛</sup></span>。
+            咸平二年，被疾。上<span class="xs-shi">趣驾临问<sup>急乘辇探视</sup></span>，<span class="xs-shi">手为和药<sup>亲手调药</sup></span>，<span class="xs-xu">仍<sup>又·并且</sup></span>赐白金万两。六月薨，年六十九。上临哭<span class="xs-xu">之<sup>代词:他(曹彬)</sup></span>恸。
           </p>
           <div class="xs-stack">
             <div class="xs-chip trap xs-rev" data-st="7" data-at="0.22"><strong>✕ 脑补误区</strong>：凭“杯酒释兵权”印象，误选“宋太祖对曹彬心存戒备、有所防范”！</div>
@@ -1304,20 +1304,21 @@ const STAGE_HTML = `
 
         <div class="xs-exam-box">
           <div class="xs-exam-head">
-            <div class="xs-exam-title">第(2)题：虚词意义与用法辨析（3分）</div>
-            <span class="xs-ans-stamp bamboo xs-rev" data-st="8" data-at="0.80">精准区分</span>
+            <div class="xs-exam-title">第(2)题：虚词意义用法不相同的一项（3分）</div>
+            <span class="xs-ans-stamp xs-rev" data-st="8" data-at="0.80">答案：D</span>
           </div>
-          <div class="xs-opt xs-rev" data-st="8" data-at="0.72">
-            <span><strong>A. 以</strong>：<strong>以</strong>百玩之具（把） vs <strong>以</strong>轻舟（用、凭）</span><em class="xs-tag diff">不同</em>
+          <div class="xs-opt is-ok xs-rev" data-st="8" data-at="0.56">
+            <span><strong>A. 以</strong>：<strong>以</strong>百玩之具 / <strong>以</strong>轻舟（均作介词：用、拿）</span><em class="xs-tag ok">✓ 相同</em>
           </div>
-          <div class="xs-opt xs-rev" data-st="8" data-at="0.56">
-            <span><strong>B. 所</strong>：观其<strong>所</strong>取 vs 一无<strong>所</strong>受（所字结构）</span><em class="xs-tag same">相同</em>
+          <div class="xs-opt is-ok xs-rev" data-st="8" data-at="0.62">
+            <span><strong>B. 所</strong>：观其<strong>所</strong>取 / 一无<strong>所</strong>受（均为所字结构）</span><em class="xs-tag ok">✓ 相同</em>
           </div>
-          <div class="xs-opt xs-rev" data-st="8" data-at="0.64">
-            <span><strong>C. 何</strong>：汝<strong>何</strong>故疏我 vs 吾<strong>何</strong>功哉（疑问：什么）</span><em class="xs-tag same">相同</em>
+          <div class="xs-opt is-ok xs-rev" data-st="8" data-at="0.68">
+            <span><strong>C. 何</strong>：汝<strong>何</strong>故疏我 / 吾<strong>何</strong>功哉（疑问：什么）</span><em class="xs-tag ok">✓ 相同</em>
           </div>
-          <div class="xs-opt xs-rev" data-st="8" data-at="0.78">
-            <span><strong>D. 之</strong>：彬<strong>之</strong>总师（取独） vs 哭<strong>之</strong>恸（得）</span><em class="xs-tag diff">不同</em>
+          <div class="xs-opt is-wrong xs-rev" data-st="8" data-at="0.76">
+            <span><strong>D. 之</strong>：彬<strong>之</strong>总师也（助词：取独） vs 哭<strong>之</strong>恸（代词：他）<br/><strong style="color:#C53A27;">→ 助词 ≠ 代词（典出《论语》“子哭之恸”）</strong></span>
+            <em class="xs-tag err">✕ 选 D</em>
           </div>
         </div>
       </div>
@@ -1415,7 +1416,7 @@ const STAGE_HTML = `
         <div class="xs-exam-box" style="justify-content:center;">
           <div class="xs-exam-title" style="color:#C53A27;">【五道高考真题 · 终极答案速览】</div>
           <div class="xs-chip ok"><strong>(1) 实词选错 → C</strong>：「预以为贺」之「预」= 预先、提前（≠ 罕预“参与”）。</div>
-          <div class="xs-chip xu"><strong>(2) 虚词辨析</strong>：「以」把/用（不同）；「之」取独/得（不同）；「所/何」相同。</div>
+          <div class="xs-chip xu"><strong>(2) 虚词选不同 → D</strong>：「彬之总师」（助词取独）≠「哭之恸」（代词：他）；A 项「以」均为介词“用/拿”。</div>
           <div class="xs-chip ok"><strong>(3) 文句选错 → B</strong>：「是近名也」= 接近沽名钓誉（≠ 得到好名声）。</div>
           <div class="xs-chip trap"><strong>(4) 文意选错 → D</strong>：“心存戒备、有所防范”属脱离文本过度脑补。</div>
           <div class="xs-chip zhuan"><strong>(5) 两处“笑”</strong>：潘美笑神预言成真；太祖笑心思被看破自我解嘲并赐钱。</div>
