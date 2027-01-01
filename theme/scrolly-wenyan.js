@@ -1094,6 +1094,9 @@ const STAGE_HTML = `
     </div>
   </div>
 
+  <!-- Portrait Mobile Sub-Pane Switcher (hidden on desktop) -->
+  <div class="xs-pane-bar" data-xs-panes></div>
+
   <!-- Strictly Upright 0° Responsive Slide Deck -->
   <div class="xs-deck" data-xs-deck>
 
@@ -1498,6 +1501,54 @@ export function mountXuanScrolly(host) {
   const playBtn = host.querySelector("[data-xs-play]");
   const fsBtn = host.querySelector("[data-xs-fs]");
   const chaptersWrap = host.querySelector("[data-xs-chapters]");
+  const paneBar = host.querySelector("[data-xs-panes]");
+
+  const PANE_DEFS = {
+    0: { splits: [0.46], labels: ["① 原文与考点", "② 火柴人剧场"] },
+    1: { splits: [0.46], labels: ["① 原文与字词", "② 追舟剧场"] },
+    2: { splits: [0.34, 0.67], labels: ["① 籍·名作动", "② 以·用/拿", "③ 是近名也"] },
+    3: { splits: [0.46], labels: ["① 原文与伏笔", "② 官场剧场"] },
+    4: { splits: [0.46], labels: ["① 原文与仁心", "② 金陵剧场"] },
+    5: { splits: [0.46], labels: ["① 原文与陷阱", "② 两笑剧场"] },
+    6: { splits: [0.46], labels: ["① 知人论世", "② 御将天平"] },
+    7: { splits: [0.46], labels: ["① 晚年铁证", "② 排雷剧场"] },
+    8: { splits: [0.50], labels: ["① 第(1)题·实词", "② 第(2)题·虚词"] },
+    9: { splits: [0.50], labels: ["① 第(3)题·文句", "② 第(4)题·文意"] },
+    10: { splits: [0.50], labels: ["① 第一笑·潘美", "② 第二笑·太祖"] },
+    11: { splits: [0.50], labels: ["① 五题答案", "② 三阶心法"] },
+  };
+  let renderedPaneStation = -1;
+  let lastCenteredIdx = -1;
+
+  function computePaneIdx(stIdx, localP) {
+    const def = PANE_DEFS[stIdx];
+    if (!def) return 0;
+    let idx = 0;
+    for (const s of def.splits) {
+      if (localP >= s) idx += 1;
+    }
+    return idx;
+  }
+
+  function syncPaneBar(stIdx, paneIdx) {
+    const def = PANE_DEFS[stIdx];
+    if (!def) return;
+    if (renderedPaneStation !== stIdx) {
+      renderedPaneStation = stIdx;
+      paneBar.innerHTML = "";
+      def.labels.forEach((lbl, idx) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "xs-pane-btn";
+        b.textContent = lbl;
+        b.dataset.paneTarget = String(idx);
+        paneBar.appendChild(b);
+      });
+    }
+    Array.from(paneBar.children).forEach((b, idx) => {
+      b.classList.toggle("is-active", idx === paneIdx);
+    });
+  }
 
   const stationEls = BEATS.map((_, idx) => host.querySelector(`[data-xs-st="${idx}"]`));
 
@@ -1541,6 +1592,7 @@ export function mountXuanScrolly(host) {
     const rect = sticky.getBoundingClientRect();
     stageW = Math.max(280, rect.width);
     stageH = Math.max(380, rect.height);
+    sticky.dataset.xsMobile = stageW < 820 ? "1" : "0";
     dpr = Math.min(2, window.devicePixelRatio || 1);
     bgCanvas.width = Math.round(stageW * dpr);
     bgCanvas.height = Math.round(stageH * dpr);
@@ -1653,6 +1705,15 @@ export function mountXuanScrolly(host) {
       }
     }
 
+    const isMobile = stageW < 820;
+    const paneIdx = isMobile ? computePaneIdx(activeSt, tl.localP) : 0;
+    if (isMobile) {
+      syncPaneBar(activeSt, paneIdx);
+    }
+    if (stationEls[activeSt]) {
+      stationEls[activeSt].dataset.pane = String(paneIdx);
+    }
+
     actEl.textContent = tl.beat.act;
     stepEl.textContent = `${activeSt + 1} / ${BEATS.length}`;
     pctEl.textContent = `${Math.round(progress01 * 100)}%`;
@@ -1661,6 +1722,14 @@ export function mountXuanScrolly(host) {
     chapterBtns.forEach((btn, idx) => {
       btn.classList.toggle("is-active", idx === tl.activeIdx);
     });
+    if (lastCenteredIdx !== tl.activeIdx) {
+      lastCenteredIdx = tl.activeIdx;
+      const activeBtn = chapterBtns[tl.activeIdx];
+      if (activeBtn && chaptersWrap.scrollWidth > chaptersWrap.clientWidth) {
+        const targetLeft = activeBtn.offsetLeft - (chaptersWrap.clientWidth - activeBtn.offsetWidth) * 0.5;
+        chaptersWrap.scrollLeft = Math.max(0, targetLeft);
+      }
+    }
 
     for (const el of revealItems) {
       const st = Number(el.dataset.st);
@@ -1675,7 +1744,10 @@ export function mountXuanScrolly(host) {
       if (i !== activeSt && !(isTransitioning && i === prevSt)) continue;
       const entry = stageCanvases[i];
       if (!entry) continue;
-      const sp = i === activeSt ? tl.localP : 0.9;
+      // On mobile portrait, play the full stick-figure drama across Pane 1 (localP 0.46..1.0)!
+      const sp = i === activeSt
+        ? (isMobile && i !== 2 ? clamp((tl.localP - 0.46) / 0.54, 0.06, 1) : tl.localP)
+        : 0.9;
       entry.ctx.save();
       entry.ctx.setTransform(2, 0, 0, 2, 0, 0);
       STAGES[i](entry.ctx, entry.lw, entry.lh, sp, tSec);
@@ -1811,6 +1883,21 @@ export function mountXuanScrolly(host) {
     const idx = Number(btn.dataset.idx || 0);
     const b = BEATS[idx] || BEATS[0];
     const targetSec = b.start + (idx === 0 ? 0.5 : 2.6);
+    jumpToProgress(targetSec / TOTAL_DUR, true);
+  }, { signal });
+
+  paneBar.addEventListener("click", (e) => {
+    const btn = e.target.closest(".xs-pane-btn");
+    if (!btn) return;
+    setAutoPlay(false);
+    const targetPane = Number(btn.dataset.paneTarget || 0);
+    const curSec = clamp(smoothP, 0, 1) * (TOTAL_DUR - 0.02);
+    const tl = computeTimeline(curSec);
+    const b = tl.beat;
+    const def = PANE_DEFS[b.station];
+    if (!def) return;
+    const startFrac = targetPane === 0 ? 0.14 : (def.splits[targetPane - 1] + 0.08);
+    const targetSec = b.start + (b.end - b.start) * clamp(startFrac, 0.05, 0.94);
     jumpToProgress(targetSec / TOTAL_DUR, true);
   }, { signal });
 
