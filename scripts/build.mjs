@@ -10,8 +10,9 @@ import { BuildWorkerPool } from "../lib/build-worker-pool.mjs";
 import { defaultLocale, interpolate, locales, localizedPath } from "../lib/i18n.mjs";
 import { parseFrontmatter, renderSummary, searchTextFromMarkdown, summaryFromBody } from "../lib/markdown.mjs";
 import { enhanceResponsiveImages } from "../lib/responsive-images.mjs";
-import { buildLocaleMapPayload, loadKnowledgeGraph, relatedPostsFor } from "../lib/knowledge-graph.mjs";
-import { applyKeywordLinks, loadKeywordIndex } from "../lib/keyword-links.mjs";
+import { buildContentIndexes, extractInternalPostLinks } from "../lib/content-index.mjs";
+import { buildLocaleMapPayload, relatedPostsFor } from "../lib/knowledge-graph.mjs";
+import { applyKeywordLinks, linkableTextFromMarkdown } from "../lib/keyword-links.mjs";
 import { subjectLabel } from "../lib/subjects.mjs";
 import {
   commentsAuthEnabled as resolveCommentsAuthEnabled,
@@ -25,8 +26,6 @@ const root = fileURLToPath(new URL("../", import.meta.url));
 const contentDir = path.join(root, "content", "posts");
 const themeDir = path.join(root, "theme");
 const outputDir = path.join(root, "public");
-const knowledgeGraphPath = path.join(root, "data", "knowledge-graph.json");
-const keywordIndexPath = path.join(root, "data", "keyword-index.json");
 const imageCacheDir = path.resolve(process.env.FRESHMARK_IMAGE_CACHE_DIR || path.join(root, ".freshmark-cache", "images"));
 const buildArgs = process.argv.slice(2);
 const optionValue = (name) => {
@@ -147,11 +146,18 @@ async function loadPosts(renderOnlySource = "") {
     const words = body.replace(/[#*`>\[\]()_-]/g, " ").split(/\s+/).filter(Boolean).length;
     const relativeSlug = sourceFile.slice(0, -suffix.length).replace(/(^|\/)index$/, "");
     const summary = data.summary || data.description || summaryFromBody(body);
+    const headingsText = headings.length
+      ? headings.map((h) => h.text).join(" ")
+      : [...body.matchAll(/^#{1,6}\s+(.+)$/gm)].map((m) => m[1]).join(" ");
+    const explicitTerms = Array.isArray(data.terms) ? data.terms : (Array.isArray(data.aliases) ? data.aliases : []);
     return {
       slug: relativeSlug, sourceFile, locale, translationKey: data.translationKey || relativeSlug, alternate: data.alternate || "", title: data.title, date, summary,
-      tags: Array.isArray(data.tags) ? data.tags : [], categories: Array.isArray(data.categories) ? data.categories : [], featured: data.featured === true,
+      tags: Array.isArray(data.tags) ? data.tags : [], categories: Array.isArray(data.categories) ? data.categories : [], terms: explicitTerms, role: data.role || "", featured: data.featured === true,
       readingTime: Math.max(1, Math.ceil(words / 220)), html, headings, spaHtml, spaHeadings,
+      headingsText,
       searchText: searchTextFromMarkdown(body),
+      linkableText: linkableTextFromMarkdown(body),
+      internalLinks: extractInternalPostLinks(body),
     };
   }));
   const posts = loadedPosts.filter(Boolean);
@@ -542,8 +548,7 @@ const incrementalBuild = Boolean(requestedPostSource)
 if (requestedPostSource && !incrementalBuild) console.log("Freshmark incremental build needs an existing public/ tree; running a full build.");
 const posts = await loadPosts(incrementalBuild ? requestedPostSource : "");
 if (!posts.length) throw new Error("No publishable Markdown posts found.");
-const knowledgeGraph = await loadKnowledgeGraph(knowledgeGraphPath);
-const keywordIndex = await loadKeywordIndex(keywordIndexPath);
+const { knowledgeGraph, keywordIndex } = buildContentIndexes(posts);
 const postsByLocaleMap = Object.fromEntries(
   Object.keys(locales).map((locale) => [
     locale,

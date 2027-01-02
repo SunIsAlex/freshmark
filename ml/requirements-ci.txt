@@ -1,2 +1,0 @@
-google-colab-cli>=0.8.0
-keyrings.alt>=5.0.0

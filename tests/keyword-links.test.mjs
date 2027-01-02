@@ -2,8 +2,7 @@ import assert from "node:assert/strict";
 import path from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
-import { applyKeywordLinks, loadKeywordIndex } from "../lib/keyword-links.mjs";
-import { linkableTextFromMarkdown } from "../scripts/export-ml-corpus.mjs";
+import { applyKeywordLinks, linkableTextFromMarkdown, loadKeywordIndex } from "../lib/keyword-links.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 
