@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 470" width="920" height="470" role="img" aria-labelledby="title desc">
+  <title id="title">Figure 1. Relationship Between Exogenous and Endogenous Variables in Skeletal Muscle Hypertrophy</title>
+  <desc id="desc">Schematic diagram showing that exogenous stimuli such as resistance exercise and dietary protein cannot induce skeletal muscle hypertrophy independently, but act through endogenous molecular mediators to produce variable hypertrophic responses.</desc>
+  <style>
+    .card { fill: #ffffff; stroke: #cbd5e1; }
+    .col-exo { fill: #eff6ff; stroke: #93c5fd; }
+    .col-endo { fill: #f0fdf4; stroke: #86efac; }
+    .col-out { fill: #faf5ff; stroke: #d8b4fe; }
+    .subbox { fill: #ffffff; stroke: #dbeafe; }
+    .pill { fill: #ffffff; stroke: #bbf7d0; }
+    .resp-low { fill: #f8fafc; stroke: #cbd5e1; }
+    .resp-high { fill: #f3e8ff; stroke: #a855f7; }
+    .summary-bg { fill: #f1f5f9; stroke: #cbd5e1; }
+    .title { fill: #0f172a; font-family: "Noto Sans SC", "Segoe UI", Arial, sans-serif; font-size: 19px; font-weight: 700; }
+    .subtitle { fill: #475569; font-family: "Noto Sans SC", "Segoe UI", Arial, sans-serif; font-size: 13px; }
+    .col-title { fill: #0f172a; font-family: "Noto Sans SC", "Segoe UI", Arial, sans-serif; font-size: 15px; font-weight: 700; }
+    .item-title { fill: #1e293b; font-family: "Noto Sans SC", "Segoe UI", Arial, sans-serif; font-size: 13px; font-weight: 700; }
+    .item-sub { fill: #475569; font-family: "Noto Sans SC", "Segoe UI", Arial, sans-serif; font-size: 11.5px; }
+    .blue-arrow { stroke: #2563eb; fill: none; }
+    .red-dash { stroke: #dc2626; fill: none; }
+    .red-txt { fill: #dc2626; font-family: "Noto Sans SC", "Segoe UI", Arial, sans-serif; font-size: 12px; font-weight: 600; }
+    .badge-bg { fill: #fee2e2; stroke: #dc2626; }
+    .blue-txt { fill: #1d4ed8; }
+    .green-txt { fill: #047857; }
+    .purple-txt { fill: #7e22ce; }
+
+    @media (prefers-color-scheme: dark) {
+      .card { fill: #0f172a; stroke: #334155; }
+      .col-exo { fill: #172554; stroke: #3b82f6; }
+      .col-endo { fill: #052e16; stroke: #22c55e; }
+      .col-out { fill: #2e1065; stroke: #a855f7; }
+      .subbox { fill: #1e293b; stroke: #3b82f6; }
+      .pill { fill: #1e293b; stroke: #22c55e; }
+      .resp-low { fill: #1e293b; stroke: #475569; }
+      .resp-high { fill: #3b0764; stroke: #c084fc; }
+      .summary-bg { fill: #1e293b; stroke: #334155; }
+      .title { fill: #f1f5f9; }
+      .subtitle { fill: #94a3b8; }
+      .col-title { fill: #f8fafc; }
+      .item-title { fill: #e2e8f0; }
+      .item-sub { fill: #cbd5e1; }
+      .blue-arrow { stroke: #60a5fa; }
+      .red-dash { stroke: #f87171; }
+      .red-txt { fill: #f87171; }
+      .badge-bg { fill: #450a0a; stroke: #f87171; }
+      .blue-txt { fill: #93c5fd; }
+      .green-txt { fill: #6ee7b7; }
+      .purple-txt { fill: #d8b4fe; }
+    }
+  </style>
+  <defs>
+    <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0 1 L9 5 L0 9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1 L9 5 L0 9 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+
+  <!-- Outer card -->
+  <rect class="card" x="12" y="12" width="896" height="446" rx="16" stroke-width="1.5"/>
+  <text class="title" x="36" y="45">Figure 1. Exogenous vs. Endogenous Variables in Skeletal Muscle Hypertrophy</text>
+  <text class="subtitle" x="36" y="68">Exogenous stimuli act through endogenous molecular mediators; transient systemic hormone spikes do not drive growth.</text>
+
+  <!-- Blocked bypass pathway (top arch) -->
+  <path class="red-dash" d="M160 144 V102 H764 V136" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#arr-r)"/>
+  <circle class="badge-bg" cx="462" cy="102" r="12" stroke-width="1.8"/>
+  <line class="red-dash" x1="457" y1="97" x2="467" y2="107" stroke-width="2.2"/>
+  <line class="red-dash" x1="467" y1="97" x2="457" y2="107" stroke-width="2.2"/>
+  <text class="red-txt" x="462" y="131" text-anchor="middle">Cannot bypass endogenous modulation directly</text>
+
+  <!-- Column 1: Exogenous Variables -->
+  <rect class="col-exo" x="36" y="144" width="248" height="248" rx="12" stroke-width="1.5"/>
+  <text class="col-title blue-txt" x="160" y="172" text-anchor="middle">Exogenous Variables</text>
+
+  <rect class="subbox" x="50" y="186" width="220" height="58" rx="8" stroke-width="1"/>
+  <text class="item-title" x="62" y="206">Resistance Exercise (RE)</text>
+  <text class="item-sub" x="62" y="224">Load, reps, volume, time under</text>
+  <text class="item-sub" x="62" y="238">tension, high(er) effort</text>
+
+  <rect class="subbox" x="50" y="254" width="220" height="58" rx="8" stroke-width="1"/>
+  <text class="item-title" x="62" y="274">Dietary Protein &amp; Leucine</text>
+  <text class="item-sub" x="62" y="292">~1.6 g/kg/d (2.0–2.2 if trained)</text>
+  <text class="item-sub" x="62" y="306">Leucine = potent MPS agonist</text>
+
+  <rect class="subbox" x="50" y="322" width="220" height="58" rx="8" stroke-width="1"/>
+  <text class="item-title" x="62" y="342">Energy &amp; Supplements</text>
+  <text class="item-sub" x="62" y="360">Energy intake, creatine</text>
+  <text class="item-sub" x="62" y="374">Acute hormone spikes ≠ causal</text>
+
+  <!-- Column 2: Endogenous Variables -->
+  <rect class="col-endo" x="330" y="144" width="264" height="248" rx="12" stroke-width="1.5"/>
+  <text class="col-title green-txt" x="462" y="172" text-anchor="middle">Endogenous Mediators</text>
+
+  <rect class="pill" x="344" y="186" width="236" height="34" rx="7" stroke-width="1"/>
+  <text class="item-title" x="462" y="207" text-anchor="middle">Mechanosensitive Signaling (mTORC1)</text>
+
+  <rect class="pill" x="344" y="227" width="236" height="34" rx="7" stroke-width="1"/>
+  <text class="item-title" x="462" y="248" text-anchor="middle">Androgen Receptor Content</text>
+
+  <rect class="pill" x="344" y="268" width="236" height="34" rx="7" stroke-width="1"/>
+  <text class="item-title" x="462" y="289" text-anchor="middle">Satellite Cell (SC) Proliferation</text>
+
+  <rect class="pill" x="344" y="309" width="236" height="34" rx="7" stroke-width="1"/>
+  <text class="item-title" x="462" y="330" text-anchor="middle">Ribosomal Biogenesis (Capacity)</text>
+
+  <rect class="pill" x="344" y="350" width="236" height="34" rx="7" stroke-width="1"/>
+  <text class="item-title" x="462" y="371" text-anchor="middle">Genomic / Epigenetic Regulation</text>
+
+  <!-- Column 3: Hypertrophy Output -->
+  <rect class="col-out" x="640" y="144" width="244" height="248" rx="12" stroke-width="1.5"/>
+  <text class="col-title purple-txt" x="762" y="172" text-anchor="middle">Muscle Hypertrophy (↑ fCSA)</text>
+
+  <rect class="resp-low" x="656" y="190" width="212" height="68" rx="8" stroke-width="1"/>
+  <text class="item-title" x="668" y="212">Low / Non-Responders</text>
+  <text class="item-sub" x="668" y="230">Blunted endogenous activation</text>
+  <text class="item-sub" x="668" y="246">Minimal fCSA expansion</text>
+
+  <rect class="resp-high" x="656" y="270" width="212" height="80" rx="8" stroke-width="1.5"/>
+  <text class="item-title purple-txt" x="668" y="292">High / Extreme Responders</text>
+  <text class="item-sub" x="668" y="310">↑ Basal &amp; acute SC proliferation</text>
+  <text class="item-sub" x="668" y="326">↑ Androgen receptor content</text>
+  <text class="item-sub" x="668" y="342">Marked myofiber growth</text>
+
+  <text class="item-sub" x="762" y="376" text-anchor="middle">Response variability is endogenous</text>
+
+  <!-- Connecting arrows: Exo -> Endo -->
+  <line class="blue-arrow" x1="284" y1="215" x2="326" y2="215" stroke-width="2.4" marker-end="url(#arr-b)"/>
+  <line class="blue-arrow" x1="284" y1="283" x2="326" y2="283" stroke-width="2.4" marker-end="url(#arr-b)"/>
+  <line class="blue-arrow" x1="284" y1="351" x2="326" y2="351" stroke-width="2.4" marker-end="url(#arr-b)"/>
+
+  <!-- Connecting arrows: Endo -> Output -->
+  <line class="blue-arrow" x1="594" y1="224" x2="636" y2="224" stroke-width="2.4" marker-end="url(#arr-b)"/>
+  <line class="blue-arrow" x1="594" y1="285" x2="636" y2="285" stroke-width="2.4" marker-end="url(#arr-b)"/>
+  <line class="blue-arrow" x1="594" y1="336" x2="636" y2="336" stroke-width="2.4" marker-end="url(#arr-b)"/>
+
+  <!-- Bottom takeaway -->
+  <rect class="summary-bg" x="36" y="406" width="848" height="36" rx="8" stroke-width="1"/>
+  <text class="item-sub" x="460" y="429" text-anchor="middle">Key Takeaway: Exogenous stimuli trigger adaptation, but endogenous molecular pathways dictate the ceiling and inter-individual variability.</text>
+</svg>

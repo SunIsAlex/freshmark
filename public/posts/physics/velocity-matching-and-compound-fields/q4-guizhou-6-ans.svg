@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 315" width="340" height="315" font-family="'Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="15">
+<defs>
+<marker id="ak" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#222"/></marker>
+<marker id="ar" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#d32f2f"/></marker>
+<marker id="ab" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#1565c0"/></marker>
+<marker id="ag" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#2e7d32"/></marker>
+</defs>
+<rect width="340" height="315" fill="#fff"/>
+<path d="M33.6,33.6L43.6,43.6M43.6,33.6L33.6,43.6" stroke="#888" stroke-width="1.3"/>
+<path d="M33.6,70.7L43.6,80.7M43.6,70.7L33.6,80.7" stroke="#888" stroke-width="1.3"/>
+<path d="M33.6,107.9L43.6,117.9M43.6,107.9L33.6,117.9" stroke="#888" stroke-width="1.3"/>
+<path d="M33.6,145.0L43.6,155.0M43.6,145.0L33.6,155.0" stroke="#888" stroke-width="1.3"/>
+<path d="M33.6,182.1L43.6,192.1M43.6,182.1L33.6,192.1" stroke="#888" stroke-width="1.3"/>
+<path d="M33.6,219.3L43.6,229.3M43.6,219.3L33.6,229.3" stroke="#888" stroke-width="1.3"/>
+<path d="M33.6,256.4L43.6,266.4M43.6,256.4L33.6,266.4" stroke="#888" stroke-width="1.3"/>
+<path d="M70.7,33.6L80.7,43.6M80.7,33.6L70.7,43.6" stroke="#888" stroke-width="1.3"/>
+<path d="M70.7,70.7L80.7,80.7M80.7,70.7L70.7,80.7" stroke="#888" stroke-width="1.3"/>
+<path d="M70.7,107.9L80.7,117.9M80.7,107.9L70.7,117.9" stroke="#888" stroke-width="1.3"/>
+<path d="M70.7,145.0L80.7,155.0M80.7,145.0L70.7,155.0" stroke="#888" stroke-width="1.3"/>
+<path d="M70.7,182.1L80.7,192.1M80.7,182.1L70.7,192.1" stroke="#888" stroke-width="1.3"/>
+<path d="M70.7,219.3L80.7,229.3M80.7,219.3L70.7,229.3" stroke="#888" stroke-width="1.3"/>
+<path d="M70.7,256.4L80.7,266.4M80.7,256.4L70.7,266.4" stroke="#888" stroke-width="1.3"/>
+<path d="M107.9,33.6L117.9,43.6M117.9,33.6L107.9,43.6" stroke="#888" stroke-width="1.3"/>
+<path d="M107.9,70.7L117.9,80.7M117.9,70.7L107.9,80.7" stroke="#888" stroke-width="1.3"/>
+<path d="M107.9,107.9L117.9,117.9M117.9,107.9L107.9,117.9" stroke="#888" stroke-width="1.3"/>
+<path d="M107.9,145.0L117.9,155.0M117.9,145.0L107.9,155.0" stroke="#888" stroke-width="1.3"/>
+<path d="M107.9,182.1L117.9,192.1M117.9,182.1L107.9,192.1" stroke="#888" stroke-width="1.3"/>
+<path d="M107.9,219.3L117.9,229.3M117.9,219.3L107.9,229.3" stroke="#888" stroke-width="1.3"/>
+<path d="M107.9,256.4L117.9,266.4M117.9,256.4L107.9,266.4" stroke="#888" stroke-width="1.3"/>
+<path d="M145.0,33.6L155.0,43.6M155.0,33.6L145.0,43.6" stroke="#888" stroke-width="1.3"/>
+<path d="M145.0,70.7L155.0,80.7M155.0,70.7L145.0,80.7" stroke="#888" stroke-width="1.3"/>
+<path d="M145.0,107.9L155.0,117.9M155.0,107.9L145.0,117.9" stroke="#888" stroke-width="1.3"/>
+<path d="M145.0,145.0L155.0,155.0M155.0,145.0L145.0,155.0" stroke="#888" stroke-width="1.3"/>
+<path d="M145.0,182.1L155.0,192.1M155.0,182.1L145.0,192.1" stroke="#888" stroke-width="1.3"/>
+<path d="M145.0,219.3L155.0,229.3M155.0,219.3L145.0,229.3" stroke="#888" stroke-width="1.3"/>
+<path d="M145.0,256.4L155.0,266.4M155.0,256.4L145.0,266.4" stroke="#888" stroke-width="1.3"/>
+<path d="M182.1,33.6L192.1,43.6M192.1,33.6L182.1,43.6" stroke="#888" stroke-width="1.3"/>
+<path d="M182.1,70.7L192.1,80.7M192.1,70.7L182.1,80.7" stroke="#888" stroke-width="1.3"/>
+<path d="M182.1,107.9L192.1,117.9M192.1,107.9L182.1,117.9" stroke="#888" stroke-width="1.3"/>
+<path d="M182.1,145.0L192.1,155.0M192.1,145.0L182.1,155.0" stroke="#888" stroke-width="1.3"/>
+<path d="M182.1,182.1L192.1,192.1M192.1,182.1L182.1,192.1" stroke="#888" stroke-width="1.3"/>
+<path d="M182.1,219.3L192.1,229.3M192.1,219.3L182.1,229.3" stroke="#888" stroke-width="1.3"/>
+<path d="M182.1,256.4L192.1,266.4M192.1,256.4L182.1,266.4" stroke="#888" stroke-width="1.3"/>
+<path d="M219.3,33.6L229.3,43.6M229.3,33.6L219.3,43.6" stroke="#888" stroke-width="1.3"/>
+<path d="M219.3,70.7L229.3,80.7M229.3,70.7L219.3,80.7" stroke="#888" stroke-width="1.3"/>
+<path d="M219.3,107.9L229.3,117.9M229.3,107.9L219.3,117.9" stroke="#888" stroke-width="1.3"/>
+<path d="M219.3,145.0L229.3,155.0M229.3,145.0L219.3,155.0" stroke="#888" stroke-width="1.3"/>
+<path d="M219.3,182.1L229.3,192.1M229.3,182.1L219.3,192.1" stroke="#888" stroke-width="1.3"/>
+<path d="M219.3,219.3L229.3,229.3M229.3,219.3L219.3,229.3" stroke="#888" stroke-width="1.3"/>
+<path d="M219.3,256.4L229.3,266.4M229.3,256.4L219.3,266.4" stroke="#888" stroke-width="1.3"/>
+<path d="M256.4,33.6L266.4,43.6M266.4,33.6L256.4,43.6" stroke="#888" stroke-width="1.3"/>
+<path d="M256.4,70.7L266.4,80.7M266.4,70.7L256.4,80.7" stroke="#888" stroke-width="1.3"/>
+<path d="M256.4,107.9L266.4,117.9M266.4,107.9L256.4,117.9" stroke="#888" stroke-width="1.3"/>
+<path d="M256.4,145.0L266.4,155.0M266.4,145.0L256.4,155.0" stroke="#888" stroke-width="1.3"/>
+<path d="M256.4,182.1L266.4,192.1M266.4,182.1L256.4,192.1" stroke="#888" stroke-width="1.3"/>
+<path d="M256.4,219.3L266.4,229.3M266.4,219.3L256.4,229.3" stroke="#888" stroke-width="1.3"/>
+<path d="M256.4,256.4L266.4,266.4M266.4,256.4L256.4,266.4" stroke="#888" stroke-width="1.3"/>
+<circle cx="150.0" cy="150.0" r="90" fill="none" stroke="#222" stroke-width="2"/>
+<circle cx="150.0" cy="150.0" r="4" fill="#222" stroke="#222" stroke-width="1.5"/>
+<text x="132.0" y="168.0" fill="#222" text-anchor="start">O</text>
+<line x1="240.0" y1="150.0" x2="240.0" y2="95.0" stroke="#222" stroke-width="2" marker-end="url(#ak)"/>
+<text x="246.0" y="100.0" fill="#222" text-anchor="start">v</text>
+<line x1="240.0" y1="150.0" x2="185.0" y2="150.0" stroke="#1565c0" stroke-width="2.5" marker-end="url(#ab)"/>
+<text x="185.0" y="142.0" fill="#1565c0" text-anchor="start" font-size="13">F电 = qk/r²</text>
+<line x1="240.0" y1="150.0" x2="290.0" y2="150.0" stroke="#d32f2f" stroke-width="2.5" marker-end="url(#ar)"/>
+<text x="250.0" y="170.0" fill="#d32f2f" text-anchor="start" font-size="13">F洛 = qvB</text>
+<text x="150.0" y="285.0" fill="#222" text-anchor="middle" font-size="13">负电荷：F电 指向 O，F洛 背离 O</text>
+<text x="150.0" y="305.0" fill="#222" text-anchor="middle" font-size="13">F电 − F洛 = mv²/r</text>
+</svg>
