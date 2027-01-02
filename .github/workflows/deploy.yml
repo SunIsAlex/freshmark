@@ -50,6 +50,7 @@ jobs:
         run: node scripts/check-ml-index.mjs --github-output
 
       - name: Cache AI indexes for this corpus
+        if: steps.corpus_fp.outputs.needs_update == 'true' || inputs.force_ai_index == true
         uses: actions/cache@v4
         with:
           path: |

@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "model": "BGE-M3 + BGE-Reranker-v2-M3 Prerequisite Keyword Indexer (Colab NVIDIA L4)",
+  "model": "BGE-M3 + BGE-Reranker-v2-M3 Prerequisite Keyword Indexer (Tesla T4 + Gemini Curation)",
   "method": "bge-m3-rerank-prerequisite-keywords",
-  "generatedAt": "2026-12-13T03:24:27.765868+00:00",
+  "generatedAt": "2027-01-02T14:37:06.174Z",
   "locales": {
     "zh": {
       "glossary": [
@@ -616,6 +616,22 @@
             "subject": "physics",
             "score": 0.5951
           }
+        ],
+        "english/haidian-2025-mock-reading-in-information-age": [
+          {
+            "term": "苏格拉底",
+            "targetSlug": "english/socrates",
+            "targetTitle": "雅典的牛虻：苏格拉底的生平、辩证法与审判",
+            "subject": "english",
+            "score": 0.862
+          },
+          {
+            "term": "不可数名词",
+            "targetSlug": "english/countable-vs-uncountable-meaning-shifts",
+            "targetTitle": "一字之差，谬以千里：名词可数与不可数的边界，以及 credit/credits、experience/experiences 的语义裂变",
+            "subject": "english",
+            "score": 0.814
+          }
         ]
       }
     },
@@ -645,5 +661,6 @@
       }
     }
   },
-  "corpusFingerprint": "f9d8de512fc2a8c6"
+  "corpusFingerprint": "5329cccef6f50267",
+  "indexVersion": 3
 }
