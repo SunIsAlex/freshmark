@@ -176,15 +176,15 @@ const BEATS = [
   {
     id: "b11_exam_q5",
     short: "题③",
-    act: "试题解答 ③ · 第(5)题主观压轴满分模板（5分）",
+    act: "试题解答 ③ · 第(5)题主观压轴满分模板（4分）",
     station: 10,
     start: 290.0,
     end: 318.0,
     subs: [
-      [0.00, 0.24, "攻克5分压轴主观题：分别简述「美窃视彬微笑」与「上亦大笑」两处笑的缘由。"],
-      [0.24, 0.54, "第一笑（2.5分）：曹彬战前预言「太原未平」不授使相，献俘应验，潘美佩服其料事如神而偷笑。"],
-      [0.54, 0.82, "第二笑（2.5分）：太祖得知心思被曹彬看破，既赞赏君臣默契又自我解嘲，赐钱二十万补偿。"],
-      [0.82, 1.00, "高分答题公式：【前情回扣】＋【现场触发】＋【心理剖析】＝ 5 分稳拿！"],
+      [0.00, 0.24, "攻克4分压轴主观题：分别简述「美窃视彬微笑」与「上亦大笑」两处笑的缘由。"],
+      [0.24, 0.54, "第一笑（2分）：曹彬战前预言「太原未平」暂缓封相，献俘果真应验，潘美佩服其料事如神而会心微笑。"],
+      [0.54, 0.82, "第二笑（2分）：太祖得知心思被曹彬猜中，既有自我解嘲又赏识君臣默契，随后赐钱二十万补偿。"],
+      [0.82, 1.00, "高分答题公式：【前情回扣】＋【现场触发】＋【心理剖析】＝ 4 分稳拿！"],
     ],
   },
   {
@@ -1380,32 +1380,32 @@ const STAGE_HTML = `
     <section class="xs-st xs-exam-st" data-xs-st="10" style="border-color:#1F684A;">
       <div class="xs-st-head">
         <div class="xs-st-tg"><span class="xs-seal" style="background:#1F684A;">试题解答 ③</span><h3>第 (5) 题主观压轴满分拆解：两处“笑”的踩分模板</h3></div>
-        <span class="xs-pill" style="color:#1F684A;background:#DFEFE7;">主观简答题（5分）</span>
+        <span class="xs-pill" style="color:#1F684A;background:#DFEFE7;">主观简答题（4分）</span>
       </div>
-      <div class="xs-rubric-q">【原题设问】文中第 5 段写道「美窃视彬微笑」「上亦大笑」，请分别简述两处“笑”的缘由。（5 分）</div>
+      <div class="xs-rubric-q">【原题设问】文中第 5 段写道「美窃视彬微笑」「上亦大笑」，请分别简述两处“笑”的缘由。（4 分）</div>
       <div class="xs-exam-cols">
         <div class="xs-exam-box xs-rev" data-st="10" data-at="0.22" style="border-top:5px solid #C53A27;">
           <div class="xs-exam-head">
             <div class="xs-exam-title" style="color:#C53A27;">第一笑 ·「美窃视彬微笑」</div>
-            <span class="xs-ans-stamp">2.5 分</span>
+            <span class="xs-ans-stamp">2 分</span>
           </div>
           <div class="xs-chip"><strong>① 前情回扣</strong>：出征前太祖许诺封使相，潘美提前道贺，曹彬预言<strong>“太原未平”不会封相</strong>。</div>
-          <div class="xs-chip xu"><strong>② 现场触发</strong>：献俘时太祖果然以“刘继元未下”暂缓封相。</div>
-          <div class="xs-chip ok"><strong>③ 心理揭示</strong>：潘美见预言完全应验，佩服曹彬<strong>料事如神</strong>而会心偷笑。</div>
+          <div class="xs-chip xu"><strong>② 现场印证</strong>：献俘时太祖果然以“刘继元未下”暂缓封相，完全被曹彬说中。</div>
+          <div class="xs-chip ok"><strong>③ 标答核心</strong>：潘美见预言应验，佩服曹彬<strong>料事如神</strong>而会心微笑。</div>
         </div>
 
         <div class="xs-exam-box xs-rev" data-st="10" data-at="0.54" style="border-top:5px solid #A96B12;">
           <div class="xs-exam-head">
             <div class="xs-exam-title" style="color:#A96B12;">第二笑 ·「上亦大笑」</div>
-            <span class="xs-ans-stamp" style="background:#A96B12;">2.5 分</span>
+            <span class="xs-ans-stamp" style="background:#A96B12;">2 分</span>
           </div>
           <div class="xs-chip zhuan"><strong>① 现场触发</strong>：太祖察觉偷笑，急忙追问缘故，潘美如实以对。</div>
-          <div class="xs-chip"><strong>② 心理揭示</strong>：太祖得知心思早被曹彬看破，既有<strong>赞赏君臣默契</strong>，也有<strong>自我解嘲</strong>。</div>
-          <div class="xs-chip ok"><strong>③ 结果印证</strong>：大笑化解尴尬，顺势<strong>赐钱二十万补偿</strong>。</div>
+          <div class="xs-chip"><strong>② 标答核心</strong>：太祖得知心思早被曹彬猜中，既有<strong>自我解嘲</strong>，又<strong>赏识君臣默契</strong>。</div>
+          <div class="xs-chip ok"><strong>③ 结果补偿</strong>：大笑化解尴尬，随后<strong>赐钱二十万补偿</strong>。</div>
         </div>
       </div>
       <div class="xs-formula xs-rev" data-st="10" data-at="0.80">
-        满分公式：<span>【前情回扣】</span>＋<span>【现场触发】</span>＋<span>【心理剖析】</span> ＝ 分点作答，5 分稳拿！
+        满分公式：<span>【前情回扣】</span>＋<span>【现场触发】</span>＋<span>【心理剖析】</span> ＝ 分点作答，4 分稳拿！
       </div>
     </section>
 
